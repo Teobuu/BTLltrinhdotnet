@@ -109,7 +109,7 @@ namespace BTL_NET.form.Giang_vien
             dgriPhieudiemdanh.Columns["MaHV"].Width = 100;
             dgriPhieudiemdanh.Columns["HoTen"].Width = 200;
             dgriPhieudiemdanh.Columns["CoMat"].Width = 80;
-            dgriPhieudiemdanh.Columns["LyDoVang"].Width = 150;
+            dgriPhieudiemdanh.Columns["LyDoVang"].Width = 250;
             dgriPhieudiemdanh.Columns["MaHV"].ReadOnly = true;
             dgriPhieudiemdanh.Columns["HoTen"].ReadOnly = true;
             dgriPhieudiemdanh.AllowUserToAddRows = false;

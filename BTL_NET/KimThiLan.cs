@@ -73,15 +73,12 @@ namespace BTL_NET
         public static bool IsDate(string d)
         {
             string[] parts = d.Split('/');
-            if ((Convert.ToInt32(parts[0]) >= 1)
-                && (Convert.ToInt32(parts[0]) <= 31)
-                && (Convert.ToInt32(parts[1]) >= 1)
-                && (Convert.ToInt32(parts[1]) <= 12)
-                && (Convert.ToInt32(parts[2]) >= 1900))
-            {
-                return true;
-            }
-            else return false;
+            if (parts.Length != 3) return false;
+            int ngay, thang, nam;
+            if (!int.TryParse(parts[0], out ngay) || !int.TryParse(parts[1], out thang) || !int.TryParse(parts[2], out nam))
+                return false;
+            if (nam < 1900 || thang < 1 || thang > 12 || ngay < 1) return false;
+            return ngay <= DateTime.DaysInMonth(nam, thang);   // chặn 31/02, 30/02...
         }
         public static string ConvertDateTime(string d)
         {

@@ -83,24 +83,22 @@ namespace BTL_NET
         }
         private void Loadlichsudiemdanh()
         {
-            string sql = "select LH.BuoiSo, min(LH.NgayHoc) as NgayHoc, " +
-            "  case " +
-            "    when max(case when DD.TrangThaiDiemDanh = N'Có' then 1 else 0 end) = 1 then N'Có' " +
-            "    when max(case when DD.MaDK is not null then 1 else 0 end) = 0 then N'Có' else N'Vắng' end as TrangThaiDiemDanh, " +
-            "  max(case when DD.TrangThaiDiemDanh = N'Vắng' then DD.LyDoVang end) as LyDoVang " +
+            string sql =  "select LH.BuoiSo, LH.NgayHoc,  case when DD.TrangThaiDiemDanh = N'Có' then N'Có' else N'Vắng' end as TrangThaiDiemDanh,DD.LyDoVang " +
             "from Lich_Hoc LH " +
             "join Lop_Hoc L on L.MaLop = LH.MaLop " +
             "join Phieu_Dang_Ky DK on DK.MaLop = L.MaLop " +
             "left join Phieu_Diem_Danh DD on DD.MaLichHoc = LH.MaLichHoc and DD.MaDK = DK.MaDK " +
             "where DK.MaHV = " + cboHocvien.SelectedValue +
             " and L.MaKhoa = " + cboKhoahoc.SelectedValue +
-            " and DK.MaTrangThai = 2 and LH.NgayHoc < cast(getdate() as date) " +
-            "group by LH.BuoiSo order by LH.BuoiSo";
+            " and DK.MaTrangThai = 2 " +
+            " and LH.NgayHoc <= cast(getdate() as date) " +
+            "order by LH.BuoiSo";
 
             DataTable tbl = KimThiLan.GetDataToTable(sql);
             dgridLichsudiemdanh.DataSource = tbl;
             dgridLichsudiemdanh.Columns[0].HeaderText = "Buổi học";
             dgridLichsudiemdanh.Columns[1].HeaderText = "Ngày học";
+            dgridLichsudiemdanh.Columns[1].DefaultCellStyle.Format = "dd/MM/yyyy";
             dgridLichsudiemdanh.Columns[2].HeaderText = "Trạng thái";
             dgridLichsudiemdanh.Columns[3].HeaderText = "Lý do vắng";
             dgridLichsudiemdanh.Columns[0].Width = 100;
@@ -110,7 +108,7 @@ namespace BTL_NET
             dgridLichsudiemdanh.AllowUserToAddRows = false;
             dgridLichsudiemdanh.EditMode = DataGridViewEditMode.EditProgrammatically;
 
-            // Đếm thẳng từ bảng đã hiển thị -> luôn khớp với lưới
+            // Đếm thẳng từ bảng đã hiển thị để đảm bảo khớp với lưới
             int Tongsobuoi = tbl.Rows.Count;
             int Comat = tbl.Select("TrangThaiDiemDanh = 'Có'").Length;
             double Tyle = 0;
@@ -152,6 +150,11 @@ namespace BTL_NET
         }
 
         private void lblHeaderTitle_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void cboThongtinHV_Enter(object sender, EventArgs e)
         {
 
         }

@@ -20,7 +20,7 @@ namespace BTL_NET
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new FrmTracuulichsudiemdanh());
+            Application.Run(new FrmHocvien());
         }
     }
 }

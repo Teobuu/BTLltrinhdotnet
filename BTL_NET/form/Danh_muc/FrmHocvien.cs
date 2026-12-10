@@ -26,6 +26,7 @@ namespace BTL_NET.form
             dgridHocvien.Columns[1].HeaderText = "Họ và tên";
             dgridHocvien.Columns[2].HeaderText = "Giới tính";
             dgridHocvien.Columns[3].HeaderText = "Ngày sinh";
+            dgridHocvien.Columns[3].DefaultCellStyle.Format = "dd/MM/yyyy";
             dgridHocvien.Columns[4].HeaderText = "Số điện thoại";
             dgridHocvien.Columns[5].HeaderText = "Email";
             dgridHocvien.Columns[0].Width = 80;
@@ -150,11 +151,10 @@ namespace BTL_NET.form
                 mskNgaysinh.Focus();
                 return;
             }
-            DateTime ns = Convert.ToDateTime(mskNgaysinh.Text);
+            DateTime ns = Convert.ToDateTime(KimThiLan.ConvertDateTime(mskNgaysinh.Text));
             if (ns > DateTime.Now)
             {
                 MessageBox.Show("Ngày sinh không được lớn hơn ngày hiện tại!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                mskNgaysinh.Text = "";
                 mskNgaysinh.Focus();
                 return;
             }
@@ -171,7 +171,7 @@ namespace BTL_NET.form
                 txtEmail.Focus();
                 return;
             }
-            string sql = "update Hoc_Vien set HoTen=N'" + txtHoten.Text + "',GioiTinh=N'" + gt + "',NgaySinh='" + Convert.ToDateTime(mskNgaysinh.Text) +"',SDT='" + mskSDT.Text + "',Email=N'" + txtEmail.Text + "',AnhCaNhan=N'" + anh + "' where MaHV=" + txtMaHV.Text;
+            string sql = "update Hoc_Vien set HoTen=N'" + txtHoten.Text + "',GioiTinh=N'" + gt + "',NgaySinh='" + KimThiLan.ConvertDateTime(mskNgaysinh.Text) +"',SDT='" + mskSDT.Text + "',Email=N'" + txtEmail.Text + "',AnhCaNhan=N'" + anh + "' where MaHV=" + txtMaHV.Text;
             KimThiLan.Runsql(sql);
             load_data();
             reset();
@@ -220,11 +220,10 @@ namespace BTL_NET.form
                 mskNgaysinh.Focus();
                 return;
             }
-            DateTime ns = Convert.ToDateTime(mskNgaysinh.Text);
+            DateTime ns = Convert.ToDateTime(KimThiLan.ConvertDateTime(mskNgaysinh.Text));
             if (ns > DateTime.Now)
             {
                 MessageBox.Show("Ngày sinh không được lớn hơn ngày hiện tại!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                mskNgaysinh.Text = "";
                 mskNgaysinh.Focus();
                 return;
             }
@@ -240,7 +239,7 @@ namespace BTL_NET.form
                 txtEmail.Focus();
                 return;
             }
-            string sql = "insert into Hoc_Vien(HoTen, GioiTinh, NgaySinh, SDT, Email, AnhCaNhan) values(N'" + txtHoten.Text + "', N'" + gt + "', '" + Convert.ToDateTime(mskNgaysinh.Text) + "', '" + mskSDT.Text + "', N'" + txtEmail.Text + "', N'" + anh + "')";
+            string sql = "insert into Hoc_Vien(HoTen, GioiTinh, NgaySinh, SDT, Email, AnhCaNhan) values(N'" + txtHoten.Text + "', N'" + gt + "', '" + KimThiLan.ConvertDateTime(mskNgaysinh.Text) + "', '" + mskSDT.Text + "', N'" + txtEmail.Text + "', N'" + anh + "')";
             KimThiLan.Runsql(sql);
             load_data();
             reset();
@@ -275,24 +274,21 @@ namespace BTL_NET.form
                 return;
             }
 
-            string sql = "select distinct HV.MaHV, HV.HoTen, HV.GioiTinh, HV.NgaySinh, HV.SDT, HV.Email from Hoc_Vien HV " +
-                            "inner join Phieu_Dang_Ky DK on DK.MaHV = HV.MaHV " +
-                            "where DK.MaTrangThai in (1,2)";
-            if (cboLoc.SelectedValue != null)
-            {
-                sql += "and DK.MaLop = " + cboLoc.SelectedValue + " ";
-            }
+            string sql = "select MaHV, HoTen, GioiTinh, NgaySinh, SDT, Email from Hoc_Vien HV where 1=1 ";
             if (tukhoa != "")
-            {
-                sql += "and HV.HoTen like N'%" + tukhoa + "%' ";
-            }
-            sql += "order by HV.MaHV";
+                sql += " and HV.HoTen like N'%" + tukhoa + "%' ";
+            if (cboLoc.SelectedValue != null)
+                sql += " and exists (select 1 from Phieu_Dang_Ky DK where DK.MaHV = HV.MaHV " +
+                       " and DK.MaTrangThai in (1,2) and DK.MaLop = " + cboLoc.SelectedValue + ") ";
+            sql += " order by HV.MaHV";
 
             DataTable tbl = KimThiLan.GetDataToTable(sql);
             dgridHocvien.DataSource = tbl;
             txtTongsoHV.Text = tbl.Rows.Count.ToString();
             if (tbl.Rows.Count == 0)
+            {
                 MessageBox.Show("Không tìm thấy học viên phù hợp!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
         }
         private void btnTimkiem_Click(object sender, EventArgs e)
         {
