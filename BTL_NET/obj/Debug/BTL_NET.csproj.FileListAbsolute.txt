@@ -1,0 +1,14 @@
+D:\Học tập tại HVNH\Studying\Lập trình .Net\Pr.Net\BTL_NET\BTL_NET\obj\Debug\BTL_NET.csproj.AssemblyReference.cache
+D:\Học tập tại HVNH\Studying\Lập trình .Net\Pr.Net\BTL_NET\BTL_NET\obj\Debug\BTL_NET.form.FrmDangnhap.resources
+D:\Học tập tại HVNH\Studying\Lập trình .Net\Pr.Net\BTL_NET\BTL_NET\obj\Debug\BTL_NET.form.FrmMain.resources
+D:\Học tập tại HVNH\Studying\Lập trình .Net\Pr.Net\BTL_NET\BTL_NET\obj\Debug\BTL_NET.form.FrmQuanlyvaPhanquyen.resources
+D:\Học tập tại HVNH\Studying\Lập trình .Net\Pr.Net\BTL_NET\BTL_NET\obj\Debug\BTL_NET.form.FrmTrangchu.resources
+D:\Học tập tại HVNH\Studying\Lập trình .Net\Pr.Net\BTL_NET\BTL_NET\obj\Debug\BTL_NET.Properties.Resources.resources
+D:\Học tập tại HVNH\Studying\Lập trình .Net\Pr.Net\BTL_NET\BTL_NET\obj\Debug\BTL_NET.csproj.GenerateResource.cache
+D:\Học tập tại HVNH\Studying\Lập trình .Net\Pr.Net\BTL_NET\BTL_NET\obj\Debug\BTL_NET.csproj.CoreCompileInputs.cache
+D:\Học tập tại HVNH\Studying\Lập trình .Net\Pr.Net\BTL_NET\BTL_NET\bin\Debug\BTL_NET.exe.config
+D:\Học tập tại HVNH\Studying\Lập trình .Net\Pr.Net\BTL_NET\BTL_NET\bin\Debug\BTL_NET.exe
+D:\Học tập tại HVNH\Studying\Lập trình .Net\Pr.Net\BTL_NET\BTL_NET\bin\Debug\BTL_NET.pdb
+D:\Học tập tại HVNH\Studying\Lập trình .Net\Pr.Net\BTL_NET\BTL_NET\obj\Debug\BTL_NET.exe
+D:\Học tập tại HVNH\Studying\Lập trình .Net\Pr.Net\BTL_NET\BTL_NET\obj\Debug\BTL_NET.pdb
+D:\Học tập tại HVNH\Studying\Lập trình .Net\Pr.Net\BTL_NET\BTL_NET\obj\Debug\BTL_NET.form.FrmHocvien.resources
