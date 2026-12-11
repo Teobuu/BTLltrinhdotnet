@@ -29,15 +29,17 @@ namespace BTL_NET.form
             dgridHocvien.Columns[3].DefaultCellStyle.Format = "dd/MM/yyyy";
             dgridHocvien.Columns[4].HeaderText = "Số điện thoại";
             dgridHocvien.Columns[5].HeaderText = "Email";
-            dgridHocvien.Columns[0].Width = 80;
+            dgridHocvien.Columns[0].Width = 150;
             dgridHocvien.Columns[1].Width = 200;
-            dgridHocvien.Columns[2].Width = 80;
+            dgridHocvien.Columns[2].Width = 100;
             dgridHocvien.Columns[3].Width = 100;
-            dgridHocvien.Columns[4].Width = 100;
+            dgridHocvien.Columns[4].Width = 150;
             dgridHocvien.Columns[5].Width = 100;
             txtTongsoHV.Text = tblHocvien.Rows.Count.ToString();
             dgridHocvien.AllowUserToOrderColumns = false;
             dgridHocvien.EditMode = DataGridViewEditMode.EditProgrammatically;
+            dgridHocvien.AllowUserToResizeColumns = false;
+            dgridHocvien.AllowUserToResizeRows = false;
             KimThiLan.FillCombo("select MaLop, TenLop from Lop_Hoc", cboLoc, "MaLop", "TenLop");
             cboLoc.SelectedIndex = -1;
         }
@@ -53,7 +55,6 @@ namespace BTL_NET.form
             picAnh.Image = null;
             anh = "";
             txtEmail.Text = "";
-            txtTimkiem.Text = "";
         }
 
         private void FrmHocvien_Load(object sender, EventArgs e)
@@ -101,9 +102,10 @@ namespace BTL_NET.form
             mskNgaysinh.Text = Convert.ToDateTime(dgridHocvien.CurrentRow.Cells["NgaySinh"].Value).ToString("dd/MM/yyyy");
             mskSDT.Text = dgridHocvien.CurrentRow.Cells["SDT"].Value.ToString();
             txtEmail.Text = dgridHocvien.CurrentRow.Cells["Email"].Value.ToString();
-            if (KimThiLan.GetFielValues("select AnhCaNhan from Hoc_Vien where MaHV=N'" + txtMaHV.Text + "'") != "")
+            anh = KimThiLan.GetFielValues("select AnhCaNhan from Hoc_Vien where MaHV=N'" + txtMaHV.Text + "'");
+            if(anh != "" && System.IO.File.Exists(anh))
             {
-                picAnh.Image = Image.FromFile(KimThiLan.GetFielValues("select AnhCaNhan from Hoc_Vien where MaHV=N'" + txtMaHV.Text + "'"));
+                picAnh.Image = Image.FromFile(anh);
             }
             else picAnh.Image = null;
             btnBoqua.Enabled = true;
@@ -243,6 +245,11 @@ namespace BTL_NET.form
             KimThiLan.Runsql(sql);
             load_data();
             reset();
+            btnLuu.Enabled = false;
+            btnBoqua.Enabled = false;
+            btnThem.Enabled = true;
+            btnXoa.Enabled = true;
+            btnSua.Enabled = true;
         }
 
         private void btnXoa_Click(object sender, EventArgs e)
@@ -268,7 +275,7 @@ namespace BTL_NET.form
         private void LocDuLieu()
         {
             string tukhoa = txtTimkiem.Text.Trim();
-            if (tukhoa == "" && cboLoc.SelectedValue == null)
+            if (tukhoa == "" && cboLoc.SelectedIndex == -1)
             {
                 MessageBox.Show("Nhập tên học viên hoặc chọn lớp cần lọc!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;

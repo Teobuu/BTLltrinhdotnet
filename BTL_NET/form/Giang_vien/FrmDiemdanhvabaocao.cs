@@ -66,7 +66,6 @@ namespace BTL_NET.form.Giang_vien
             }
             else
             {
-                MessageBox.Show("Lớp có " + SoHV + " học viên!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 KimThiLan.FillCombo("select MaLichHoc, N'Buổi ' + cast(BuoiSo as nvarchar) as TenBuoi from Lich_Hoc where MaLop = " + MaLop + " order by BuoiSo",cboBuoihoc, "MaLichHoc", "TenBuoi");
                 cboBuoihoc.SelectedIndex = -1;
                 cboBuoihoc.Enabled = true;
@@ -106,15 +105,15 @@ namespace BTL_NET.form.Giang_vien
             dgriPhieudiemdanh.Columns["HoTen"].HeaderText = "Họ và tên";
             dgriPhieudiemdanh.Columns["CoMat"].HeaderText = "Có mặt";
             dgriPhieudiemdanh.Columns["LyDoVang"].HeaderText = "Lý do vắng";
-            dgriPhieudiemdanh.Columns["MaHV"].Width = 100;
+            dgriPhieudiemdanh.Columns["MaHV"].Width = 150;
             dgriPhieudiemdanh.Columns["HoTen"].Width = 200;
             dgriPhieudiemdanh.Columns["CoMat"].Width = 80;
             dgriPhieudiemdanh.Columns["LyDoVang"].Width = 250;
             dgriPhieudiemdanh.Columns["MaHV"].ReadOnly = true;
             dgriPhieudiemdanh.Columns["HoTen"].ReadOnly = true;
             dgriPhieudiemdanh.AllowUserToAddRows = false;
-
-            //Cập nhật số liệu
+            dgriPhieudiemdanh.AllowUserToResizeRows = false;
+            dgriPhieudiemdanh.AllowUserToResizeColumns = false;
             txtSiso.Text = tbl.Rows.Count.ToString();
             Capnhatthongkesoluong();
         }

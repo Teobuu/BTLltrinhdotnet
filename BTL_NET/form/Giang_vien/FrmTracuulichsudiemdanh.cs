@@ -102,10 +102,12 @@ namespace BTL_NET
             dgridLichsudiemdanh.Columns[2].HeaderText = "Trạng thái";
             dgridLichsudiemdanh.Columns[3].HeaderText = "Lý do vắng";
             dgridLichsudiemdanh.Columns[0].Width = 100;
-            dgridLichsudiemdanh.Columns[1].Width = 100;
-            dgridLichsudiemdanh.Columns[2].Width = 100;
-            dgridLichsudiemdanh.Columns[3].Width = 200;
+            dgridLichsudiemdanh.Columns[1].Width = 150;
+            dgridLichsudiemdanh.Columns[2].Width = 150;
+            dgridLichsudiemdanh.Columns[3].Width = 300;
             dgridLichsudiemdanh.AllowUserToAddRows = false;
+            dgridLichsudiemdanh.AllowUserToResizeColumns = false;
+            dgridLichsudiemdanh.AllowUserToResizeRows = false;
             dgridLichsudiemdanh.EditMode = DataGridViewEditMode.EditProgrammatically;
 
             // Đếm thẳng từ bảng đã hiển thị để đảm bảo khớp với lưới

@@ -11,7 +11,7 @@ namespace BTL_NET
 {
     internal class KimThiLan
     {
-        public static SqlConnection Conn;
+        //public static SqlConnection Conn;
         public static DataTable GetDataToTable(string sql)
         {
             SqlDataAdapter MyData = new SqlDataAdapter();

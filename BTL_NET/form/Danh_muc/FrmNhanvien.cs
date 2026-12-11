@@ -26,14 +26,16 @@ namespace BTL_NET.form.Danh_muc
             dgridNhanvien.Columns[1].HeaderText = "Họ và tên";
             dgridNhanvien.Columns[2].HeaderText = "Giới tính";
             dgridNhanvien.Columns[3].HeaderText = "Ngày sinh";
+            dgridNhanvien.Columns[3].DefaultCellStyle.Format = "dd/MM/yyyy";
             dgridNhanvien.Columns[4].HeaderText = "Số điện thoại";
             dgridNhanvien.Columns[5].HeaderText = "Email";
             dgridNhanvien.Columns[6].HeaderText = "Địa chỉ";
             dgridNhanvien.Columns[7].HeaderText = "Ngày vào làm";
-            dgridNhanvien.Columns[0].Width = 80;
+            dgridNhanvien.Columns[7].DefaultCellStyle.Format = "dd/MM/yyyy";
+            dgridNhanvien.Columns[0].Width = 100;
             dgridNhanvien.Columns[1].Width = 180;
-            dgridNhanvien.Columns[2].Width = 80;
-            dgridNhanvien.Columns[3].Width = 80;
+            dgridNhanvien.Columns[2].Width = 100;
+            dgridNhanvien.Columns[3].Width = 100;
             dgridNhanvien.Columns[4].Width = 150;
             dgridNhanvien.Columns[5].Width = 150;
             dgridNhanvien.Columns[6].Width = 100;
@@ -44,6 +46,8 @@ namespace BTL_NET.form.Danh_muc
             cboLoc.SelectedIndex = -1;
             txtTongsoNV.Text = tblNhanVien.Rows.Count.ToString();
             dgridNhanvien.AllowUserToAddRows = false;
+            dgridNhanvien.AllowUserToResizeColumns = false;
+            dgridNhanvien.AllowUserToResizeRows = false;
             dgridNhanvien.EditMode = DataGridViewEditMode.EditProgrammatically;
         }
         private void reset()
@@ -387,7 +391,7 @@ namespace BTL_NET.form.Danh_muc
         private void LocDuLieu()
         {
             string tukhoa = txtTimkiem.Text.Trim();
-            if (tukhoa == "" && cboLoc.SelectedValue == null)
+            if (tukhoa == "" && cboLoc.SelectedIndex == -1)
             {
                 MessageBox.Show("Nhập tên nhân viên hoặc chọn chức vụ cần lọc!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;

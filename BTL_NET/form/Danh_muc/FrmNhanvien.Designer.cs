@@ -28,7 +28,10 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle5 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle6 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle7 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle8 = new System.Windows.Forms.DataGridViewCellStyle();
             this.btnLammoi = new System.Windows.Forms.Button();
             this.btnLoc = new System.Windows.Forms.Button();
             this.cboThongtinNV = new System.Windows.Forms.GroupBox();
@@ -94,7 +97,7 @@
             this.btnLoc.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(44)))), ((int)(((byte)(74)))));
             this.btnLoc.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnLoc.ForeColor = System.Drawing.Color.White;
-            this.btnLoc.Location = new System.Drawing.Point(902, 13);
+            this.btnLoc.Location = new System.Drawing.Point(373, 13);
             this.btnLoc.Name = "btnLoc";
             this.btnLoc.Size = new System.Drawing.Size(101, 42);
             this.btnLoc.TabIndex = 56;
@@ -104,6 +107,8 @@
             // 
             // cboThongtinNV
             // 
+            this.cboThongtinNV.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left)));
             this.cboThongtinNV.BackColor = System.Drawing.Color.White;
             this.cboThongtinNV.Controls.Add(this.txtTaikhoan);
             this.cboThongtinNV.Controls.Add(this.label4);
@@ -166,9 +171,9 @@
             this.txtDiachi.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.txtDiachi.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtDiachi.Location = new System.Drawing.Point(128, 295);
+            this.txtDiachi.Location = new System.Drawing.Point(137, 295);
             this.txtDiachi.Name = "txtDiachi";
-            this.txtDiachi.Size = new System.Drawing.Size(458, 30);
+            this.txtDiachi.Size = new System.Drawing.Size(449, 30);
             this.txtDiachi.TabIndex = 57;
             // 
             // label3
@@ -190,7 +195,7 @@
             | System.Windows.Forms.AnchorStyles.Right)));
             this.rdoNam.AutoSize = true;
             this.rdoNam.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.rdoNam.Location = new System.Drawing.Point(128, 135);
+            this.rdoNam.Location = new System.Drawing.Point(138, 135);
             this.rdoNam.Name = "rdoNam";
             this.rdoNam.Size = new System.Drawing.Size(68, 27);
             this.rdoNam.TabIndex = 55;
@@ -204,7 +209,7 @@
             | System.Windows.Forms.AnchorStyles.Right)));
             this.rdoNu.AutoSize = true;
             this.rdoNu.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.rdoNu.Location = new System.Drawing.Point(202, 135);
+            this.rdoNu.Location = new System.Drawing.Point(212, 135);
             this.rdoNu.Name = "rdoNu";
             this.rdoNu.Size = new System.Drawing.Size(54, 27);
             this.rdoNu.TabIndex = 54;
@@ -218,7 +223,7 @@
             | System.Windows.Forms.AnchorStyles.Right)));
             this.rdoKhac.AutoSize = true;
             this.rdoKhac.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.rdoKhac.Location = new System.Drawing.Point(262, 135);
+            this.rdoKhac.Location = new System.Drawing.Point(272, 135);
             this.rdoKhac.Name = "rdoKhac";
             this.rdoKhac.Size = new System.Drawing.Size(68, 27);
             this.rdoKhac.TabIndex = 53;
@@ -354,27 +359,27 @@
             // txtEmail
             // 
             this.txtEmail.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtEmail.Location = new System.Drawing.Point(128, 248);
+            this.txtEmail.Location = new System.Drawing.Point(137, 248);
             this.txtEmail.Name = "txtEmail";
-            this.txtEmail.Size = new System.Drawing.Size(234, 30);
+            this.txtEmail.Size = new System.Drawing.Size(225, 30);
             this.txtEmail.TabIndex = 39;
             // 
             // mskSDT
             // 
             this.mskSDT.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.mskSDT.Location = new System.Drawing.Point(128, 210);
+            this.mskSDT.Location = new System.Drawing.Point(137, 210);
             this.mskSDT.Mask = "(999) 000-0000";
             this.mskSDT.Name = "mskSDT";
-            this.mskSDT.Size = new System.Drawing.Size(234, 30);
+            this.mskSDT.Size = new System.Drawing.Size(225, 30);
             this.mskSDT.TabIndex = 38;
             // 
             // mskNgaysinh
             // 
             this.mskNgaysinh.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.mskNgaysinh.Location = new System.Drawing.Point(128, 174);
+            this.mskNgaysinh.Location = new System.Drawing.Point(137, 174);
             this.mskNgaysinh.Mask = "00/00/0000";
             this.mskNgaysinh.Name = "mskNgaysinh";
-            this.mskNgaysinh.Size = new System.Drawing.Size(234, 30);
+            this.mskNgaysinh.Size = new System.Drawing.Size(225, 30);
             this.mskNgaysinh.TabIndex = 37;
             this.mskNgaysinh.ValidatingType = typeof(System.DateTime);
             // 
@@ -409,9 +414,9 @@
             this.txtHoten.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.txtHoten.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtHoten.Location = new System.Drawing.Point(128, 94);
+            this.txtHoten.Location = new System.Drawing.Point(137, 94);
             this.txtHoten.Name = "txtHoten";
-            this.txtHoten.Size = new System.Drawing.Size(360, 30);
+            this.txtHoten.Size = new System.Drawing.Size(351, 30);
             this.txtHoten.TabIndex = 34;
             // 
             // label13
@@ -430,9 +435,9 @@
             // txtMaNV
             // 
             this.txtMaNV.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtMaNV.Location = new System.Drawing.Point(128, 46);
+            this.txtMaNV.Location = new System.Drawing.Point(137, 46);
             this.txtMaNV.Name = "txtMaNV";
-            this.txtMaNV.Size = new System.Drawing.Size(234, 30);
+            this.txtMaNV.Size = new System.Drawing.Size(225, 30);
             this.txtMaNV.TabIndex = 7;
             // 
             // label10
@@ -467,7 +472,7 @@
             this.cboLoc.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cboLoc.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cboLoc.FormattingEnabled = true;
-            this.cboLoc.Location = new System.Drawing.Point(622, 20);
+            this.cboLoc.Location = new System.Drawing.Point(93, 20);
             this.cboLoc.Name = "cboLoc";
             this.cboLoc.Size = new System.Drawing.Size(274, 31);
             this.cboLoc.TabIndex = 54;
@@ -476,7 +481,7 @@
             // 
             this.label12.AutoSize = true;
             this.label12.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label12.Location = new System.Drawing.Point(542, 23);
+            this.label12.Location = new System.Drawing.Point(13, 23);
             this.label12.Name = "label12";
             this.label12.Size = new System.Drawing.Size(76, 23);
             this.label12.TabIndex = 53;
@@ -486,7 +491,7 @@
             // 
             this.label11.AutoSize = true;
             this.label11.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label11.Location = new System.Drawing.Point(19, 23);
+            this.label11.Location = new System.Drawing.Point(545, 23);
             this.label11.Name = "label11";
             this.label11.Size = new System.Drawing.Size(120, 23);
             this.label11.TabIndex = 51;
@@ -495,13 +500,15 @@
             // txtTimkiem
             // 
             this.txtTimkiem.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtTimkiem.Location = new System.Drawing.Point(145, 20);
+            this.txtTimkiem.Location = new System.Drawing.Point(671, 20);
             this.txtTimkiem.Name = "txtTimkiem";
             this.txtTimkiem.Size = new System.Drawing.Size(215, 30);
             this.txtTimkiem.TabIndex = 50;
             // 
             // GrbDSNV
             // 
+            this.GrbDSNV.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left)));
             this.GrbDSNV.BackColor = System.Drawing.Color.White;
             this.GrbDSNV.Controls.Add(this.label1);
             this.GrbDSNV.Controls.Add(this.txtTongsoNV);
@@ -527,8 +534,7 @@
             // 
             // txtTongsoNV
             // 
-            this.txtTongsoNV.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
+            this.txtTongsoNV.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.txtTongsoNV.Location = new System.Drawing.Point(171, 385);
             this.txtTongsoNV.Name = "txtTongsoNV";
             this.txtTongsoNV.Size = new System.Drawing.Size(92, 30);
@@ -540,19 +546,41 @@
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.dgridNhanvien.BackgroundColor = System.Drawing.SystemColors.ButtonFace;
+            dataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle5.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(44)))), ((int)(((byte)(74)))));
+            dataGridViewCellStyle5.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle5.ForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle5.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(44)))), ((int)(((byte)(74)))));
+            dataGridViewCellStyle5.SelectionForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle5.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgridNhanvien.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle5;
             this.dgridNhanvien.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle1.BackColor = System.Drawing.SystemColors.Window;
-            dataGridViewCellStyle1.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle1.ForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle1.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle1.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.dgridNhanvien.DefaultCellStyle = dataGridViewCellStyle1;
+            dataGridViewCellStyle6.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle6.BackColor = System.Drawing.SystemColors.Window;
+            dataGridViewCellStyle6.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle6.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle6.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle6.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle6.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dgridNhanvien.DefaultCellStyle = dataGridViewCellStyle6;
+            this.dgridNhanvien.EnableHeadersVisualStyles = false;
             this.dgridNhanvien.Location = new System.Drawing.Point(14, 29);
             this.dgridNhanvien.Name = "dgridNhanvien";
+            dataGridViewCellStyle7.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle7.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(44)))), ((int)(((byte)(74)))));
+            dataGridViewCellStyle7.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle7.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle7.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle7.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle7.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgridNhanvien.RowHeadersDefaultCellStyle = dataGridViewCellStyle7;
+            this.dgridNhanvien.RowHeadersVisible = false;
             this.dgridNhanvien.RowHeadersWidth = 51;
+            dataGridViewCellStyle8.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(238)))), ((int)(((byte)(255)))));
+            dataGridViewCellStyle8.SelectionForeColor = System.Drawing.Color.Black;
+            this.dgridNhanvien.RowsDefaultCellStyle = dataGridViewCellStyle8;
             this.dgridNhanvien.RowTemplate.Height = 24;
+            this.dgridNhanvien.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dgridNhanvien.Size = new System.Drawing.Size(884, 341);
             this.dgridNhanvien.TabIndex = 0;
             this.dgridNhanvien.Click += new System.EventHandler(this.dgridNhanvien_Click);
@@ -562,7 +590,7 @@
             this.btnTimkiem.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(44)))), ((int)(((byte)(74)))));
             this.btnTimkiem.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnTimkiem.ForeColor = System.Drawing.Color.White;
-            this.btnTimkiem.Location = new System.Drawing.Point(366, 13);
+            this.btnTimkiem.Location = new System.Drawing.Point(892, 13);
             this.btnTimkiem.Name = "btnTimkiem";
             this.btnTimkiem.Size = new System.Drawing.Size(112, 42);
             this.btnTimkiem.TabIndex = 57;
@@ -590,10 +618,10 @@
             this.panel1.BackColor = System.Drawing.Color.White;
             this.panel1.Controls.Add(this.btnLammoi);
             this.panel1.Controls.Add(this.txtTimkiem);
-            this.panel1.Controls.Add(this.btnTimkiem);
-            this.panel1.Controls.Add(this.label11);
             this.panel1.Controls.Add(this.btnLoc);
             this.panel1.Controls.Add(this.label12);
+            this.panel1.Controls.Add(this.btnTimkiem);
+            this.panel1.Controls.Add(this.label11);
             this.panel1.Controls.Add(this.cboLoc);
             this.panel1.Location = new System.Drawing.Point(1, 53);
             this.panel1.Name = "panel1";
