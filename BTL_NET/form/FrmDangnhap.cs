@@ -1,5 +1,9 @@
+<<<<<<< HEAD
 ﻿using BTL_NET.Functions;
 using System;
+=======
+﻿using System;
+>>>>>>> origin/Hoàn
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -8,7 +12,10 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+<<<<<<< HEAD
 using BTL_NET.Models;
+=======
+>>>>>>> origin/Hoàn
 
 namespace BTL_NET.form
 {
@@ -17,6 +24,7 @@ namespace BTL_NET.form
         public FrmDangnhap()
         {
             InitializeComponent();
+<<<<<<< HEAD
 
         }
 
@@ -137,6 +145,8 @@ namespace BTL_NET.form
         private void pnlLeft_Paint(object sender, PaintEventArgs e)
         {
 
+=======
+>>>>>>> origin/Hoàn
         }
     }
 }

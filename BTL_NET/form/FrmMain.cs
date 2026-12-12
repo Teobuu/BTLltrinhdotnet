@@ -1,13 +1,21 @@
+<<<<<<< HEAD
 ﻿using BTL_NET.Models;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Data.SqlClient;
+=======
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+>>>>>>> origin/Hoàn
 using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+<<<<<<< HEAD
 using System.Windows.Forms;
 using static BTL_NET.Models.Phanquyen;
 
@@ -47,10 +55,23 @@ namespace BTL_NET.form
         {
             Nguoidung = user;
             frmDangnhap=loginForm;
+=======
+using System.Data.SqlClient;
+using System.Windows.Forms;
+
+namespace BTL_NET.form
+{
+    public partial class FrmMain : Form
+    {
+        public FrmMain()
+        {
+            InitializeComponent();
+>>>>>>> origin/Hoàn
         }
 
         private void FrmMain_Load(object sender, EventArgs e)
         {
+<<<<<<< HEAD
             this.WindowState = FormWindowState.Maximized;
             if (Nguoidung == null)
                 return;
@@ -87,6 +108,9 @@ namespace BTL_NET.form
             lblDanhmuc.Visible = PermissionManager.IsAdmin(Nguoidung);
             lblGiangvien.Visible = PermissionManager.IsAdmin(Nguoidung);
 
+=======
+            Function.Connect();
+>>>>>>> origin/Hoàn
         }
 
         private void lblHeaderTitle_Click(object sender, EventArgs e)
@@ -131,20 +155,33 @@ namespace BTL_NET.form
 
         private void button4_Click(object sender, EventArgs e)
         {
+<<<<<<< HEAD
             OpenChildForm(new BTL_NET.form.FrmHocvien());
+=======
+
+>>>>>>> origin/Hoàn
         }
 
         private void btnLopHocLichHoc_Click(object sender, EventArgs e)
         {
+<<<<<<< HEAD
             OpenChildForm(new BTL_NET.form.FrmLophoc());
+=======
+
+>>>>>>> origin/Hoàn
         }
 
         private void btnThuHocPhi_Click(object sender, EventArgs e)
         {
+<<<<<<< HEAD
+=======
+
+>>>>>>> origin/Hoàn
         }
 
         private void button1_Click(object sender, EventArgs e)
         {
+<<<<<<< HEAD
             if(MessageBox.Show("Bạn có chắc chắn muốn đăng xuất không?","Xác nhận đăng xuất", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
             {
                 // Hiển thị lại Form đăng nhập
@@ -211,6 +248,9 @@ namespace BTL_NET.form
         private void btnDiemdanh_Click(object sender, EventArgs e)
         {
             OpenChildForm(new BTL_NET.form.FrmLichhoc());
+=======
+
+>>>>>>> origin/Hoàn
         }
     }
 }

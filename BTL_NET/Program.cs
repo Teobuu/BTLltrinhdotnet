@@ -17,7 +17,11 @@ namespace BTL_NET
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
+<<<<<<< HEAD
             Application.Run(new FrmDangnhap());
+=======
+            Application.Run(new FrmMain());
+>>>>>>> origin/Hoàn
         }
     }
 }

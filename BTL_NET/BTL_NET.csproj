@@ -76,6 +76,12 @@
     <Compile Include="form\Giang_vien\FrmDiemdanhvabaocao.Designer.cs">
       <DependentUpon>FrmDiemdanhvabaocao.cs</DependentUpon>
     </Compile>
+    <Compile Include="form\FrmDangnhap.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="form\FrmDangnhap.Designer.cs">
+      <DependentUpon>FrmDangnhap.cs</DependentUpon>
+    </Compile>
     <Compile Include="form\Danh_muc\FrmHocvien.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -113,6 +119,7 @@
       <DependentUpon>FrmTuyensinh.cs</DependentUpon>
     </Compile>
     <Compile Include="Function.cs" />
+<<<<<<< HEAD
     <Compile Include="Functions\FuncDangnhap.cs" />
     <Compile Include="Models\Phanquyen.cs" />
     <Compile Include="Models\Users.cs" />
@@ -133,6 +140,13 @@
     <EmbeddedResource Include="form\FrmTrangchu.resx">
       <DependentUpon>FrmTrangchu.cs</DependentUpon>
     </EmbeddedResource>
+=======
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <EmbeddedResource Include="form\FrmMain.resx">
+      <DependentUpon>FrmMain.cs</DependentUpon>
+    </EmbeddedResource>
+>>>>>>> origin/Hoàn
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>

@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+<<<<<<< HEAD
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FrmDangnhap));
             this.pnlLeft = new System.Windows.Forms.Panel();
             this.pnlRight = new System.Windows.Forms.Panel();
@@ -276,5 +277,14 @@
         private System.Windows.Forms.Label lblIconUser;
         private System.Windows.Forms.Panel pnlTitleUnderline;
         private System.Windows.Forms.Label lblFormTitle;
+=======
+            this.components = new System.ComponentModel.Container();
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.ClientSize = new System.Drawing.Size(800, 450);
+            this.Text = "FrmDangnhap";
+        }
+
+        #endregion
+>>>>>>> origin/Hoàn
     }
 }
