@@ -79,7 +79,7 @@
             this.btnLammoi.BackColor = System.Drawing.Color.DarkOrange;
             this.btnLammoi.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnLammoi.ForeColor = System.Drawing.Color.White;
-            this.btnLammoi.Location = new System.Drawing.Point(1045, 12);
+            this.btnLammoi.Location = new System.Drawing.Point(1074, 12);
             this.btnLammoi.Name = "btnLammoi";
             this.btnLammoi.Size = new System.Drawing.Size(101, 42);
             this.btnLammoi.TabIndex = 50;
@@ -92,7 +92,7 @@
             this.btnTimkiem.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(44)))), ((int)(((byte)(74)))));
             this.btnTimkiem.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnTimkiem.ForeColor = System.Drawing.Color.White;
-            this.btnTimkiem.Location = new System.Drawing.Point(926, 12);
+            this.btnTimkiem.Location = new System.Drawing.Point(955, 12);
             this.btnTimkiem.Name = "btnTimkiem";
             this.btnTimkiem.Size = new System.Drawing.Size(113, 42);
             this.btnTimkiem.TabIndex = 49;
@@ -417,14 +417,15 @@
             this.label11.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label11.Location = new System.Drawing.Point(545, 22);
             this.label11.Name = "label11";
-            this.label11.Size = new System.Drawing.Size(109, 23);
+            this.label11.Size = new System.Drawing.Size(140, 23);
             this.label11.TabIndex = 43;
-            this.label11.Text = "Tên học viên:";
+            this.label11.Text = "Mã/Tên học viên:";
+            this.label11.Click += new System.EventHandler(this.label11_Click);
             // 
             // txtTimkiem
             // 
             this.txtTimkiem.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtTimkiem.Location = new System.Drawing.Point(662, 19);
+            this.txtTimkiem.Location = new System.Drawing.Point(691, 19);
             this.txtTimkiem.Name = "txtTimkiem";
             this.txtTimkiem.Size = new System.Drawing.Size(258, 30);
             this.txtTimkiem.TabIndex = 42;

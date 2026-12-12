@@ -83,7 +83,7 @@
             this.btnLammoi.BackColor = System.Drawing.Color.DarkOrange;
             this.btnLammoi.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnLammoi.ForeColor = System.Drawing.Color.White;
-            this.btnLammoi.Location = new System.Drawing.Point(1009, 13);
+            this.btnLammoi.Location = new System.Drawing.Point(1040, 13);
             this.btnLammoi.Name = "btnLammoi";
             this.btnLammoi.Size = new System.Drawing.Size(101, 42);
             this.btnLammoi.TabIndex = 58;
@@ -150,7 +150,7 @@
             this.txtTaikhoan.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtTaikhoan.Location = new System.Drawing.Point(489, 248);
             this.txtTaikhoan.Name = "txtTaikhoan";
-            this.txtTaikhoan.Size = new System.Drawing.Size(241, 30);
+            this.txtTaikhoan.Size = new System.Drawing.Size(97, 30);
             this.txtTaikhoan.TabIndex = 60;
             // 
             // label4
@@ -162,9 +162,9 @@
             this.label4.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label4.Location = new System.Drawing.Point(374, 253);
             this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(86, 23);
+            this.label4.Size = new System.Drawing.Size(114, 23);
             this.label4.TabIndex = 59;
-            this.label4.Text = "Tài khoản:";
+            this.label4.Text = "Mã tài khoản:";
             // 
             // txtDiachi
             // 
@@ -437,7 +437,7 @@
             this.txtMaNV.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtMaNV.Location = new System.Drawing.Point(137, 46);
             this.txtMaNV.Name = "txtMaNV";
-            this.txtMaNV.Size = new System.Drawing.Size(225, 30);
+            this.txtMaNV.Size = new System.Drawing.Size(96, 30);
             this.txtMaNV.TabIndex = 7;
             // 
             // label10
@@ -493,14 +493,15 @@
             this.label11.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label11.Location = new System.Drawing.Point(545, 23);
             this.label11.Name = "label11";
-            this.label11.Size = new System.Drawing.Size(120, 23);
+            this.label11.Size = new System.Drawing.Size(151, 23);
             this.label11.TabIndex = 51;
-            this.label11.Text = "Tên nhân viên:";
+            this.label11.Text = "Mã/Tên nhân viên:";
+            this.label11.Click += new System.EventHandler(this.label11_Click);
             // 
             // txtTimkiem
             // 
             this.txtTimkiem.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtTimkiem.Location = new System.Drawing.Point(671, 20);
+            this.txtTimkiem.Location = new System.Drawing.Point(702, 20);
             this.txtTimkiem.Name = "txtTimkiem";
             this.txtTimkiem.Size = new System.Drawing.Size(215, 30);
             this.txtTimkiem.TabIndex = 50;
@@ -582,7 +583,7 @@
             this.btnTimkiem.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(44)))), ((int)(((byte)(74)))));
             this.btnTimkiem.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnTimkiem.ForeColor = System.Drawing.Color.White;
-            this.btnTimkiem.Location = new System.Drawing.Point(892, 13);
+            this.btnTimkiem.Location = new System.Drawing.Point(923, 13);
             this.btnTimkiem.Name = "btnTimkiem";
             this.btnTimkiem.Size = new System.Drawing.Size(112, 42);
             this.btnTimkiem.TabIndex = 57;

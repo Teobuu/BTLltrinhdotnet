@@ -81,7 +81,7 @@ namespace BTL_NET.form.Danh_muc
             if (btnThem.Enabled == false)
             {
                 MessageBox.Show("Đang ở chế độ thêm mới!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                txtMaNV.Focus();
+                txtHoten.Focus();
                 return;
             }
             if (tblNhanVien.Rows.Count == 0)
@@ -130,10 +130,147 @@ namespace BTL_NET.form.Danh_muc
             }
             if (tblNhanVien.Rows.Count == 0)
             {
-                MessageBox.Show("Không còn dữ liệu", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show("Không còn dữ liệu!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
-            if (txtHoten.Text == "")
+            if (txtHoten.Text.Trim() == "")
+            {
+                MessageBox.Show("Bạn chưa nhập họ tên nhân viên!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                txtHoten.Focus();
+                return;
+            }
+            if (!mskNgaysinh.MaskCompleted)
+            {
+                MessageBox.Show("Bạn phải nhập đầy đủ ngày sinh nhân viên!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                mskNgaysinh.Focus();
+                return;
+            }
+            if (!KimThiLan.IsDate(mskNgaysinh.Text))
+            {
+                MessageBox.Show("Ngày sinh không đúng định dạng ngày/tháng/năm. Bạn phải nhập lại ngày sinh nhân viên!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                mskNgaysinh.Text = "";
+                mskNgaysinh.Focus();
+                return;
+            }
+            //Kiểm tra tuổi của nhân viên
+            DateTime ns = Convert.ToDateTime(KimThiLan.ConvertDateTime(mskNgaysinh.Text));
+            int tuoi = DateTime.Today.Year - ns.Year;
+            if (ns.Date > DateTime.Today.AddYears(-tuoi)) tuoi--;
+            if (tuoi < 18)
+            {
+                MessageBox.Show("Nhân viên phải đủ 18 tuổi! Nhập lại ngày sinh", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                mskNgaysinh.Text = "";
+                mskNgaysinh.Focus();
+                return;
+            }
+
+            if (!mskSDT.MaskCompleted)
+            {
+                MessageBox.Show("Bạn phải nhập đầy đủ số điện thoại của nhân viên", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                mskSDT.Focus();
+                return;
+            }
+            string sdt = KimThiLan.GetFielValues("select MaNV from Nhan_Vien where SDT = '" + mskSDT.Text + "' and MaNV <> '" + txtMaNV.Text + "'");
+            if (sdt != "")
+            {
+                MessageBox.Show("Số điện thoại đã tồn tại! Nhập lại số điện thoại", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                mskSDT.Text = "";
+                mskSDT.Focus();
+                return;
+            }
+
+            if (txtEmail.Text.Trim() == "")
+            {
+                MessageBox.Show("Chưa nhập email của nhân viên!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                txtEmail.Focus();
+                return;
+            }
+            string email = KimThiLan.GetFielValues("select MaNV from Nhan_Vien where Email = N'" + txtEmail.Text.Trim() + "' and MaNV <> '" + txtMaNV.Text + "'");
+            if (email != "")
+            {
+                MessageBox.Show("Email đã tồn tại! Nhập lại email", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                txtEmail.Text = "";
+                txtEmail.Focus();
+                return;
+            }
+
+            if (!mskNgayvaolam.MaskCompleted)
+            {
+                MessageBox.Show("Bạn phải nhập đầy đủ ngày vào làm của nhân viên", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                mskNgayvaolam.Focus();
+                return;
+            }
+            if (!KimThiLan.IsDate(mskNgayvaolam.Text))
+            {
+                MessageBox.Show("Ngày vào làm không đúng định dạng ngày/tháng/năm. Bạn phải nhập lại ngày vào làm của nhân viên!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                mskNgayvaolam.Text = "";
+                mskNgayvaolam.Focus();
+                return;
+            }
+            //Kiểm tra ngày vào làm
+            DateTime nvl = Convert.ToDateTime(KimThiLan.ConvertDateTime(mskNgayvaolam.Text));
+            if (nvl > DateTime.Now)
+            {
+                MessageBox.Show("Ngày vào làm không hợp lệ! Phải nhỏ hơn hoặc bằng ngày hiện tại", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                mskNgayvaolam.Text = "";
+                mskNgayvaolam.Focus();
+                return;
+            }
+
+            if (txtDiachi.Text.Trim() == "")
+            {
+                MessageBox.Show("Chưa nhập địa chỉ của nhân viên!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                txtDiachi.Focus();
+                return;
+            }
+
+            if (cboChucvu.SelectedValue == null)
+            {
+                MessageBox.Show("Bạn chưa chọn chức vụ cho nhân viên!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                cboChucvu.Focus();
+                return;
+            }
+            string gt;
+            if (rdoNam.Checked) gt = "Nam";
+            else if (rdoNu.Checked) gt = "Nữ";
+            else if (rdoKhac.Checked) gt = "Khác";
+            else
+            {
+                MessageBox.Show("Bạn phải chọn giới tính nhân viên", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                rdoNam.Focus();
+                return;
+            }
+            string sql = "update Nhan_Vien set HoTen=N'" + txtHoten.Text + "',GioiTinh=N'" + gt + "',NgaySinh='" + KimThiLan.ConvertDateTime(mskNgaysinh.Text) + "',SDT='" + mskSDT.Text + "',Email=N'" + txtEmail.Text + "',NgayVaoLam='" + KimThiLan.ConvertDateTime(mskNgayvaolam.Text) + "', DiaChi=N'" + txtDiachi.Text.Trim()+"',MaChucVu=" + cboChucvu.SelectedValue +" where MaNV=" + txtMaNV.Text+"";
+            KimThiLan.Runsql(sql);
+            load_data();
+            btnBoqua.Enabled = false;
+            reset();
+        }
+
+        private void btnXoa_Click(object sender, EventArgs e)
+        {
+            if (txtMaNV.Text == "")
+            {
+                MessageBox.Show("Bạn chưa chọn bản ghi nào!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+            if (tblNhanVien.Rows.Count == 0)
+            {
+                MessageBox.Show("Không còn dữ liệu?", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+            if (MessageBox.Show("Bạn có muốn xóa bản ghi không?", "Thông báo", MessageBoxButtons.OKCancel, MessageBoxIcon.Question) == DialogResult.OK)
+            {
+                string sql = "delete Nhan_Vien where MaNV=" + txtMaNV.Text;
+                KimThiLan.RunsqlDev(sql);
+                load_data();
+                reset();
+            }
+        }
+
+        private void btnLuu_Click(object sender, EventArgs e)
+        {
+            if (txtHoten.Text.Trim() == "")
             {
                 MessageBox.Show("Chưa nhập họ tên nhân viên!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 txtHoten.Focus();
@@ -147,18 +284,16 @@ namespace BTL_NET.form.Danh_muc
             }
             if (!KimThiLan.IsDate(mskNgaysinh.Text))
             {
-                MessageBox.Show("Bạn phải nhập lại ngày sinh nhân viên!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show("Ngày sinh không đúng định dạng ngày/tháng/năm. Bạn phải nhập lại ngày sinh nhân viên!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 mskNgaysinh.Text = "";
                 mskNgaysinh.Focus();
                 return;
             }
             //Kiểm tra tuổi của nhân viên
             DateTime ns = Convert.ToDateTime(KimThiLan.ConvertDateTime(mskNgaysinh.Text));
-            int tuoi = DateTime.Today.Year - ns.Year;
-            if (ns.Date > DateTime.Today.AddYears(-tuoi)) tuoi--;
-            if (tuoi < 18)
+            if (DateTime.Now.Year - ns.Year < 18)
             {
-                MessageBox.Show("Nhân viên phải đủ 18 tuổi! Nhập lại", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show("Nhân viên phải đủ 18 tuổi! Nhập lại ngày sinh", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 mskNgaysinh.Text = "";
                 mskNgaysinh.Focus();
                 return;
@@ -188,138 +323,21 @@ namespace BTL_NET.form.Danh_muc
             string email = KimThiLan.GetFielValues("select MaNV from Nhan_Vien where Email = N'" + txtEmail.Text.Trim() + "' and MaNV <> '" + txtMaNV.Text + "'");
             if (email != "")
             {
-                MessageBox.Show("Email đã tồn tại! Nhập lại", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show("Email đã tồn tại! Nhập lại email", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 txtEmail.Text = "";
                 txtEmail.Focus();
                 return;
             }
 
-            if (!KimThiLan.IsDate(mskNgayvaolam.Text))
+            if (!mskNgayvaolam.MaskCompleted)
             {
-                MessageBox.Show("Bạn phải nhập lại ngày vào làm của nhân viên!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                mskNgaysinh.Text = "";
+                MessageBox.Show("Bạn phải nhập đầy đủ ngày vào làm của nhân viên", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 mskNgayvaolam.Focus();
                 return;
             }
-            //Kiểm tra ngày vào làm
-            DateTime nvl = Convert.ToDateTime(KimThiLan.ConvertDateTime(mskNgayvaolam.Text));
-            if (nvl > DateTime.Now)
-            {
-                MessageBox.Show("Ngày vào làm không hợp lệ! Phải nhỏ hơn hoặc bằng ngày hiện tại", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                mskNgayvaolam.Text = "";
-                mskNgayvaolam.Focus();
-                return;
-            }
-
-            if (txtDiachi.Text == "")
-            {
-                MessageBox.Show("Chưa nhập địa chỉ của nhân viên!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                txtDiachi.Focus();
-                return;
-            }
-
-            if (cboChucvu.SelectedValue == null)
-            {
-                MessageBox.Show("Bạn chưa chọn chức vụ cho nhân viên!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                cboChucvu.Focus();
-                return;
-            }
-
-            string gt;
-            if (rdoNam.Checked) gt = "Nam";
-            else if (rdoNu.Checked) gt = "Nữ";
-            else if (rdoKhac.Checked) gt = "Khác";
-            else
-            {
-                MessageBox.Show("Bạn phải chọn giới tính nhân viên", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                rdoNam.Focus();
-                return;
-            }
-
-            string sql = "update Nhan_Vien set HoTen=N'" + txtHoten.Text + "',GioiTinh=N'" + gt + "',NgaySinh='" + KimThiLan.ConvertDateTime(mskNgaysinh.Text) + "',SDT='" + mskSDT.Text + "',Email=N'" + txtEmail.Text + "',NgayVaoLam='" + KimThiLan.ConvertDateTime(mskNgayvaolam.Text) + "', DiaChi=N'" + txtDiachi.Text.Trim()+"',MaChucVu=" + cboChucvu.SelectedValue +" where MaNV=" + txtMaNV.Text+"";
-            KimThiLan.Runsql(sql);
-            load_data();
-            btnBoqua.Enabled = true;
-            reset();
-        }
-
-        private void btnXoa_Click(object sender, EventArgs e)
-        {
-            if (txtMaNV.Text == "")
-            {
-                MessageBox.Show("Bạn chưa chọn bản ghi nào!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                return;
-            }
-            if (tblNhanVien.Rows.Count == 0)
-            {
-                MessageBox.Show("Không còn dữ liệu", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                return;
-            }
-            if (MessageBox.Show("Bạn có muốn xóa không?", "Thông báo", MessageBoxButtons.OKCancel, MessageBoxIcon.Question) == DialogResult.OK)
-            {
-                string sql = "delete Nhan_Vien where MaNV=" + txtMaNV.Text;
-                KimThiLan.RunsqlDev(sql);
-                load_data();
-                reset();
-            }
-        }
-
-        private void btnLuu_Click(object sender, EventArgs e)
-        {
-            if (txtHoten.Text == "")
-            {
-                MessageBox.Show("Chưa nhập họ tên nhân viên!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                txtHoten.Focus();
-                return;
-            }
-            if (!mskNgaysinh.MaskCompleted)
-            {
-                MessageBox.Show("Bạn phải nhập đầy đủ ngày sinh nhân viên!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                mskNgaysinh.Focus();
-                return;
-            }
-            if (!KimThiLan.IsDate(mskNgaysinh.Text))
-            {
-                MessageBox.Show("Bạn phải nhập lại ngày sinh nhân viên!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                mskNgaysinh.Text = "";
-                mskNgaysinh.Focus();
-                return;
-            }
-            //Kiểm tra tuổi của nhân viên
-            DateTime ns = Convert.ToDateTime(KimThiLan.ConvertDateTime(mskNgaysinh.Text));
-            if (DateTime.Now.Year - ns.Year < 18)
-            {
-                MessageBox.Show("Nhân viên phải đủ 18 tuổi! Nhập lại", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                mskNgaysinh.Text = "";
-                mskNgaysinh.Focus();
-                return;
-            }
-
-            if (!mskSDT.MaskCompleted)
-            {
-                MessageBox.Show("Bạn phải nhập đầy đủ số điện thoại của nhân viên", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                mskSDT.Focus();
-                return;
-            }
-            string sdt = KimThiLan.GetFielValues("select MaNV from Nhan_Vien where SDT = '" + mskSDT.Text + "' and MaNV <> '" + txtMaNV.Text + "'");
-            if (sdt != "")
-            {
-                MessageBox.Show("Số điện thoại đã tồn tại! Nhập lại", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                mskSDT.Text = "";
-                mskSDT.Focus();
-                return;
-            }
-
-            if (txtEmail.Text.Trim() == "")
-            {
-                MessageBox.Show("Chưa nhập email của nhân viên!", "Thôn báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                txtEmail.Focus();
-                return;
-            }
-
             if (!KimThiLan.IsDate(mskNgayvaolam.Text))
             {
-                MessageBox.Show("Bạn phải nhập lại ngày vào làm của nhân viên!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show("Ngày vào làm không đúng định dạng ngày/tháng/năm. Bạn phải nhập lại ngày vào làm của nhân viên!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 mskNgayvaolam.Text = "";
                 mskNgayvaolam.Focus();
                 return;
@@ -358,16 +376,6 @@ namespace BTL_NET.form.Danh_muc
                 rdoNam.Focus();
                 return;
             }
-
-            string kt = KimThiLan.GetFielValues("select Email from Nhan_Vien where Email = N'" + txtEmail.Text.Trim() + "'");
-            if (kt != "")
-            {
-                MessageBox.Show("Email đã tồn tại! Nhập lại", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                txtEmail.Text = "";
-                txtEmail.Focus();
-                return;
-            }
-
             string sql = "insert into Nhan_Vien(HoTen,GioiTinh,NgaySinh,SDT,Email,NgayVaoLam,DiaChi, MaChucVu) values(N'" + txtHoten.Text + "',N'" + gt + "','" + KimThiLan.ConvertDateTime(mskNgaysinh.Text) + "','" + mskSDT.Text + "',N'" + txtEmail.Text + "','" + KimThiLan.ConvertDateTime(mskNgayvaolam.Text) + "', N'"+txtDiachi.Text+"'," + cboChucvu.SelectedValue + ")";
             KimThiLan.Runsql(sql);
             load_data();
@@ -391,7 +399,7 @@ namespace BTL_NET.form.Danh_muc
         private void LocDuLieu()
         {
             string tukhoa = txtTimkiem.Text.Trim();
-            if (tukhoa == "" && cboLoc.SelectedIndex == -1)
+            if (tukhoa == "" && cboLoc.SelectedValue == null)
             {
                 MessageBox.Show("Nhập tên nhân viên hoặc chọn chức vụ cần lọc!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
@@ -401,14 +409,16 @@ namespace BTL_NET.form.Danh_muc
             if (cboLoc.SelectedValue != null)
                 sql += " and MaChucVu = " + cboLoc.SelectedValue;
             if (tukhoa != "")
-                sql += " and HoTen like N'%" + tukhoa + "%'";
+                sql += " and (HoTen like N'%" + tukhoa + "%' or cast(MaNV as nvarchar) = '" + tukhoa + "')";
             sql += " order by MaNV";
 
             DataTable tbl = KimThiLan.GetDataToTable(sql);
-            dgridNhanvien.DataSource = tbl;                        
-            txtTongsoNV.Text = tbl.Rows.Count.ToString();
             if (tbl.Rows.Count == 0)
                 MessageBox.Show("Không tìm thấy nhân viên phù hợp!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            else
+                MessageBox.Show("Có "+ tbl.Rows.Count + " bản ghi thỏa mãn điều kiện", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            dgridNhanvien.DataSource = tbl;
+            txtTongsoNV.Text = tbl.Rows.Count.ToString();
         }
         private void btnTimkiem_Click(object sender, EventArgs e)
         {
@@ -430,6 +440,11 @@ namespace BTL_NET.form.Danh_muc
         }
 
         private void lblHeaderTitle_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label11_Click(object sender, EventArgs e)
         {
 
         }
