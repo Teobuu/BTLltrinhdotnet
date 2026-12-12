@@ -1,23 +1,27 @@
-﻿using BTL_NET.form;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
+using System.Data;
 using System.Windows.Forms;
 
-namespace BTL_NET
+namespace BTL_Net
 {
     internal static class Program
     {
-        /// <summary>
-        /// The main entry point for the application.
-        /// </summary>
         [STAThread]
         static void Main()
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new FrmMain());
+
+            // Giả lập đăng nhập (đổi VT_ADMIN sang VT_KETOAN hoặc VT_GIANGVIEN để test chặn quyền)
+            Class.Session.DangNhap(1, "admin", "Nguyễn Văn Quản", Class.Session.VT_ADMIN);
+
+            Class.Functions.Ketnoi();
+            if (Class.Functions.Conn == null || Class.Functions.Conn.State != ConnectionState.Open)
+                return;
+
+            Application.Run(new FrmLopHoc());
+
+            Class.Functions.Khongketnoi();
         }
     }
 }
