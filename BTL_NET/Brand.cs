@@ -3,9 +3,9 @@ using System.Drawing;
 using System.Reflection;
 using System.Windows.Forms;
 
-namespace BTL_Net.Class
+namespace BTL_NET
 {
-    internal static class Brand
+    public class Brand
     {
         public static readonly Color NavyBlue = Color.FromArgb(17, 44, 74);         // #112C4A
         public static readonly Color PrimaryBlue = Color.FromArgb(40, 120, 184);    // #2878B8

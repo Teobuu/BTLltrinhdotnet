@@ -21,5 +21,15 @@ namespace BTL_NET.form.Ke_toan
         {
 
         }
+
+        private void panel1_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void btnLammoi_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

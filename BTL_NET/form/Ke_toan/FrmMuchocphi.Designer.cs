@@ -29,6 +29,7 @@
         private void InitializeComponent()
         {
             this.panel1 = new System.Windows.Forms.Panel();
+            this.checkBox1 = new System.Windows.Forms.CheckBox();
             this.btnLammoi = new System.Windows.Forms.Button();
             this.txtTimkiem = new System.Windows.Forms.TextBox();
             this.label11 = new System.Windows.Forms.Label();
@@ -39,12 +40,15 @@
             this.txtTongsoHV = new System.Windows.Forms.TextBox();
             this.dgridHocvien = new System.Windows.Forms.DataGridView();
             this.cboThongtinHV = new System.Windows.Forms.GroupBox();
+            this.textBox1 = new System.Windows.Forms.TextBox();
+            this.maskedTextBox1 = new System.Windows.Forms.MaskedTextBox();
             this.numericUpDown1 = new System.Windows.Forms.NumericUpDown();
             this.textBox3 = new System.Windows.Forms.TextBox();
             this.textBox2 = new System.Windows.Forms.TextBox();
             this.comboBox2 = new System.Windows.Forms.ComboBox();
             this.label14 = new System.Windows.Forms.Label();
             this.label9 = new System.Windows.Forms.Label();
+            this.label7 = new System.Windows.Forms.Label();
             this.btnLuu = new System.Windows.Forms.Button();
             this.btnSua = new System.Windows.Forms.Button();
             this.btnXoa = new System.Windows.Forms.Button();
@@ -57,10 +61,6 @@
             this.label13 = new System.Windows.Forms.Label();
             this.txtMaHV = new System.Windows.Forms.TextBox();
             this.label10 = new System.Windows.Forms.Label();
-            this.label7 = new System.Windows.Forms.Label();
-            this.maskedTextBox1 = new System.Windows.Forms.MaskedTextBox();
-            this.textBox1 = new System.Windows.Forms.TextBox();
-            this.checkBox1 = new System.Windows.Forms.CheckBox();
             this.panel1.SuspendLayout();
             this.GrbDSHV.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgridHocvien)).BeginInit();
@@ -82,6 +82,17 @@
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(1378, 70);
             this.panel1.TabIndex = 53;
+            // 
+            // checkBox1
+            // 
+            this.checkBox1.AutoSize = true;
+            this.checkBox1.Font = new System.Drawing.Font("Segoe UI", 10.2F);
+            this.checkBox1.Location = new System.Drawing.Point(584, 22);
+            this.checkBox1.Name = "checkBox1";
+            this.checkBox1.Size = new System.Drawing.Size(246, 27);
+            this.checkBox1.TabIndex = 23;
+            this.checkBox1.Text = "Chỉ hiện mức đang áp dụng";
+            this.checkBox1.UseVisualStyleBackColor = true;
             // 
             // btnLammoi
             // 
@@ -215,6 +226,22 @@
             this.cboThongtinHV.TabStop = false;
             this.cboThongtinHV.Text = "Thông tin mức học phí";
             // 
+            // textBox1
+            // 
+            this.textBox1.Location = new System.Drawing.Point(154, 344);
+            this.textBox1.Name = "textBox1";
+            this.textBox1.Size = new System.Drawing.Size(323, 30);
+            this.textBox1.TabIndex = 65;
+            // 
+            // maskedTextBox1
+            // 
+            this.maskedTextBox1.Location = new System.Drawing.Point(151, 303);
+            this.maskedTextBox1.Mask = "00/00/0000";
+            this.maskedTextBox1.Name = "maskedTextBox1";
+            this.maskedTextBox1.Size = new System.Drawing.Size(202, 30);
+            this.maskedTextBox1.TabIndex = 64;
+            this.maskedTextBox1.ValidatingType = typeof(System.DateTime);
+            // 
             // numericUpDown1
             // 
             this.numericUpDown1.Location = new System.Drawing.Point(154, 216);
@@ -265,6 +292,15 @@
             this.label9.Size = new System.Drawing.Size(118, 23);
             this.label9.TabIndex = 53;
             this.label9.Text = "Ngày hết hạn:";
+            // 
+            // label7
+            // 
+            this.label7.AutoSize = true;
+            this.label7.Location = new System.Drawing.Point(29, 87);
+            this.label7.Name = "label7";
+            this.label7.Size = new System.Drawing.Size(86, 23);
+            this.label7.TabIndex = 52;
+            this.label7.Text = "Khóa học:";
             // 
             // btnLuu
             // 
@@ -386,42 +422,6 @@
             this.label10.TabIndex = 6;
             this.label10.Text = "Mã học phí:";
             // 
-            // label7
-            // 
-            this.label7.AutoSize = true;
-            this.label7.Location = new System.Drawing.Point(29, 87);
-            this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(86, 23);
-            this.label7.TabIndex = 52;
-            this.label7.Text = "Khóa học:";
-            // 
-            // maskedTextBox1
-            // 
-            this.maskedTextBox1.Location = new System.Drawing.Point(151, 303);
-            this.maskedTextBox1.Mask = "00/00/0000";
-            this.maskedTextBox1.Name = "maskedTextBox1";
-            this.maskedTextBox1.Size = new System.Drawing.Size(202, 30);
-            this.maskedTextBox1.TabIndex = 64;
-            this.maskedTextBox1.ValidatingType = typeof(System.DateTime);
-            // 
-            // textBox1
-            // 
-            this.textBox1.Location = new System.Drawing.Point(154, 344);
-            this.textBox1.Name = "textBox1";
-            this.textBox1.Size = new System.Drawing.Size(323, 30);
-            this.textBox1.TabIndex = 65;
-            // 
-            // checkBox1
-            // 
-            this.checkBox1.AutoSize = true;
-            this.checkBox1.Font = new System.Drawing.Font("Segoe UI", 10.2F);
-            this.checkBox1.Location = new System.Drawing.Point(584, 22);
-            this.checkBox1.Name = "checkBox1";
-            this.checkBox1.Size = new System.Drawing.Size(246, 27);
-            this.checkBox1.TabIndex = 23;
-            this.checkBox1.Text = "Chỉ hiện mức đang áp dụng";
-            this.checkBox1.UseVisualStyleBackColor = true;
-            // 
             // FrmMuchocphi
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -433,6 +433,7 @@
             this.Controls.Add(this.panel1);
             this.Name = "FrmMuchocphi";
             this.Text = "FrmMuchocphi";
+            this.Load += new System.EventHandler(this.FrmMuchocphi_Load);
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
             this.GrbDSHV.ResumeLayout(false);

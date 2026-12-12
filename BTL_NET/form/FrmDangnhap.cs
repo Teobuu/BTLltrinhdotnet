@@ -1,9 +1,7 @@
-<<<<<<< HEAD
-﻿using BTL_NET.Functions;
+using BTL_NET;
+using BTL_NET.Functions;
+using BTL_NET.Models;
 using System;
-=======
-﻿using System;
->>>>>>> origin/Hoàn
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -12,10 +10,6 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-<<<<<<< HEAD
-using BTL_NET.Models;
-=======
->>>>>>> origin/Hoàn
 
 namespace BTL_NET.form
 {
@@ -24,7 +18,6 @@ namespace BTL_NET.form
         public FrmDangnhap()
         {
             InitializeComponent();
-<<<<<<< HEAD
 
         }
 
@@ -48,7 +41,7 @@ namespace BTL_NET.form
             // Hiển thị tên đăng nhập đã lưu
             txtTendangnhap.Text = Properties.Settings.Default.TenDangNhap;
 
-         
+
         }
 
         private void btnDangNhap_Click(object sender, EventArgs e)
@@ -57,9 +50,9 @@ namespace BTL_NET.form
             string password = txtMatkhau.Text.Trim();
 
             // Kiểm tra thông tin nhập vào
-            if (username=="")
+            if (username == "")
             {
-                MessageBox.Show( "Vui lòng nhập tên đăng nhập!", "Thông báo",MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show("Vui lòng nhập tên đăng nhập!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 txtTendangnhap.Focus();
                 return;
             }
@@ -76,8 +69,8 @@ namespace BTL_NET.form
             // Kiểm tra kết quả đăng nhập
             if (user == null)
             {
-                MessageBox.Show(message, "Đăng nhập thất bại",MessageBoxButtons.OK,MessageBoxIcon.Error);
-                
+                MessageBox.Show(message, "Đăng nhập thất bại", MessageBoxButtons.OK, MessageBoxIcon.Error);
+
                 return;
             }
 
@@ -85,19 +78,19 @@ namespace BTL_NET.form
             {
                 // Lưu tên đăng nhập
                 Properties.Settings.Default.TenDangNhap = username;
-                
+
             }
             else
             {
                 // Xóa tên đăng nhập đã lưu nếu không chọn ghi nhớ
                 Properties.Settings.Default.TenDangNhap = "";
-                
+
             }
             Properties.Settings.Default.Save();
 
             // Thông báo đăng nhập thành công
-            MessageBox.Show( "Đăng nhập thành công!\nXin chào " + user.TenDangNhap, "Thông báo", MessageBoxButtons.OK,MessageBoxIcon.Information);
-            FrmMain frm = new FrmMain(user);
+            MessageBox.Show("Đăng nhập thành công!\nXin chào " + user.TenDangNhap, "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            FrmMain frm = new FrmMain(user, this);
             // Ẩn Form đăng nhập
             this.Hide();
             // Đóng ứng dụng khi Form chính đóng
@@ -123,7 +116,7 @@ namespace BTL_NET.form
 
         private void btnHienmatkhau_Click(object sender, EventArgs e)
         {
-            if(txtMatkhau.UseSystemPasswordChar)
+            if (txtMatkhau.UseSystemPasswordChar)
             {
                 // Hiển thị mật khẩu
                 txtMatkhau.UseSystemPasswordChar = false;
@@ -145,8 +138,6 @@ namespace BTL_NET.form
         private void pnlLeft_Paint(object sender, PaintEventArgs e)
         {
 
-=======
->>>>>>> origin/Hoàn
         }
     }
 }

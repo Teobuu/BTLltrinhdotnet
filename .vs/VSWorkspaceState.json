@@ -2,8 +2,10 @@
   "ExpandedNodes": [
     "",
     "\\BTL_NET",
-    "\\BTL_NET\\form"
+    "\\BTL_NET\\form",
+    "\\BTL_NET\\form\\Danh_muc",
+    "\\BTL_NET\\form\\Ke_toan"
   ],
-  "SelectedNode": "\\BTL_NET\\form\\FrmDangnhap.Designer.cs",
+  "SelectedNode": "\\BTL_NET",
   "PreviewInSolutionExplorer": false
 }

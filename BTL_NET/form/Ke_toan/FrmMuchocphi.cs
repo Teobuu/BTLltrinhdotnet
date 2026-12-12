@@ -21,5 +21,10 @@ namespace BTL_NET.form.Ke_toan
         {
 
         }
+
+        private void FrmMuchocphi_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }

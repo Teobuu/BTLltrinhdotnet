@@ -433,5 +433,10 @@ namespace BTL_NET.form.Danh_muc
         {
 
         }
+
+        private void cboThongtinNV_Enter(object sender, EventArgs e)
+        {
+
+        }
     }
 }

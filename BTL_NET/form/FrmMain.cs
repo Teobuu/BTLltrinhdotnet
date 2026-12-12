@@ -1,27 +1,19 @@
-<<<<<<< HEAD
-﻿using BTL_NET.Models;
+using BTL_NET.Models;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Data.SqlClient;
-=======
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
->>>>>>> origin/Hoàn
 using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-<<<<<<< HEAD
 using System.Windows.Forms;
 using static BTL_NET.Models.Phanquyen;
 
 namespace BTL_NET.form
 {
-   
+
     public partial class FrmMain : Form
     {
         private Users Nguoidung;
@@ -37,59 +29,48 @@ namespace BTL_NET.form
 
             currentForm = childForm;
 
+            pnlContent.Controls.Clear();
+
             childForm.TopLevel = false;
             childForm.FormBorderStyle = FormBorderStyle.None;
             childForm.Dock = DockStyle.Fill;
+            childForm.StartPosition = FormStartPosition.Manual;
 
-            pnlContent.Controls.Clear();
             pnlContent.Controls.Add(childForm);
-
             childForm.Show();
+            childForm.BringToFront();
         }
         public FrmMain()
         {
             InitializeComponent();
-            
+
         }
         public FrmMain(Users user, FrmDangnhap loginForm) : this()
         {
             Nguoidung = user;
-            frmDangnhap=loginForm;
-=======
-using System.Data.SqlClient;
-using System.Windows.Forms;
-
-namespace BTL_NET.form
-{
-    public partial class FrmMain : Form
-    {
-        public FrmMain()
-        {
-            InitializeComponent();
->>>>>>> origin/Hoàn
+            frmDangnhap = loginForm;
         }
 
         private void FrmMain_Load(object sender, EventArgs e)
         {
-<<<<<<< HEAD
             this.WindowState = FormWindowState.Maximized;
             if (Nguoidung == null)
                 return;
-            
+
             lblTennguoidung.Text = Nguoidung.HoTen + "!";
             lblTenvaitro.Text = Nguoidung.TenVaiTro;
             ApplyPermissions();
             OpenChildForm(new FrmTrangchu(Nguoidung));  // Mở mặc định trang chủ sau khi đăng nhập
         }
-        
+
         private void ApplyPermissions()    // Phân quyền hiển thị Menu theo vai trò
         {
             if (Nguoidung == null)
                 return;
-           
+
             btnMain.Visible = true;
             // Phân quyền cấp 1 theo chức năng
-            btnQuanlyTK.Visible =PermissionManager.IsAdmin(Nguoidung);
+            btnQuanlyTK.Visible = PermissionManager.IsAdmin(Nguoidung);
             btnNhanvien.Visible = PermissionManager.IsAdmin(Nguoidung);
             btnHocvien.Visible = PermissionManager.IsNhanvienTS(Nguoidung) || PermissionManager.IsAdmin(Nguoidung);
             btnKhoahoc.Visible = PermissionManager.IsAdmin(Nguoidung) || PermissionManager.IsGiangvien(Nguoidung) || PermissionManager.IsNhanvienTS(Nguoidung);
@@ -98,9 +79,7 @@ namespace BTL_NET.form
             btnChuyenlopHuy.Visible = PermissionManager.IsNhanvienTS(Nguoidung) || PermissionManager.IsAdmin(Nguoidung);
             btnHocphi.Visible = PermissionManager.IsKeToan(Nguoidung) || PermissionManager.IsAdmin(Nguoidung);
             btnThuhocphi.Visible = PermissionManager.IsKeToan(Nguoidung) || PermissionManager.IsAdmin(Nguoidung);
-            btnLichHoc.Visible = PermissionManager.IsGiangvien(Nguoidung) || PermissionManager.IsAdmin(Nguoidung);
-            btnDiemdanh.Visible =  PermissionManager.IsGiangvien(Nguoidung) || PermissionManager.IsAdmin(Nguoidung);
-            btnThongBao.Visible = PermissionManager.IsAdmin(Nguoidung) || PermissionManager.IsKeToan(Nguoidung);
+            btnDiemdanh.Visible = PermissionManager.IsGiangvien(Nguoidung) || PermissionManager.IsAdmin(Nguoidung);
 
             lblBaocao.Visible = PermissionManager.IsAdmin(Nguoidung);
             lblKetoan.Visible = PermissionManager.IsAdmin(Nguoidung);
@@ -108,9 +87,6 @@ namespace BTL_NET.form
             lblDanhmuc.Visible = PermissionManager.IsAdmin(Nguoidung);
             lblGiangvien.Visible = PermissionManager.IsAdmin(Nguoidung);
 
-=======
-            Function.Connect();
->>>>>>> origin/Hoàn
         }
 
         private void lblHeaderTitle_Click(object sender, EventArgs e)
@@ -125,7 +101,7 @@ namespace BTL_NET.form
 
         private void btnDangKyDuyet_Click(object sender, EventArgs e)
         {
-
+            //OpenChildForm(new BTL_NET.form.frmDangKy());
         }
 
         private void button5_Click(object sender, EventArgs e)
@@ -140,7 +116,7 @@ namespace BTL_NET.form
 
         private void button7_Click(object sender, EventArgs e)
         {
-
+            OpenChildForm(new BTL_NET.form.FrmThongkebaocao());
         }
 
         private void label2_Click(object sender, EventArgs e)
@@ -155,34 +131,22 @@ namespace BTL_NET.form
 
         private void button4_Click(object sender, EventArgs e)
         {
-<<<<<<< HEAD
             OpenChildForm(new BTL_NET.form.FrmHocvien());
-=======
-
->>>>>>> origin/Hoàn
         }
 
         private void btnLopHocLichHoc_Click(object sender, EventArgs e)
         {
-<<<<<<< HEAD
-            OpenChildForm(new BTL_NET.form.FrmLophoc());
-=======
-
->>>>>>> origin/Hoàn
+            OpenChildForm(new BTL_NET.form.FrmLichhoc());
         }
 
         private void btnThuHocPhi_Click(object sender, EventArgs e)
         {
-<<<<<<< HEAD
-=======
-
->>>>>>> origin/Hoàn
+            OpenChildForm(new BTL_NET.form.Ke_toan.FrmThuhocphi());
         }
 
         private void button1_Click(object sender, EventArgs e)
         {
-<<<<<<< HEAD
-            if(MessageBox.Show("Bạn có chắc chắn muốn đăng xuất không?","Xác nhận đăng xuất", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+            if (MessageBox.Show("Bạn có chắc chắn muốn đăng xuất không?", "Xác nhận đăng xuất", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
             {
                 // Hiển thị lại Form đăng nhập
                 frmDangnhap.Show();
@@ -191,7 +155,7 @@ namespace BTL_NET.form
                 // Đóng Form chính
                 this.Close();
             }
-    
+
         }
 
         private void pnlContent_Paint(object sender, PaintEventArgs e)
@@ -201,12 +165,12 @@ namespace BTL_NET.form
 
         private void button2_Click(object sender, EventArgs e)
         {
-           
+
         }
 
         private void btnQuanLyTaiKhoan_Click(object sender, EventArgs e)
         {
-            
+
         }
 
         private void btnKhoaHocHocPhi_Click(object sender, EventArgs e)
@@ -216,13 +180,13 @@ namespace BTL_NET.form
 
         private void button6_Click(object sender, EventArgs e)
         {
-            
+            OpenChildForm(new BTL_NET.form.Ke_toan.FrmMuchocphi());
         }
 
         private void button8_Click(object sender, EventArgs e)
         {
-            //OpenChildForm(new BTL_NET.form.FrmNhanvien());
-        
+            OpenChildForm(new BTL_NET.form.Danh_muc.FrmNhanvien());
+
         }
 
         private void label2_Click_1(object sender, EventArgs e)
@@ -248,9 +212,16 @@ namespace BTL_NET.form
         private void btnDiemdanh_Click(object sender, EventArgs e)
         {
             OpenChildForm(new BTL_NET.form.FrmLichhoc());
-=======
+        }
 
->>>>>>> origin/Hoàn
+        private void button1_Click_1(object sender, EventArgs e)
+        {
+            OpenChildForm(new BTL_NET.form.Giang_vien.FrmDiemdanhvabaocao());
+        }
+
+        private void button2_Click_1(object sender, EventArgs e)
+        {
+            OpenChildForm(new BTL_NET.FrmTracuulichsudiemdanh());
         }
     }
 }

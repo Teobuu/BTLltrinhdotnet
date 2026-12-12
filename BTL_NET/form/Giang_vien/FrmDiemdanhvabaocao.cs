@@ -203,5 +203,10 @@ namespace BTL_NET.form.Giang_vien
                 dgriPhieudiemdanh.CommitEdit(DataGridViewDataErrorContexts.Commit);
             }
         }
+
+        private void panel1_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
     }
 }

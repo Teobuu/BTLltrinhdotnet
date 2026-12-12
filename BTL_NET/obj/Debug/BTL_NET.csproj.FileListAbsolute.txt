@@ -12,3 +12,38 @@ D:\Học tập tại HVNH\Studying\Lập trình .Net\Pr.Net\BTL_NET\BTL_NET\bin\
 D:\Học tập tại HVNH\Studying\Lập trình .Net\Pr.Net\BTL_NET\BTL_NET\obj\Debug\BTL_NET.exe
 D:\Học tập tại HVNH\Studying\Lập trình .Net\Pr.Net\BTL_NET\BTL_NET\obj\Debug\BTL_NET.pdb
 D:\Học tập tại HVNH\Studying\Lập trình .Net\Pr.Net\BTL_NET\BTL_NET\obj\Debug\BTL_NET.form.FrmHocvien.resources
+D:\Học tập tại HVNH\Studying\Môn chuyên ngành\4. Lập trình .Net\Bài tập lớn\BTLltrinhdotnet\BTL_NET\obj\Debug\BTL_NET.csproj.AssemblyReference.cache
+D:\Học tập tại HVNH\Studying\Môn chuyên ngành\4. Lập trình .Net\Bài tập lớn\BTLltrinhdotnet\BTL_NET\obj\Debug\BTL_NET.form.FrmHocvien.resources
+D:\Học tập tại HVNH\Studying\Môn chuyên ngành\4. Lập trình .Net\Bài tập lớn\BTLltrinhdotnet\BTL_NET\obj\Debug\BTL_NET.form.Danh_muc.FrmNhanvien.resources
+D:\Học tập tại HVNH\Studying\Môn chuyên ngành\4. Lập trình .Net\Bài tập lớn\BTLltrinhdotnet\BTL_NET\obj\Debug\BTL_NET.form.FrmDangnhap.resources
+D:\Học tập tại HVNH\Studying\Môn chuyên ngành\4. Lập trình .Net\Bài tập lớn\BTLltrinhdotnet\BTL_NET\obj\Debug\BTL_NET.form.FrmQuanlyvaPhanquyen.resources
+D:\Học tập tại HVNH\Studying\Môn chuyên ngành\4. Lập trình .Net\Bài tập lớn\BTLltrinhdotnet\BTL_NET\obj\Debug\BTL_NET.form.FrmTrangchu.resources
+D:\Học tập tại HVNH\Studying\Môn chuyên ngành\4. Lập trình .Net\Bài tập lớn\BTLltrinhdotnet\BTL_NET\obj\Debug\BTL_NET.form.Giang_vien.FrmDiemdanhvabaocao.resources
+D:\Học tập tại HVNH\Studying\Môn chuyên ngành\4. Lập trình .Net\Bài tập lớn\BTLltrinhdotnet\BTL_NET\obj\Debug\BTL_NET.Properties.Resources.resources
+D:\Học tập tại HVNH\Studying\Môn chuyên ngành\4. Lập trình .Net\Bài tập lớn\BTLltrinhdotnet\BTL_NET\obj\Debug\BTL_NET.FrmTracuulichsudiemdanh.resources
+D:\Học tập tại HVNH\Studying\Môn chuyên ngành\4. Lập trình .Net\Bài tập lớn\BTLltrinhdotnet\BTL_NET\obj\Debug\BTL_NET.csproj.GenerateResource.cache
+D:\Học tập tại HVNH\Studying\Môn chuyên ngành\4. Lập trình .Net\Bài tập lớn\BTLltrinhdotnet\BTL_NET\obj\Debug\BTL_NET.exe
+D:\Học tập tại HVNH\Studying\Môn chuyên ngành\4. Lập trình .Net\Bài tập lớn\BTLltrinhdotnet\BTL_NET\obj\Debug\BTL_NET.pdb
+D:\Học tập tại HVNH\Studying\Lập trình .Net\Pr.Net\BTLltrinhdotnet\BTL_NET\bin\Debug\BTL_NET.exe.config
+D:\Học tập tại HVNH\Studying\Lập trình .Net\Pr.Net\BTLltrinhdotnet\BTL_NET\bin\Debug\BTL_NET.exe
+D:\Học tập tại HVNH\Studying\Lập trình .Net\Pr.Net\BTLltrinhdotnet\BTL_NET\bin\Debug\BTL_NET.pdb
+D:\Học tập tại HVNH\Studying\Lập trình .Net\Pr.Net\BTLltrinhdotnet\BTL_NET\obj\Debug\BTL_NET.csproj.AssemblyReference.cache
+D:\Học tập tại HVNH\Studying\Lập trình .Net\Pr.Net\BTLltrinhdotnet\BTL_NET\obj\Debug\BTL_NET.form.FrmHocvien.resources
+D:\Học tập tại HVNH\Studying\Lập trình .Net\Pr.Net\BTLltrinhdotnet\BTL_NET\obj\Debug\BTL_NET.form.FrmKhoahoc.resources
+D:\Học tập tại HVNH\Studying\Lập trình .Net\Pr.Net\BTLltrinhdotnet\BTL_NET\obj\Debug\BTL_NET.form.FrmLichhoc.resources
+D:\Học tập tại HVNH\Studying\Lập trình .Net\Pr.Net\BTLltrinhdotnet\BTL_NET\obj\Debug\BTL_NET.form.Danh_muc.FrmNhanvien.resources
+D:\Học tập tại HVNH\Studying\Lập trình .Net\Pr.Net\BTLltrinhdotnet\BTL_NET\obj\Debug\BTL_NET.form.FrmDangnhap.resources
+D:\Học tập tại HVNH\Studying\Lập trình .Net\Pr.Net\BTLltrinhdotnet\BTL_NET\obj\Debug\BTL_NET.form.FrmMain.resources
+D:\Học tập tại HVNH\Studying\Lập trình .Net\Pr.Net\BTLltrinhdotnet\BTL_NET\obj\Debug\BTL_NET.form.FrmQuanlyvaPhanquyen.resources
+D:\Học tập tại HVNH\Studying\Lập trình .Net\Pr.Net\BTLltrinhdotnet\BTL_NET\obj\Debug\BTL_NET.form.FrmThongkebaocao.resources
+D:\Học tập tại HVNH\Studying\Lập trình .Net\Pr.Net\BTLltrinhdotnet\BTL_NET\obj\Debug\BTL_NET.form.FrmTrangchu.resources
+D:\Học tập tại HVNH\Studying\Lập trình .Net\Pr.Net\BTLltrinhdotnet\BTL_NET\obj\Debug\BTL_NET.form.Tuyen_sinh.FrmTuyensinh.resources
+D:\Học tập tại HVNH\Studying\Lập trình .Net\Pr.Net\BTLltrinhdotnet\BTL_NET\obj\Debug\BTL_NET.form.Giang_vien.FrmDiemdanhvabaocao.resources
+D:\Học tập tại HVNH\Studying\Lập trình .Net\Pr.Net\BTLltrinhdotnet\BTL_NET\obj\Debug\BTL_NET.FrmTracuulichsudiemdanh.resources
+D:\Học tập tại HVNH\Studying\Lập trình .Net\Pr.Net\BTLltrinhdotnet\BTL_NET\obj\Debug\BTL_NET.form.Ke_toan.FrmMuchocphi.resources
+D:\Học tập tại HVNH\Studying\Lập trình .Net\Pr.Net\BTLltrinhdotnet\BTL_NET\obj\Debug\BTL_NET.form.Ke_toan.FrmThuhocphi.resources
+D:\Học tập tại HVNH\Studying\Lập trình .Net\Pr.Net\BTLltrinhdotnet\BTL_NET\obj\Debug\BTL_NET.Properties.Resources.resources
+D:\Học tập tại HVNH\Studying\Lập trình .Net\Pr.Net\BTLltrinhdotnet\BTL_NET\obj\Debug\BTL_NET.csproj.GenerateResource.cache
+D:\Học tập tại HVNH\Studying\Lập trình .Net\Pr.Net\BTLltrinhdotnet\BTL_NET\obj\Debug\BTL_NET.csproj.CoreCompileInputs.cache
+D:\Học tập tại HVNH\Studying\Lập trình .Net\Pr.Net\BTLltrinhdotnet\BTL_NET\obj\Debug\BTL_NET.exe
+D:\Học tập tại HVNH\Studying\Lập trình .Net\Pr.Net\BTLltrinhdotnet\BTL_NET\obj\Debug\BTL_NET.pdb

@@ -4,48 +4,43 @@ using System.Data.Common;
 using System.Data.SqlClient;
 using System.Windows.Forms;
 
-namespace BTL_Net.Class
+namespace BTL_NET
 {
-    internal class Functions
+    public class Function
     {
-        public static SqlConnection Conn;
-        public static string connString;
 
         // Sự kiện đồng bộ dữ liệu giữa FrmLopHoc <-> Form Đăng ký/Duyệt <-> Form Chuyển lớp/Hủy
-        public static event Action DuLieuLopHocThayDoi;
+        //public static event Action DuLieuLopHocThayDoi;
 
-        public static void ThongBaoLopHocThayDoi()
+        //public static void ThongBaoLopHocThayDoi()
+        //{
+        //    Action handler = DuLieuLopHocThayDoi;
+        //    if (handler != null) handler();
+        //    //Thiết lập giá trị cho chuỗi kết nối
+
+        //    connString = "Data Source=MYSELF\\KIMTHILAN;Initial Catalog=Quan_ly_Khoa_Hoc;Integrated Security=True;Encrypt=False";
+        //    Conn = new SqlConnection();        //Cấp phát đối tượng
+        //    Conn.ConnectionString = connString; 		//Kết nối
+        //    Conn.Open();
+        //    //MessageBox.Show("Kết nối thành công", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        //}
+
+        public static SqlConnection Conn;  //Khai báo đối tượng kết nối
+        public static string connString;   //Khai báo biến chứa chuỗi kết nối
+
+        public static void Connect()
         {
-            Action handler = DuLieuLopHocThayDoi;
-            if (handler != null) handler();
             //Thiết lập giá trị cho chuỗi kết nối
-
-            connString = "Data Source=MYSELF\\KIMTHILAN;Initial Catalog=Quan_ly_Khoa_Hoc;Integrated Security=True;Encrypt=False";
+            connString = "Data Source=Sooly;Initial Catalog=Quan_ly_Khoa_Hoc;Integrated Security=True;Encrypt=False";
             Conn = new SqlConnection();        //Cấp phát đối tượng
             Conn.ConnectionString = connString; 		//Kết nối
             Conn.Open();
             //MessageBox.Show("Kết nối thành công", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
-        public static void Ketnoi()
+        public static void Disconnect()
         {
-            try
-            {
-                connString = @"Data Source=.;Initial Catalog=QuanLyTrungTam;Integrated Security=True;Encrypt=False";
-                Conn = new SqlConnection();
-                Conn.ConnectionString = connString;
-                Conn.Open();
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Không kết nối được cơ sở dữ liệu!\n" + ex.Message,
-                                "Lỗi kết nối", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
-        }
-
-        public static void Khongketnoi()
-        {
-            if (Conn != null && Conn.State == ConnectionState.Open)
+            if (Conn.State == ConnectionState.Open)
             {
                 Conn.Close();
                 Conn.Dispose();
@@ -58,7 +53,7 @@ namespace BTL_Net.Class
         {
             if (Conn == null || Conn.State != ConnectionState.Open)
             {
-                Ketnoi();
+                Connect();
             }
         }
 

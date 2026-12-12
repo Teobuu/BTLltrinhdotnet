@@ -166,6 +166,9 @@ namespace BTL_NET.form
             dgvChuyencan.DataSource = KimThiLan.GetDataToTable(sqlChuyenCanLop);
         }
 
-       
+        private void pnlContent_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
     }
 }
