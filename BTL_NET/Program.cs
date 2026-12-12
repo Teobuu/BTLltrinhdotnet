@@ -1,3 +1,7 @@
+using BTL_NET.form;
+using BTL_NET.form.Danh_muc;
+using BTL_NET.form.Giang_vien;
+using BTL_NET.form.Tuyen_sinh;
 using System;
 using System.Data;
 using System.Windows.Forms;
@@ -22,6 +26,7 @@ namespace BTL_Net
             Application.Run(new FrmLopHoc());
 
             Class.Functions.Khongketnoi();
+            Application.Run(new FrmHocvien());
         }
     }
 }

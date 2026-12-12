@@ -18,6 +18,13 @@ namespace BTL_Net.Class
         {
             Action handler = DuLieuLopHocThayDoi;
             if (handler != null) handler();
+            //Thiết lập giá trị cho chuỗi kết nối
+
+            connString = "Data Source=MYSELF\\KIMTHILAN;Initial Catalog=Quan_ly_Khoa_Hoc;Integrated Security=True;Encrypt=False";
+            Conn = new SqlConnection();        //Cấp phát đối tượng
+            Conn.ConnectionString = connString; 		//Kết nối
+            Conn.Open();
+            //MessageBox.Show("Kết nối thành công", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
         public static void Ketnoi()
