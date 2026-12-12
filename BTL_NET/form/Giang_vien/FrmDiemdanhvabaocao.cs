@@ -352,5 +352,10 @@ namespace BTL_NET.form.Giang_vien
         {
 
         }
+
+        private void panel1_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
     }
 }

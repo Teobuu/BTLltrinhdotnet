@@ -46,24 +46,15 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="form\Danh_muc\FrmNhanvien.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="form\Danh_muc\FrmNhanvien.Designer.cs">
-      <DependentUpon>FrmNhanvien.cs</DependentUpon>
-    </Compile>
-    <Compile Include="form\Giang_vien\FrmDiemdanhvabaocao.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="form\Giang_vien\FrmDiemdanhvabaocao.Designer.cs">
-      <DependentUpon>FrmDiemdanhvabaocao.cs</DependentUpon>
-    </Compile>
-    <Compile Include="form\FrmDangnhap.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="form\FrmDangnhap.Designer.cs">
-      <DependentUpon>FrmDangnhap.cs</DependentUpon>
-    </Compile>
+    <Compile Include="Brand.cs" />
+    <Compile Include="Function.cs" />
+    <Compile Include="Functions\FuncDangnhap.cs" />
+    <Compile Include="KimThiLan.cs" />
+    <Compile Include="Models\Phanquyen.cs" />
+    <Compile Include="Models\Users.cs" />
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <!-- Danh_muc -->
     <Compile Include="form\Danh_muc\FrmHocvien.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -82,11 +73,18 @@
     <Compile Include="form\Danh_muc\FrmLichhoc.Designer.cs">
       <DependentUpon>FrmLichhoc.cs</DependentUpon>
     </Compile>
-    <Compile Include="form\Danh_muc\FrmLophoc.cs">
+    <Compile Include="form\Danh_muc\FrmNhanvien.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="form\Danh_muc\FrmLophoc.Designer.cs">
-      <DependentUpon>FrmLophoc.cs</DependentUpon>
+    <Compile Include="form\Danh_muc\FrmNhanvien.Designer.cs">
+      <DependentUpon>FrmNhanvien.cs</DependentUpon>
+    </Compile>
+    <!-- Form gốc -->
+    <Compile Include="form\FrmDangnhap.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="form\FrmDangnhap.Designer.cs">
+      <DependentUpon>FrmDangnhap.cs</DependentUpon>
     </Compile>
     <Compile Include="form\FrmMain.cs">
       <SubType>Form</SubType>
@@ -94,50 +92,61 @@
     <Compile Include="form\FrmMain.Designer.cs">
       <DependentUpon>FrmMain.cs</DependentUpon>
     </Compile>
+    <Compile Include="form\FrmQuanlyvaPhanquyen.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="form\FrmQuanlyvaPhanquyen.Designer.cs">
+      <DependentUpon>FrmQuanlyvaPhanquyen.cs</DependentUpon>
+    </Compile>
+    <Compile Include="form\FrmThongkebaocao.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="form\FrmThongkebaocao.Designer.cs">
+      <DependentUpon>FrmThongkebaocao.cs</DependentUpon>
+    </Compile>
+    <Compile Include="form\FrmTrangchu.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="form\FrmTrangchu.Designer.cs">
+      <DependentUpon>FrmTrangchu.cs</DependentUpon>
+    </Compile>
     <Compile Include="form\FrmTuyensinh.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="form\FrmTuyensinh.Designer.cs">
       <DependentUpon>FrmTuyensinh.cs</DependentUpon>
     </Compile>
-    <Compile Include="Function.cs" />
-    <Compile Include="KimThiLan.cs" />
-    <Compile Include="Program.cs" />
-    <Compile Include="Properties\AssemblyInfo.cs" />
+    <!-- Giang_vien -->
+    <Compile Include="form\Giang_vien\FrmDiemdanhvabaocao.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="form\Giang_vien\FrmDiemdanhvabaocao.Designer.cs">
+      <DependentUpon>FrmDiemdanhvabaocao.cs</DependentUpon>
+    </Compile>
     <Compile Include="form\Giang_vien\FrmTracuulichsudiemdanh.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="form\Giang_vien\FrmTracuulichsudiemdanh.Designer.cs">
       <DependentUpon>FrmTracuulichsudiemdanh.cs</DependentUpon>
     </Compile>
-    <EmbeddedResource Include="form\Danh_muc\FrmHocvien.resx">
-      <DependentUpon>FrmHocvien.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="form\Danh_muc\FrmNhanvien.resx">
-      <DependentUpon>FrmNhanvien.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="form\FrmMain.resx">
-      <DependentUpon>FrmMain.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="form\Giang_vien\FrmDiemdanhvabaocao.resx">
-      <DependentUpon>FrmDiemdanhvabaocao.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Properties\Resources.resx">
-      <Generator>ResXFileCodeGenerator</Generator>
-      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
+    <!-- Ke_toan -->
+    <Compile Include="form\Ke_toan\FrmMuchocphi.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="form\Ke_toan\FrmMuchocphi.Designer.cs">
+      <DependentUpon>FrmMuchocphi.cs</DependentUpon>
+    </Compile>
+    <Compile Include="form\Ke_toan\FrmThuhocphi.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="form\Ke_toan\FrmThuhocphi.Designer.cs">
+      <DependentUpon>FrmThuhocphi.cs</DependentUpon>
+    </Compile>
+    <!-- Resources và Settings -->
     <Compile Include="Properties\Resources.Designer.cs">
       <AutoGen>True</AutoGen>
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
-    <EmbeddedResource Include="form\Giang_vien\FrmTracuulichsudiemdanh.resx">
-      <DependentUpon>FrmTracuulichsudiemdanh.cs</DependentUpon>
-    </EmbeddedResource>
-    <None Include="Properties\Settings.settings">
-      <Generator>SettingsSingleFileGenerator</Generator>
-      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
-    </None>
     <Compile Include="Properties\Settings.Designer.cs">
       <AutoGen>True</AutoGen>
       <DependentUpon>Settings.settings</DependentUpon>
@@ -145,10 +154,67 @@
     </Compile>
   </ItemGroup>
   <ItemGroup>
+    <!-- Danh_muc -->
+    <EmbeddedResource Include="form\Danh_muc\FrmHocvien.resx">
+      <DependentUpon>FrmHocvien.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="form\Danh_muc\FrmKhoahoc.resx">
+      <DependentUpon>FrmKhoahoc.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="form\Danh_muc\FrmLichhoc.resx">
+      <DependentUpon>FrmLichhoc.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="form\Danh_muc\FrmNhanvien.resx">
+      <DependentUpon>FrmNhanvien.cs</DependentUpon>
+    </EmbeddedResource>
+    <!-- Form gốc -->
+    <EmbeddedResource Include="form\FrmDangnhap.resx">
+      <DependentUpon>FrmDangnhap.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="form\FrmMain.resx">
+      <DependentUpon>FrmMain.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="form\FrmQuanlyvaPhanquyen.resx">
+      <DependentUpon>FrmQuanlyvaPhanquyen.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="form\FrmThongkebaocao.resx">
+      <DependentUpon>FrmThongkebaocao.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="form\FrmTrangchu.resx">
+      <DependentUpon>FrmTrangchu.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="form\FrmTuyensinh.resx">
+      <DependentUpon>FrmTuyensinh.cs</DependentUpon>
+    </EmbeddedResource>
+    <!-- Giang_vien -->
+    <EmbeddedResource Include="form\Giang_vien\FrmDiemdanhvabaocao.resx">
+      <DependentUpon>FrmDiemdanhvabaocao.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="form\Giang_vien\FrmTracuulichsudiemdanh.resx">
+      <DependentUpon>FrmTracuulichsudiemdanh.cs</DependentUpon>
+    </EmbeddedResource>
+    <!-- Ke_toan -->
+    <EmbeddedResource Include="form\Ke_toan\FrmMuchocphi.resx">
+      <DependentUpon>FrmMuchocphi.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="form\Ke_toan\FrmThuhocphi.resx">
+      <DependentUpon>FrmThuhocphi.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
     <None Include="App.config" />
   </ItemGroup>
   <ItemGroup>
-    <Folder Include="form\Ke_toan\" />
     <Folder Include="image\" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

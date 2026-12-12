@@ -16,5 +16,10 @@ namespace BTL_NET.form
         {
             InitializeComponent();
         }
+
+        private void FrmKhoahoc_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }
