@@ -17,7 +17,7 @@ namespace BTL_NET
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new FrmMain());
+            Application.Run(new BTL_NET.form.Giang_vien.FrmDiemdanhvabaocao());
         }
     }
 }
