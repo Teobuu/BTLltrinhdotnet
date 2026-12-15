@@ -281,7 +281,7 @@ namespace BTL_NET.form
 
             string sql = "select MaHV, HoTen, GioiTinh, NgaySinh, SDT, Email from Hoc_Vien HV where 1=1 ";
             if (tukhoa != "")
-                sql += " and (HV.HoTen like N'%" + tukhoa + "%' or cast(HV.MaHV as nvarchar) = '" + tukhoa + "')";
+                sql += " and (HV.HoTen like N'%" + tukhoa + "%' or cast(HV.MaHV as nvarchar) like N'%" + tukhoa + "%')";
             if (cboLoc.SelectedValue != null)
                 sql += " and exists (select 1 from Phieu_Dang_Ky DK where DK.MaHV = HV.MaHV " +
                        " and DK.MaTrangThai in (1,2) and DK.MaLop = " + cboLoc.SelectedValue + ") ";
