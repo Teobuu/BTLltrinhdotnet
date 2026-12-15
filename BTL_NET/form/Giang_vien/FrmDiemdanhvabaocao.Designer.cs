@@ -36,7 +36,7 @@
             this.lblHeaderTitle = new System.Windows.Forms.Label();
             this.tbcDiemdanh = new System.Windows.Forms.TabControl();
             this.tabPagPhieudiemdanh = new System.Windows.Forms.TabPage();
-            this.panel1 = new System.Windows.Forms.Panel();
+            this.pnlChucnang = new System.Windows.Forms.Panel();
             this.txtPhonghoc = new System.Windows.Forms.TextBox();
             this.cboLophoc = new System.Windows.Forms.ComboBox();
             this.txtGiangvien = new System.Windows.Forms.TextBox();
@@ -67,7 +67,7 @@
             this.btnLammoiLS = new System.Windows.Forms.Button();
             this.label4 = new System.Windows.Forms.Label();
             this.cboKhoahoc = new System.Windows.Forms.ComboBox();
-            this.groupBox1 = new System.Windows.Forms.GroupBox();
+            this.grboTylechuyencan = new System.Windows.Forms.GroupBox();
             this.txtTongsobuoihoc = new System.Windows.Forms.TextBox();
             this.label15 = new System.Windows.Forms.Label();
             this.txtComatLS = new System.Windows.Forms.TextBox();
@@ -95,20 +95,20 @@
             this.label21 = new System.Windows.Forms.Label();
             this.label22 = new System.Windows.Forms.Label();
             this.label23 = new System.Windows.Forms.Label();
-            this.panel2 = new System.Windows.Forms.Panel();
+            this.pnlTieude = new System.Windows.Forms.Panel();
             this.tbcDiemdanh.SuspendLayout();
             this.tabPagPhieudiemdanh.SuspendLayout();
-            this.panel1.SuspendLayout();
+            this.pnlChucnang.SuspendLayout();
             this.grboThongtinDD.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgriPhieudiemdanh)).BeginInit();
             this.tabPageTracuulichsudiemdanh.SuspendLayout();
             this.panel3.SuspendLayout();
-            this.groupBox1.SuspendLayout();
+            this.grboTylechuyencan.SuspendLayout();
             this.grboLichsudiemdanh.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgridLichsudiemdanh)).BeginInit();
             this.cboThongtinHV.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picAnh)).BeginInit();
-            this.panel2.SuspendLayout();
+            this.pnlTieude.SuspendLayout();
             this.SuspendLayout();
             // 
             // lblHeaderTitle
@@ -140,7 +140,7 @@
             // tabPagPhieudiemdanh
             // 
             this.tabPagPhieudiemdanh.BackColor = System.Drawing.Color.AliceBlue;
-            this.tabPagPhieudiemdanh.Controls.Add(this.panel1);
+            this.tabPagPhieudiemdanh.Controls.Add(this.pnlChucnang);
             this.tabPagPhieudiemdanh.Controls.Add(this.grboThongtinDD);
             this.tabPagPhieudiemdanh.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(41)))), ((int)(((byte)(77)))));
             this.tabPagPhieudiemdanh.Location = new System.Drawing.Point(4, 32);
@@ -151,27 +151,27 @@
             this.tabPagPhieudiemdanh.Text = "ĐIỂM DANH LỚP HỌC";
             this.tabPagPhieudiemdanh.Click += new System.EventHandler(this.tabPagPhieudiemdanh_Click);
             // 
-            // panel1
+            // pnlChucnang
             // 
-            this.panel1.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.pnlChucnang.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.panel1.BackColor = System.Drawing.Color.White;
-            this.panel1.Controls.Add(this.txtPhonghoc);
-            this.panel1.Controls.Add(this.cboLophoc);
-            this.panel1.Controls.Add(this.txtGiangvien);
-            this.panel1.Controls.Add(this.cboBuoihoc);
-            this.panel1.Controls.Add(this.label12);
-            this.panel1.Controls.Add(this.label1);
-            this.panel1.Controls.Add(this.mskNgayhoc);
-            this.panel1.Controls.Add(this.label2);
-            this.panel1.Controls.Add(this.label5);
-            this.panel1.Controls.Add(this.txtCahoc);
-            this.panel1.Controls.Add(this.label6);
-            this.panel1.Controls.Add(this.label7);
-            this.panel1.Location = new System.Drawing.Point(0, 0);
-            this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(1716, 123);
-            this.panel1.TabIndex = 49;
+            this.pnlChucnang.BackColor = System.Drawing.Color.White;
+            this.pnlChucnang.Controls.Add(this.txtPhonghoc);
+            this.pnlChucnang.Controls.Add(this.cboLophoc);
+            this.pnlChucnang.Controls.Add(this.txtGiangvien);
+            this.pnlChucnang.Controls.Add(this.cboBuoihoc);
+            this.pnlChucnang.Controls.Add(this.label12);
+            this.pnlChucnang.Controls.Add(this.label1);
+            this.pnlChucnang.Controls.Add(this.mskNgayhoc);
+            this.pnlChucnang.Controls.Add(this.label2);
+            this.pnlChucnang.Controls.Add(this.label5);
+            this.pnlChucnang.Controls.Add(this.txtCahoc);
+            this.pnlChucnang.Controls.Add(this.label6);
+            this.pnlChucnang.Controls.Add(this.label7);
+            this.pnlChucnang.Location = new System.Drawing.Point(0, 0);
+            this.pnlChucnang.Name = "pnlChucnang";
+            this.pnlChucnang.Size = new System.Drawing.Size(1716, 123);
+            this.pnlChucnang.TabIndex = 49;
             // 
             // txtPhonghoc
             // 
@@ -436,8 +436,8 @@
             this.dgriPhieudiemdanh.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle2.BackColor = System.Drawing.SystemColors.Window;
-            dataGridViewCellStyle2.Font = new System.Drawing.Font("Segoe UI", 10.2F);
-            dataGridViewCellStyle2.ForeColor = System.Drawing.Color.Black;
+            dataGridViewCellStyle2.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(41)))), ((int)(((byte)(77)))));
             dataGridViewCellStyle2.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(238)))), ((int)(((byte)(255)))));
             dataGridViewCellStyle2.SelectionForeColor = System.Drawing.Color.Black;
             dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
@@ -458,7 +458,7 @@
             // 
             this.tabPageTracuulichsudiemdanh.BackColor = System.Drawing.Color.AliceBlue;
             this.tabPageTracuulichsudiemdanh.Controls.Add(this.panel3);
-            this.tabPageTracuulichsudiemdanh.Controls.Add(this.groupBox1);
+            this.tabPageTracuulichsudiemdanh.Controls.Add(this.grboTylechuyencan);
             this.tabPageTracuulichsudiemdanh.Controls.Add(this.grboLichsudiemdanh);
             this.tabPageTracuulichsudiemdanh.Controls.Add(this.cboThongtinHV);
             this.tabPageTracuulichsudiemdanh.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(41)))), ((int)(((byte)(77)))));
@@ -543,24 +543,24 @@
             this.cboKhoahoc.TabIndex = 61;
             this.cboKhoahoc.SelectedIndexChanged += new System.EventHandler(this.cboKhoahoc_SelectedIndexChanged);
             // 
-            // groupBox1
+            // grboTylechuyencan
             // 
-            this.groupBox1.BackColor = System.Drawing.Color.White;
-            this.groupBox1.Controls.Add(this.txtTongsobuoihoc);
-            this.groupBox1.Controls.Add(this.label15);
-            this.groupBox1.Controls.Add(this.txtComatLS);
-            this.groupBox1.Controls.Add(this.label14);
-            this.groupBox1.Controls.Add(this.txtVangmatLS);
-            this.groupBox1.Controls.Add(this.txtDiemchuyencan);
-            this.groupBox1.Controls.Add(this.label13);
-            this.groupBox1.Controls.Add(this.label16);
-            this.groupBox1.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.groupBox1.Location = new System.Drawing.Point(659, 94);
-            this.groupBox1.Name = "groupBox1";
-            this.groupBox1.Size = new System.Drawing.Size(1034, 117);
-            this.groupBox1.TabIndex = 67;
-            this.groupBox1.TabStop = false;
-            this.groupBox1.Text = "ĐIỂM CHUYÊN CẦN";
+            this.grboTylechuyencan.BackColor = System.Drawing.Color.White;
+            this.grboTylechuyencan.Controls.Add(this.txtTongsobuoihoc);
+            this.grboTylechuyencan.Controls.Add(this.label15);
+            this.grboTylechuyencan.Controls.Add(this.txtComatLS);
+            this.grboTylechuyencan.Controls.Add(this.label14);
+            this.grboTylechuyencan.Controls.Add(this.txtVangmatLS);
+            this.grboTylechuyencan.Controls.Add(this.txtDiemchuyencan);
+            this.grboTylechuyencan.Controls.Add(this.label13);
+            this.grboTylechuyencan.Controls.Add(this.label16);
+            this.grboTylechuyencan.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.grboTylechuyencan.Location = new System.Drawing.Point(659, 94);
+            this.grboTylechuyencan.Name = "grboTylechuyencan";
+            this.grboTylechuyencan.Size = new System.Drawing.Size(1034, 117);
+            this.grboTylechuyencan.TabIndex = 67;
+            this.grboTylechuyencan.TabStop = false;
+            this.grboTylechuyencan.Text = "TỶ LỆ CHUYÊN CẦN";
             // 
             // txtTongsobuoihoc
             // 
@@ -654,7 +654,7 @@
             this.grboLichsudiemdanh.Size = new System.Drawing.Size(1034, 260);
             this.grboLichsudiemdanh.TabIndex = 66;
             this.grboLichsudiemdanh.TabStop = false;
-            this.grboLichsudiemdanh.Text = "Lịch sử điểm danh của học viên";
+            this.grboLichsudiemdanh.Text = "LỊCH SỬ ĐIỂM DANH";
             // 
             // dgridLichsudiemdanh
             // 
@@ -670,8 +670,8 @@
             this.dgridLichsudiemdanh.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle4.BackColor = System.Drawing.SystemColors.Window;
-            dataGridViewCellStyle4.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle4.ForeColor = System.Drawing.Color.Black;
+            dataGridViewCellStyle4.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle4.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(41)))), ((int)(((byte)(77)))));
             dataGridViewCellStyle4.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(238)))), ((int)(((byte)(255)))));
             dataGridViewCellStyle4.SelectionForeColor = System.Drawing.Color.Black;
             dataGridViewCellStyle4.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
@@ -896,14 +896,14 @@
             this.label23.TabIndex = 3;
             this.label23.Text = "Ảnh cá nhân";
             // 
-            // panel2
+            // pnlTieude
             // 
-            this.panel2.Controls.Add(this.lblHeaderTitle);
-            this.panel2.Dock = System.Windows.Forms.DockStyle.Top;
-            this.panel2.Location = new System.Drawing.Point(0, 0);
-            this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(1727, 61);
-            this.panel2.TabIndex = 48;
+            this.pnlTieude.Controls.Add(this.lblHeaderTitle);
+            this.pnlTieude.Dock = System.Windows.Forms.DockStyle.Top;
+            this.pnlTieude.Location = new System.Drawing.Point(0, 0);
+            this.pnlTieude.Name = "pnlTieude";
+            this.pnlTieude.Size = new System.Drawing.Size(1727, 61);
+            this.pnlTieude.TabIndex = 48;
             // 
             // FrmDiemdanhvabaocao
             // 
@@ -912,29 +912,29 @@
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(244)))), ((int)(((byte)(248)))));
             this.ClientSize = new System.Drawing.Size(1727, 580);
             this.Controls.Add(this.tbcDiemdanh);
-            this.Controls.Add(this.panel2);
+            this.Controls.Add(this.pnlTieude);
             this.Name = "FrmDiemdanhvabaocao";
             this.Text = "FrmDiemdanhvabaocao";
             this.Load += new System.EventHandler(this.FrmDiemdanhvabaocao_Load);
             this.tbcDiemdanh.ResumeLayout(false);
             this.tabPagPhieudiemdanh.ResumeLayout(false);
-            this.panel1.ResumeLayout(false);
-            this.panel1.PerformLayout();
+            this.pnlChucnang.ResumeLayout(false);
+            this.pnlChucnang.PerformLayout();
             this.grboThongtinDD.ResumeLayout(false);
             this.grboThongtinDD.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgriPhieudiemdanh)).EndInit();
             this.tabPageTracuulichsudiemdanh.ResumeLayout(false);
             this.panel3.ResumeLayout(false);
             this.panel3.PerformLayout();
-            this.groupBox1.ResumeLayout(false);
-            this.groupBox1.PerformLayout();
+            this.grboTylechuyencan.ResumeLayout(false);
+            this.grboTylechuyencan.PerformLayout();
             this.grboLichsudiemdanh.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.dgridLichsudiemdanh)).EndInit();
             this.cboThongtinHV.ResumeLayout(false);
             this.cboThongtinHV.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picAnh)).EndInit();
-            this.panel2.ResumeLayout(false);
-            this.panel2.PerformLayout();
+            this.pnlTieude.ResumeLayout(false);
+            this.pnlTieude.PerformLayout();
             this.ResumeLayout(false);
 
         }
@@ -944,8 +944,8 @@
         private System.Windows.Forms.TabControl tbcDiemdanh;
         private System.Windows.Forms.TabPage tabPagPhieudiemdanh;
         private System.Windows.Forms.TabPage tabPageTracuulichsudiemdanh;
-        private System.Windows.Forms.Panel panel2;
-        private System.Windows.Forms.Panel panel1;
+        private System.Windows.Forms.Panel pnlTieude;
+        private System.Windows.Forms.Panel pnlChucnang;
         private System.Windows.Forms.TextBox txtPhonghoc;
         private System.Windows.Forms.ComboBox cboLophoc;
         private System.Windows.Forms.TextBox txtGiangvien;
@@ -975,7 +975,7 @@
         private System.Windows.Forms.Button btnLammoiLS;
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.ComboBox cboKhoahoc;
-        private System.Windows.Forms.GroupBox groupBox1;
+        private System.Windows.Forms.GroupBox grboTylechuyencan;
         private System.Windows.Forms.TextBox txtTongsobuoihoc;
         private System.Windows.Forms.Label label15;
         private System.Windows.Forms.TextBox txtComatLS;

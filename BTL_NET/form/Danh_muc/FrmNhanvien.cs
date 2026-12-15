@@ -396,7 +396,7 @@ namespace BTL_NET.form.Danh_muc
             btnLuu.Enabled = false;
             btnBoqua.Enabled = false;
         }
-        private void LocDuLieu()
+        private void TimKiemvaLocDuLieu()
         {
             string tukhoa = txtTimkiem.Text.Trim();
             if (tukhoa == "" && cboLoc.SelectedValue == null)
@@ -409,7 +409,7 @@ namespace BTL_NET.form.Danh_muc
             if (cboLoc.SelectedValue != null)
                 sql += " and MaChucVu = " + cboLoc.SelectedValue;
             if (tukhoa != "")
-                sql += " and (HoTen like N'%" + tukhoa + "%' or cast(MaNV as nvarchar) = '" + tukhoa + "')";
+                sql += " and (HoTen like N'%" + tukhoa + "%' or cast(MaNV as nvarchar) like '%" + tukhoa + "%')";
             sql += " order by MaNV";
 
             DataTable tbl = KimThiLan.GetDataToTable(sql);
@@ -422,13 +422,13 @@ namespace BTL_NET.form.Danh_muc
         }
         private void btnTimkiem_Click(object sender, EventArgs e)
         {
-            LocDuLieu();
+            TimKiemvaLocDuLieu();
             reset();
         }
 
         private void btnLoc_Click(object sender, EventArgs e)
         {
-            LocDuLieu();
+            TimKiemvaLocDuLieu();
             reset();
         }
 
