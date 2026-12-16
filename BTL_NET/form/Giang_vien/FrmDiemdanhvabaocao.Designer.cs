@@ -322,33 +322,40 @@
             this.grboThongtinDD.Size = new System.Drawing.Size(1638, 358);
             this.grboThongtinDD.TabIndex = 48;
             this.grboThongtinDD.TabStop = false;
-            this.grboThongtinDD.Text = "PHIẾU ĐIỂM DANH LỚP HỌC";
+            this.grboThongtinDD.Text = "Thông tin điểm danh";
+            this.grboThongtinDD.Enter += new System.EventHandler(this.grboThongtinDD_Enter);
             // 
             // txtComat
             // 
+            this.txtComat.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.txtComat.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtComat.ForeColor = System.Drawing.Color.Black;
             this.txtComat.Location = new System.Drawing.Point(1061, 129);
             this.txtComat.Name = "txtComat";
-            this.txtComat.Size = new System.Drawing.Size(156, 30);
+            this.txtComat.Size = new System.Drawing.Size(276, 30);
             this.txtComat.TabIndex = 30;
             // 
             // txtVangmat
             // 
+            this.txtVangmat.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.txtVangmat.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtVangmat.ForeColor = System.Drawing.Color.Black;
             this.txtVangmat.Location = new System.Drawing.Point(1061, 174);
             this.txtVangmat.Name = "txtVangmat";
-            this.txtVangmat.Size = new System.Drawing.Size(156, 30);
+            this.txtVangmat.Size = new System.Drawing.Size(276, 30);
             this.txtVangmat.TabIndex = 29;
             // 
             // txtSiso
             // 
+            this.txtSiso.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.txtSiso.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtSiso.ForeColor = System.Drawing.Color.Black;
             this.txtSiso.Location = new System.Drawing.Point(1061, 83);
             this.txtSiso.Name = "txtSiso";
-            this.txtSiso.Size = new System.Drawing.Size(156, 30);
+            this.txtSiso.Size = new System.Drawing.Size(276, 30);
             this.txtSiso.TabIndex = 28;
             // 
             // label11

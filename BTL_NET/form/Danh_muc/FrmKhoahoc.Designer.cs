@@ -34,10 +34,9 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(800, 450);
+            this.ClientSize = new System.Drawing.Size(1031, 571);
             this.Name = "FrmKhoahoc";
             this.Text = "FrmKhoahoc";
-            this.Load += new System.EventHandler(this.FrmKhoahoc_Load);
             this.ResumeLayout(false);
 
         }

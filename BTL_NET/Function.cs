@@ -8,30 +8,13 @@ namespace BTL_NET
 {
     public class Function
     {
-
-        // Sự kiện đồng bộ dữ liệu giữa FrmLopHoc <-> Form Đăng ký/Duyệt <-> Form Chuyển lớp/Hủy
-        //public static event Action DuLieuLopHocThayDoi;
-
-        //public static void ThongBaoLopHocThayDoi()
-        //{
-        //    Action handler = DuLieuLopHocThayDoi;
-        //    if (handler != null) handler();
-        //    //Thiết lập giá trị cho chuỗi kết nối
-
-        //    connString = "Data Source=MYSELF\\KIMTHILAN;Initial Catalog=Quan_ly_Khoa_Hoc;Integrated Security=True;Encrypt=False";
-        //    Conn = new SqlConnection();        //Cấp phát đối tượng
-        //    Conn.ConnectionString = connString; 		//Kết nối
-        //    Conn.Open();
-        //    //MessageBox.Show("Kết nối thành công", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-        //}
-
         public static SqlConnection Conn;  //Khai báo đối tượng kết nối
         public static string connString;   //Khai báo biến chứa chuỗi kết nối
 
         public static void Connect()
         {
             //Thiết lập giá trị cho chuỗi kết nối
-            connString = "Data Source=MYSELF\\KIMTHILAN;Initial Catalog=Quan_ly_Khoa_Hoc;Integrated Security=True;Encrypt=False";
+            connString = "Data Source=Sooly;Initial Catalog=Quan_ly_Khoa_Hoc;Integrated Security=True;Encrypt=False";
             Conn = new SqlConnection();        //Cấp phát đối tượng
             Conn.ConnectionString = connString; 		//Kết nối
             Conn.Open();
@@ -47,72 +30,104 @@ namespace BTL_NET
                 Conn = null;
             }
         }
-
-        // ===== BỘ HÀM TRUY VẤN SQL THAM SỐ HÓA DÙNG CHUNG CHO TOÀN NHÓM =====
-        private static void DamBaoKetNoi()
+        //public static SqlConnection Conn;
+        public static DataTable GetDataToTable(string sql)
         {
-            if (Conn == null || Conn.State != ConnectionState.Open)
-            {
-                Connect();
-            }
+            SqlDataAdapter MyData = new SqlDataAdapter();
+            MyData.SelectCommand = new SqlCommand();
+            MyData.SelectCommand.Connection = Function.Conn;
+            MyData.SelectCommand.CommandText = sql;
+            DataTable table = new DataTable();
+            MyData.Fill(table);
+            return table;
         }
 
-        public static DbCommand TaoLenh(string sql, DbTransaction tran, params object[] thamSo)
+        //Kiểm tra khóa chính trùng
+        public static bool checkey(string sql)
         {
-            DamBaoKetNoi();
-            DbCommand cmd = Conn.CreateCommand();
-            cmd.Transaction = tran;
+            SqlDataAdapter MyData = new SqlDataAdapter(sql, Function.Conn);
+            DataTable table = new DataTable();
+            MyData.Fill(table);
+            if (table.Rows.Count > 0)
+            {
+                return true;
+            }
+            else return false;
+        }
+
+        //dùng cho thủ tục insert/update
+        public static void Runsql(string sql)
+        {
+            SqlCommand cmd = new SqlCommand();
+            cmd.Connection = Function.Conn;
             cmd.CommandText = sql;
-            for (int i = 0; i + 1 < thamSo.Length; i += 2)
+            try
             {
-                DbParameter p = cmd.CreateParameter();
-                p.ParameterName = Convert.ToString(thamSo[i]);
-                p.Value = thamSo[i + 1] ?? DBNull.Value;
-                cmd.Parameters.Add(p);
+                cmd.ExecuteNonQuery();
             }
-            return cmd;
-        }
-
-        public static DataTable LayBang(string sql, params object[] thamSo)
-        {
-            return LayBangTran(null, sql, thamSo);
-        }
-
-        public static DataTable LayBangTran(DbTransaction tran, string sql, params object[] thamSo)
-        {
-            using (DbCommand cmd = TaoLenh(sql, tran, thamSo))
-            using (DbDataReader dr = cmd.ExecuteReader())
+            catch (System.Exception ex)
             {
-                DataTable bang = new DataTable();
-                bang.Load(dr);
-                return bang;
+                MessageBox.Show(ex.ToString());
             }
+            cmd.Dispose();
+            cmd = null;
         }
-
-        public static object LayMotGiaTri(string sql, params object[] thamSo)
+        //Dùng cho thủ tục xóa do liên quán đến kháo ngoại
+        public static void RunsqlDev(string sql)
         {
-            return LayMotGiaTriTran(null, sql, thamSo);
-        }
-
-        public static object LayMotGiaTriTran(DbTransaction tran, string sql, params object[] thamSo)
-        {
-            using (DbCommand cmd = TaoLenh(sql, tran, thamSo))
+            SqlCommand cmd = new SqlCommand();
+            cmd.Connection = Function.Conn;
+            cmd.CommandText = sql;
+            try
             {
-                return cmd.ExecuteScalar();
+                cmd.ExecuteNonQuery();
             }
-        }
-
-        public static int ChayLenh(string sql, params object[] thamSo)
-        {
-            return ChayLenhTran(null, sql, thamSo);
-        }
-
-        public static int ChayLenhTran(DbTransaction tran, string sql, params object[] thamSo)
-        {
-            using (DbCommand cmd = TaoLenh(sql, tran, thamSo))
+            catch (System.Exception)
             {
-                return cmd.ExecuteNonQuery();
+                MessageBox.Show("Dữ liệu đang được dùng, không thể xóa", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
+            cmd.Dispose();
+            cmd = null;
         }
+        public static bool IsDate(string d)
+        {
+            string[] parts = d.Split('/');
+            if (parts.Length != 3) return false;
+            int ngay, thang, nam;
+            if (!int.TryParse(parts[0], out ngay) || !int.TryParse(parts[1], out thang) || !int.TryParse(parts[2], out nam))
+                return false;
+            if (nam < 1900 || thang < 1 || thang > 12 || ngay < 1) return false;
+            return ngay <= DateTime.DaysInMonth(nam, thang);   // chặn 31/02, 30/02...
+        }
+        public static string ConvertDateTime(string d)
+        {
+            string[] parts = d.Split('/');
+            string dt = string.Format("{0}/{1}/{2}", parts[1], parts[0], parts[2]);
+            return dt;
+        }
+        public static void FillCombo(string sql, ComboBox cbo, string ma, string ten)
+        {
+            SqlDataAdapter mydata = new SqlDataAdapter(sql, Function.Conn);
+            DataTable table = new DataTable();
+            mydata.Fill(table);
+            cbo.DataSource = table;
+            cbo.ValueMember = ma; //truong gia tri - cô hỏi: giá trị để lấy nguồn/gán
+            cbo.DisplayMember = ten; //Truong hien thi: hiển thị ra màn hình
+        }
+        public static string GetFieldValues(string sql)
+        //Lấy dữ liệu thông qua trường khóa chính
+        {
+            string ma = "";
+            SqlCommand cmd = new SqlCommand(sql, Function.Conn);
+            SqlDataReader reader = cmd.ExecuteReader();
+            while (reader.Read())
+            {
+                ma = reader.GetValue(0).ToString();
+            }
+            reader.Close();
+            return ma;
+        }
+
+
     }
 }

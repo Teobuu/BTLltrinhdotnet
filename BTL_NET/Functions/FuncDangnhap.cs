@@ -115,7 +115,7 @@ namespace BTL_NET.Functions
 
 
         // Hàm xử lý logic đăng nhập
-        public Users Login(string username, string password, out string message)
+        public Users Login(string username, string password, out string kq)
         {
 
             Users user = GetUserByUsername(username); // Lấy thông tin tài khoản theo tên đăng nhập
@@ -123,26 +123,26 @@ namespace BTL_NET.Functions
             // Kiểm tra tài khoản có tồn tại không
             if (user == null)
             {
-                message = "Tài khoản không tồn tại!";
+                kq = "Tài khoản không tồn tại!";
                 return null;
             }
 
             // Kiểm tra mật khẩu người dùng nhập vào
             if (!VerifyPassword(password, user.MatKhau))
             {
-                message = "Mật khẩu không chính xác!";
+                kq = "Mật khẩu không chính xác!";
                 return null;
             }
 
             // Kiểm tra trạng thái hoạt động của tài khoản
             if (!CheckUserStatus(user))
             {
-                message = "Tài khoản hiện không hoạt động!";
+                kq = "Tài khoản hiện không hoạt động!";
                 return null;
             }
 
             // Trả về thông tin tài khoản nếu đăng nhập thành công
-            message = "Đăng nhập thành công!";
+            kq = "Đăng nhập thành công!";
             return user;
         }
 

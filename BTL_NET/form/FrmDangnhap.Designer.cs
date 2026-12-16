@@ -42,6 +42,7 @@
             this.lblIconUser = new System.Windows.Forms.Label();
             this.pnlTitleUnderline = new System.Windows.Forms.Panel();
             this.lblFormTitle = new System.Windows.Forms.Label();
+            this.lblXoathongtin = new System.Windows.Forms.Label();
             this.pnlRight.SuspendLayout();
             this.pnlPasswordBox.SuspendLayout();
             this.pnlUserBox.SuspendLayout();
@@ -49,8 +50,8 @@
             // 
             // pnlLeft
             // 
-            this.pnlLeft.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
-            | System.Windows.Forms.AnchorStyles.Left)
+            this.pnlLeft.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.pnlLeft.AutoSize = true;
             this.pnlLeft.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(241)))), ((int)(((byte)(253)))));
@@ -68,6 +69,7 @@
             this.pnlRight.AutoSize = true;
             this.pnlRight.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(238)))), ((int)(((byte)(255)))));
             this.pnlRight.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.pnlRight.Controls.Add(this.lblXoathongtin);
             this.pnlRight.Controls.Add(this.btnDangnhap);
             this.pnlRight.Controls.Add(this.chkGhinho);
             this.pnlRight.Controls.Add(this.pnlPasswordBox);
@@ -186,6 +188,7 @@
             this.pnlUserBox.Name = "pnlUserBox";
             this.pnlUserBox.Size = new System.Drawing.Size(495, 56);
             this.pnlUserBox.TabIndex = 2;
+            this.pnlUserBox.Paint += new System.Windows.Forms.PaintEventHandler(this.pnlUserBox_Paint);
             // 
             // txtTendangnhap
             // 
@@ -240,6 +243,19 @@
             this.lblFormTitle.Text = "Đăng nhập hệ thống";
             this.lblFormTitle.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
+            // lblXoathongtin
+            // 
+            this.lblXoathongtin.AutoSize = true;
+            this.lblXoathongtin.Font = new System.Drawing.Font("Segoe UI Semibold", 7.8F, ((System.Drawing.FontStyle)(((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic) 
+                | System.Drawing.FontStyle.Underline))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblXoathongtin.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(44)))), ((int)(((byte)(74)))));
+            this.lblXoathongtin.Location = new System.Drawing.Point(265, 514);
+            this.lblXoathongtin.Name = "lblXoathongtin";
+            this.lblXoathongtin.Size = new System.Drawing.Size(175, 17);
+            this.lblXoathongtin.TabIndex = 6;
+            this.lblXoathongtin.Text = "Xóa thông tin đã đăng nhập";
+            this.lblXoathongtin.Click += new System.EventHandler(this.lblXoathongtin_Click);
+            // 
             // FrmDangnhap
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -276,5 +292,6 @@
         private System.Windows.Forms.Label lblIconUser;
         private System.Windows.Forms.Panel pnlTitleUnderline;
         private System.Windows.Forms.Label lblFormTitle;
+        private System.Windows.Forms.Label lblXoathongtin;
     }
 }

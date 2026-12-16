@@ -357,5 +357,10 @@ namespace BTL_NET.form.Giang_vien
         {
 
         }
+
+        private void grboThongtinDD_Enter(object sender, EventArgs e)
+        {
+
+        }
     }
 }

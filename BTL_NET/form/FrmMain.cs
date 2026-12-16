@@ -148,13 +148,17 @@ namespace BTL_NET.form
         {
             if (MessageBox.Show("Bạn có chắc chắn muốn đăng xuất không?", "Xác nhận đăng xuất", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
             {
-                // Hiển thị lại Form đăng nhập
-                frmDangnhap.Show();
-                frmDangnhap.Activate();
+                if(frmDangnhap == null || !frmDangnhap.IsDisposed)
+                {
+                    // Hiển thị lại Form đăng nhập
+                    frmDangnhap.Show();
+                    frmDangnhap.Activate();
 
-                // Đóng Form chính
-                this.Close();
+                    // Đóng Form chính
+                    this.Close();
+                }
             }
+            
 
         }
 
@@ -219,9 +223,6 @@ namespace BTL_NET.form
             OpenChildForm(new BTL_NET.form.Giang_vien.FrmDiemdanhvabaocao());
         }
 
-        private void button2_Click_1(object sender, EventArgs e)
-        {
-            OpenChildForm(new BTL_NET.FrmTracuulichsudiemdanh());
-        }
+        
     }
 }

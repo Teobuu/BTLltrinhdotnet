@@ -16,5 +16,10 @@ namespace BTL_NET.form.Tuyen_sinh
         {
             InitializeComponent();
         }
+
+        private void FrmTuyensinh_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }

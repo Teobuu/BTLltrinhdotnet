@@ -18,6 +18,7 @@ namespace BTL_NET.form
         public FrmDangnhap()
         {
             InitializeComponent();
+            lblXoathongtin.Visible = false;
 
         }
 
@@ -63,14 +64,21 @@ namespace BTL_NET.form
                 return;
             }
             FuncDangnhap func = new FuncDangnhap();  // Khởi tạo đối tượng xử lý đăng nhập
-            string message;
-            Users user = func.Login(username, password, out message); // Thực hiện xác thực tài khoản
+            string kq;
+            Users user = func.Login(username, password, out kq); // Thực hiện xác thực tài khoản
 
             // Kiểm tra kết quả đăng nhập
             if (user == null)
             {
-                MessageBox.Show(message, "Đăng nhập thất bại", MessageBoxButtons.OK, MessageBoxIcon.Error);
-
+                MessageBox.Show(kq, "Đăng nhập thất bại", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                if (kq== "Tài khoản không tồn tại!" ||kq == "Tài khoản hiện không hoạt động!")
+                {
+                    txtTendangnhap.Focus();
+                }
+                else if(kq == "Mật khẩu không chính xác!")
+                {
+                    txtMatkhau.Focus();
+                }
                 return;
             }
 
@@ -91,10 +99,9 @@ namespace BTL_NET.form
             // Thông báo đăng nhập thành công
             MessageBox.Show("Đăng nhập thành công!\nXin chào " + user.TenDangNhap, "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
             FrmMain frm = new FrmMain(user, this);
-            // Ẩn Form đăng nhập
-            this.Hide();
-            // Đóng ứng dụng khi Form chính đóng
-            frm.Show();
+            
+            this.Hide();   // Ẩn Form đăng nhập
+            frm.Show();  // Đóng ứng dụng khi Form chính đóng
         }
 
         private void txtTendangnhap_TextChanged(object sender, EventArgs e)
@@ -136,6 +143,16 @@ namespace BTL_NET.form
         }
 
         private void pnlLeft_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void pnlUserBox_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void lblXoathongtin_Click(object sender, EventArgs e)
         {
 
         }
