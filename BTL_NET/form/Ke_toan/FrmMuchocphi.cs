@@ -1,10 +1,10 @@
-﻿using System;
+using System;
 using System.Data;
 using System.Drawing;
 using System.Globalization;
 using System.Windows.Forms;
 
-namespace BTL_NET.form
+namespace BTL_NET.form.Ke_toan
 {
     public partial class FrmMuchocphi : Form
     {
@@ -310,7 +310,7 @@ namespace BTL_NET.form
         }
 
         private void btnXoa_Click(object sender, EventArgs e)
-        {
+        {       
             if (txtMahocphi.Text == "")
             {
                 MessageBox.Show("Bạn chưa chọn mức học phí nào!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -425,3 +425,4 @@ namespace BTL_NET.form
 
     }
 }
+
