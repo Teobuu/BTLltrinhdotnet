@@ -204,5 +204,10 @@ namespace BTL_NET.form.Giang_vien
                 dgriPhieudiemdanh.CommitEdit(DataGridViewDataErrorContexts.Commit);
             }
         }
+
+        private void grboThongtinDD_Enter(object sender, EventArgs e)
+        {
+
+        }
     }
 }

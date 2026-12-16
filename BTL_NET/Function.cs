@@ -18,7 +18,7 @@ namespace BTL_NET
         {
             //Thiết lập giá trị cho chuỗi kết nối
 
-            connString = "Data Source=MYSELF\\KIMTHILAN;Initial Catalog=Quan_ly_Khoa_Hoc;Integrated Security=True;Encrypt=False";
+            connString = "Data Source=HM\\SQLEXPRESS;Initial Catalog=QuanlyTT;Integrated Security=True;Encrypt=False";
             Conn = new SqlConnection();        //Cấp phát đối tượng
             Conn.ConnectionString = connString; 		//Kết nối
             Conn.Open();

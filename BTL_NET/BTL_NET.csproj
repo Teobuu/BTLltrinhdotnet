@@ -100,8 +100,21 @@
     <Compile Include="form\FrmTuyensinh.Designer.cs">
       <DependentUpon>FrmTuyensinh.cs</DependentUpon>
     </Compile>
+    <Compile Include="form\Ke_toan\FrmMuchocphi.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="form\Ke_toan\FrmMuchocphi.Designer.cs">
+      <DependentUpon>FrmMuchocphi.cs</DependentUpon>
+    </Compile>
+    <Compile Include="form\Ke_toan\FrmThuhocphi.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="form\Ke_toan\FrmThuhocphi.Designer.cs">
+      <DependentUpon>FrmThuhocphi.cs</DependentUpon>
+    </Compile>
     <Compile Include="Function.cs" />
     <Compile Include="KimThiLan.cs" />
+    <Compile Include="MaiHuong.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="form\Giang_vien\FrmTracuulichsudiemdanh.cs">
@@ -113,14 +126,29 @@
     <EmbeddedResource Include="form\Danh_muc\FrmHocvien.resx">
       <DependentUpon>FrmHocvien.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="form\Danh_muc\FrmKhoahoc.resx">
+      <DependentUpon>FrmKhoahoc.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="form\Danh_muc\FrmLichhoc.resx">
+      <DependentUpon>FrmLichhoc.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="form\Danh_muc\FrmNhanvien.resx">
       <DependentUpon>FrmNhanvien.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="form\FrmMain.resx">
       <DependentUpon>FrmMain.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="form\FrmTuyensinh.resx">
+      <DependentUpon>FrmTuyensinh.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="form\Giang_vien\FrmDiemdanhvabaocao.resx">
       <DependentUpon>FrmDiemdanhvabaocao.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="form\Ke_toan\FrmMuchocphi.resx">
+      <DependentUpon>FrmMuchocphi.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="form\Ke_toan\FrmThuhocphi.resx">
+      <DependentUpon>FrmThuhocphi.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
@@ -148,7 +176,6 @@
     <None Include="App.config" />
   </ItemGroup>
   <ItemGroup>
-    <Folder Include="form\Ke_toan\" />
     <Folder Include="image\" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

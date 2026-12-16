@@ -1,4 +1,5 @@
-﻿-- 2. BẢNG VAI_TRO
+﻿
+-- 2. BẢNG VAI_TRO
 CREATE TABLE dbo.VAI_TRO (
     MaVaiTro   INT           IDENTITY(1,1) NOT NULL,
     TenVaiTro  NVARCHAR(50)  NOT NULL,
