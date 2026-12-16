@@ -6,6 +6,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Drawing;
 
 namespace BTL_NET
 {
@@ -107,6 +108,19 @@ namespace BTL_NET
             }
             reader.Close();
             return ma;
+        }
+        public static Image LayAnhHocVien(string duongDan)
+        {
+            // Học viên có ảnh riêng và file còn tồn tại thì dùng ảnh đó
+            if (!string.IsNullOrEmpty(duongDan) && System.IO.File.Exists(duongDan))
+                return Image.FromFile(duongDan);
+
+            // Không có thì dùng ảnh mặc định trong thư mục image cạnh file chạy
+            string macDinh = System.IO.Path.Combine(Application.StartupPath, "image", "user.jpg");
+            if (System.IO.File.Exists(macDinh))
+                return Image.FromFile(macDinh);
+
+            return null;
         }
     }
 }
