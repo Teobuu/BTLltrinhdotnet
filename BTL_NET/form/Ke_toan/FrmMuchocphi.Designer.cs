@@ -41,6 +41,7 @@
             this.mskNgayhethan = new System.Windows.Forms.MaskedTextBox();
             this.nudSotien = new System.Windows.Forms.NumericUpDown();
             this.label9 = new System.Windows.Forms.Label();
+            this.label7 = new System.Windows.Forms.Label();
             this.btnLuu = new System.Windows.Forms.Button();
             this.btnSua = new System.Windows.Forms.Button();
             this.btnXoa = new System.Windows.Forms.Button();
@@ -216,6 +217,15 @@
             this.label9.Size = new System.Drawing.Size(118, 23);
             this.label9.TabIndex = 53;
             this.label9.Text = "Ngày hết hạn:";
+            // 
+            // label7
+            // 
+            this.label7.AutoSize = true;
+            this.label7.Location = new System.Drawing.Point(29, 87);
+            this.label7.Name = "label7";
+            this.label7.Size = new System.Drawing.Size(86, 23);
+            this.label7.TabIndex = 52;
+            this.label7.Text = "Khóa học:";
             // 
             // btnLuu
             // 

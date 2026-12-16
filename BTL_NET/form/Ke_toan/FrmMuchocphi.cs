@@ -422,5 +422,10 @@ namespace BTL_NET.form
             HienThiChiTiet();
             BatTatNhap(false);
         }
+
+        private void FrmMuchocphi_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }
