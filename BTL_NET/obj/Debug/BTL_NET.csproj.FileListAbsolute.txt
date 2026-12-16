@@ -105,7 +105,6 @@ D:\Học tập tại HVNH\Studying\Môn chuyên ngành\4. Lập trình .Net\Bài
 D:\Học tập tại HVNH\Studying\Môn chuyên ngành\4. Lập trình .Net\Bài tập lớn\Teobuu\BTLltrinhdotnet\BTL_NET\obj\Debug\BTL_NET.form.FrmTrangchu.resources
 D:\Học tập tại HVNH\Studying\Môn chuyên ngành\4. Lập trình .Net\Bài tập lớn\Teobuu\BTLltrinhdotnet\BTL_NET\obj\Debug\BTL_NET.form.Tuyen_sinh.FrmTuyensinh.resources
 D:\Học tập tại HVNH\Studying\Môn chuyên ngành\4. Lập trình .Net\Bài tập lớn\Teobuu\BTLltrinhdotnet\BTL_NET\obj\Debug\BTL_NET.form.Giang_vien.FrmDiemdanhvabaocao.resources
-D:\Học tập tại HVNH\Studying\Môn chuyên ngành\4. Lập trình .Net\Bài tập lớn\Teobuu\BTLltrinhdotnet\BTL_NET\obj\Debug\BTL_NET.form.FrmMuchocphi.resources
 D:\Học tập tại HVNH\Studying\Môn chuyên ngành\4. Lập trình .Net\Bài tập lớn\Teobuu\BTLltrinhdotnet\BTL_NET\obj\Debug\BTL_NET.form.Ke_toan.FrmThuhocphi.resources
 D:\Học tập tại HVNH\Studying\Môn chuyên ngành\4. Lập trình .Net\Bài tập lớn\Teobuu\BTLltrinhdotnet\BTL_NET\obj\Debug\BTL_NET.form.NVTS.FrmQuanlytuyensinh.resources
 D:\Học tập tại HVNH\Studying\Môn chuyên ngành\4. Lập trình .Net\Bài tập lớn\Teobuu\BTLltrinhdotnet\BTL_NET\obj\Debug\BTL_NET.Properties.Resources.resources
@@ -116,3 +115,5 @@ D:\Học tập tại HVNH\Studying\Môn chuyên ngành\4. Lập trình .Net\Bài
 D:\Học tập tại HVNH\Studying\Môn chuyên ngành\4. Lập trình .Net\Bài tập lớn\Teobuu\BTLltrinhdotnet\BTL_NET\bin\Debug\BTL_NET.exe.config
 D:\Học tập tại HVNH\Studying\Môn chuyên ngành\4. Lập trình .Net\Bài tập lớn\Teobuu\BTLltrinhdotnet\BTL_NET\bin\Debug\BTL_NET.exe
 D:\Học tập tại HVNH\Studying\Môn chuyên ngành\4. Lập trình .Net\Bài tập lớn\Teobuu\BTLltrinhdotnet\BTL_NET\bin\Debug\BTL_NET.pdb
+D:\Học tập tại HVNH\Studying\Môn chuyên ngành\4. Lập trình .Net\Bài tập lớn\Teobuu\BTLltrinhdotnet\BTL_NET\obj\Debug\BTL_NET.form.Ke_toan.FrmMuchocphi.resources
+D:\Học tập tại HVNH\Studying\Môn chuyên ngành\4. Lập trình .Net\Bài tập lớn\Teobuu\BTLltrinhdotnet\BTL_NET\obj\Debug\BTL_NET.FrmTracuulichsudiemdanh.resources

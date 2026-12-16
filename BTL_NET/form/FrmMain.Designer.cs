@@ -50,14 +50,13 @@
             this.btnThuhocphi = new System.Windows.Forms.Button();
             this.lblTuyensinh = new System.Windows.Forms.Label();
             this.btnDangkyDuyet = new System.Windows.Forms.Button();
-            this.btnChuyenlopHuy = new System.Windows.Forms.Button();
             this.lblGiangvien = new System.Windows.Forms.Label();
-            this.btnDiemdanh = new System.Windows.Forms.Button();
             this.btnMnDiemdanh = new System.Windows.Forms.Button();
             this.lblBaocao = new System.Windows.Forms.Label();
             this.btnThongke = new System.Windows.Forms.Button();
             this.picMain = new System.Windows.Forms.PictureBox();
             this.pnlMenu = new System.Windows.Forms.Panel();
+            this.button1 = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.picAnh)).BeginInit();
             this.pnlHead.SuspendLayout();
             this.flpMenu.SuspendLayout();
@@ -82,7 +81,7 @@
             this.lblTenvaitro.AutoSize = true;
             this.lblTenvaitro.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblTenvaitro.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(44)))), ((int)(((byte)(74)))));
-            this.lblTenvaitro.Location = new System.Drawing.Point(1264, 17);
+            this.lblTenvaitro.Location = new System.Drawing.Point(1264, 23);
             this.lblTenvaitro.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblTenvaitro.Name = "lblTenvaitro";
             this.lblTenvaitro.Size = new System.Drawing.Size(74, 28);
@@ -104,6 +103,7 @@
             // 
             this.picAnh.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.picAnh.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(192)))), ((int)(((byte)(255)))));
+            this.picAnh.Image = ((System.Drawing.Image)(resources.GetObject("picAnh.Image")));
             this.picAnh.Location = new System.Drawing.Point(1196, 12);
             this.picAnh.Name = "picAnh";
             this.picAnh.Size = new System.Drawing.Size(61, 58);
@@ -180,15 +180,14 @@
             this.flpMenu.Controls.Add(this.btnNhanvien);
             this.flpMenu.Controls.Add(this.btnHocvien);
             this.flpMenu.Controls.Add(this.btnKhoahoc);
+            this.flpMenu.Controls.Add(this.button1);
             this.flpMenu.Controls.Add(this.btnLophoc);
+            this.flpMenu.Controls.Add(this.lblTuyensinh);
+            this.flpMenu.Controls.Add(this.btnDangkyDuyet);
             this.flpMenu.Controls.Add(this.lblKetoan);
             this.flpMenu.Controls.Add(this.btnHocphi);
             this.flpMenu.Controls.Add(this.btnThuhocphi);
-            this.flpMenu.Controls.Add(this.lblTuyensinh);
-            this.flpMenu.Controls.Add(this.btnDangkyDuyet);
-            this.flpMenu.Controls.Add(this.btnChuyenlopHuy);
             this.flpMenu.Controls.Add(this.lblGiangvien);
-            this.flpMenu.Controls.Add(this.btnDiemdanh);
             this.flpMenu.Controls.Add(this.btnMnDiemdanh);
             this.flpMenu.Controls.Add(this.lblBaocao);
             this.flpMenu.Controls.Add(this.btnThongke);
@@ -303,13 +302,13 @@
             this.btnLophoc.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnLophoc.Font = new System.Drawing.Font("Segoe UI", 9.5F);
             this.btnLophoc.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(203)))), ((int)(((byte)(213)))), ((int)(((byte)(225)))));
-            this.btnLophoc.Location = new System.Drawing.Point(4, 291);
+            this.btnLophoc.Location = new System.Drawing.Point(4, 343);
             this.btnLophoc.Margin = new System.Windows.Forms.Padding(4);
             this.btnLophoc.Name = "btnLophoc";
             this.btnLophoc.Padding = new System.Windows.Forms.Padding(16, 0, 0, 0);
             this.btnLophoc.Size = new System.Drawing.Size(261, 44);
             this.btnLophoc.TabIndex = 6;
-            this.btnLophoc.Text = "📅  Lớp học";
+            this.btnLophoc.Text = "📅  Lịch học";
             this.btnLophoc.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnLophoc.UseVisualStyleBackColor = true;
             this.btnLophoc.Click += new System.EventHandler(this.btnLopHocLichHoc_Click);
@@ -318,7 +317,7 @@
             // 
             this.lblKetoan.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.lblKetoan.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(148)))), ((int)(((byte)(163)))), ((int)(((byte)(184)))));
-            this.lblKetoan.Location = new System.Drawing.Point(4, 339);
+            this.lblKetoan.Location = new System.Drawing.Point(4, 470);
             this.lblKetoan.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblKetoan.Name = "lblKetoan";
             this.lblKetoan.Size = new System.Drawing.Size(261, 27);
@@ -331,7 +330,7 @@
             this.btnHocphi.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnHocphi.Font = new System.Drawing.Font("Segoe UI", 9.5F);
             this.btnHocphi.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(203)))), ((int)(((byte)(213)))), ((int)(((byte)(225)))));
-            this.btnHocphi.Location = new System.Drawing.Point(4, 370);
+            this.btnHocphi.Location = new System.Drawing.Point(4, 501);
             this.btnHocphi.Margin = new System.Windows.Forms.Padding(4);
             this.btnHocphi.Name = "btnHocphi";
             this.btnHocphi.Padding = new System.Windows.Forms.Padding(16, 0, 0, 0);
@@ -348,7 +347,7 @@
             this.btnThuhocphi.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnThuhocphi.Font = new System.Drawing.Font("Segoe UI", 9.5F);
             this.btnThuhocphi.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(203)))), ((int)(((byte)(213)))), ((int)(((byte)(225)))));
-            this.btnThuhocphi.Location = new System.Drawing.Point(4, 422);
+            this.btnThuhocphi.Location = new System.Drawing.Point(4, 553);
             this.btnThuhocphi.Margin = new System.Windows.Forms.Padding(4);
             this.btnThuhocphi.Name = "btnThuhocphi";
             this.btnThuhocphi.Padding = new System.Windows.Forms.Padding(16, 0, 0, 0);
@@ -363,7 +362,7 @@
             // 
             this.lblTuyensinh.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.lblTuyensinh.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(148)))), ((int)(((byte)(163)))), ((int)(((byte)(184)))));
-            this.lblTuyensinh.Location = new System.Drawing.Point(4, 470);
+            this.lblTuyensinh.Location = new System.Drawing.Point(4, 391);
             this.lblTuyensinh.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblTuyensinh.Name = "lblTuyensinh";
             this.lblTuyensinh.Size = new System.Drawing.Size(261, 27);
@@ -377,32 +376,16 @@
             this.btnDangkyDuyet.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnDangkyDuyet.Font = new System.Drawing.Font("Segoe UI", 9.5F);
             this.btnDangkyDuyet.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(203)))), ((int)(((byte)(213)))), ((int)(((byte)(225)))));
-            this.btnDangkyDuyet.Location = new System.Drawing.Point(4, 501);
+            this.btnDangkyDuyet.Location = new System.Drawing.Point(4, 422);
             this.btnDangkyDuyet.Margin = new System.Windows.Forms.Padding(4);
             this.btnDangkyDuyet.Name = "btnDangkyDuyet";
             this.btnDangkyDuyet.Padding = new System.Windows.Forms.Padding(16, 0, 0, 0);
             this.btnDangkyDuyet.Size = new System.Drawing.Size(261, 44);
             this.btnDangkyDuyet.TabIndex = 11;
-            this.btnDangkyDuyet.Text = "✔️   Đăng ký && Duyệt";
+            this.btnDangkyDuyet.Text = "✔️   Quản lý tuyển sinh";
             this.btnDangkyDuyet.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnDangkyDuyet.UseVisualStyleBackColor = true;
             this.btnDangkyDuyet.Click += new System.EventHandler(this.btnDangKyDuyet_Click);
-            // 
-            // btnChuyenlopHuy
-            // 
-            this.btnChuyenlopHuy.FlatAppearance.BorderSize = 0;
-            this.btnChuyenlopHuy.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnChuyenlopHuy.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.btnChuyenlopHuy.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(203)))), ((int)(((byte)(213)))), ((int)(((byte)(225)))));
-            this.btnChuyenlopHuy.Location = new System.Drawing.Point(4, 553);
-            this.btnChuyenlopHuy.Margin = new System.Windows.Forms.Padding(4);
-            this.btnChuyenlopHuy.Name = "btnChuyenlopHuy";
-            this.btnChuyenlopHuy.Padding = new System.Windows.Forms.Padding(16, 0, 0, 0);
-            this.btnChuyenlopHuy.Size = new System.Drawing.Size(261, 44);
-            this.btnChuyenlopHuy.TabIndex = 12;
-            this.btnChuyenlopHuy.Text = "⇄   Chuyển lớp && Hủy đăng ký";
-            this.btnChuyenlopHuy.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnChuyenlopHuy.UseVisualStyleBackColor = true;
             // 
             // lblGiangvien
             // 
@@ -415,30 +398,13 @@
             this.lblGiangvien.TabIndex = 13;
             this.lblGiangvien.Text = "Giảng viên";
             // 
-            // btnDiemdanh
-            // 
-            this.btnDiemdanh.FlatAppearance.BorderSize = 0;
-            this.btnDiemdanh.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnDiemdanh.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.btnDiemdanh.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(203)))), ((int)(((byte)(213)))), ((int)(((byte)(225)))));
-            this.btnDiemdanh.Location = new System.Drawing.Point(4, 632);
-            this.btnDiemdanh.Margin = new System.Windows.Forms.Padding(4);
-            this.btnDiemdanh.Name = "btnDiemdanh";
-            this.btnDiemdanh.Padding = new System.Windows.Forms.Padding(16, 0, 0, 0);
-            this.btnDiemdanh.Size = new System.Drawing.Size(261, 44);
-            this.btnDiemdanh.TabIndex = 14;
-            this.btnDiemdanh.Text = "📋 Lịch dạy";
-            this.btnDiemdanh.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnDiemdanh.UseVisualStyleBackColor = true;
-            this.btnDiemdanh.Click += new System.EventHandler(this.btnDiemdanh_Click);
-            // 
             // btnMnDiemdanh
             // 
             this.btnMnDiemdanh.FlatAppearance.BorderSize = 0;
             this.btnMnDiemdanh.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnMnDiemdanh.Font = new System.Drawing.Font("Segoe UI", 9.5F);
             this.btnMnDiemdanh.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(203)))), ((int)(((byte)(213)))), ((int)(((byte)(225)))));
-            this.btnMnDiemdanh.Location = new System.Drawing.Point(4, 684);
+            this.btnMnDiemdanh.Location = new System.Drawing.Point(4, 632);
             this.btnMnDiemdanh.Margin = new System.Windows.Forms.Padding(4);
             this.btnMnDiemdanh.Name = "btnMnDiemdanh";
             this.btnMnDiemdanh.Padding = new System.Windows.Forms.Padding(16, 0, 0, 0);
@@ -453,7 +419,7 @@
             // 
             this.lblBaocao.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.lblBaocao.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(148)))), ((int)(((byte)(163)))), ((int)(((byte)(184)))));
-            this.lblBaocao.Location = new System.Drawing.Point(4, 732);
+            this.lblBaocao.Location = new System.Drawing.Point(4, 680);
             this.lblBaocao.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblBaocao.Name = "lblBaocao";
             this.lblBaocao.Size = new System.Drawing.Size(261, 27);
@@ -466,7 +432,7 @@
             this.btnThongke.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnThongke.Font = new System.Drawing.Font("Segoe UI", 9.5F);
             this.btnThongke.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(203)))), ((int)(((byte)(213)))), ((int)(((byte)(225)))));
-            this.btnThongke.Location = new System.Drawing.Point(4, 763);
+            this.btnThongke.Location = new System.Drawing.Point(4, 711);
             this.btnThongke.Margin = new System.Windows.Forms.Padding(4);
             this.btnThongke.Name = "btnThongke";
             this.btnThongke.Padding = new System.Windows.Forms.Padding(16, 0, 0, 0);
@@ -504,6 +470,22 @@
             this.pnlMenu.Size = new System.Drawing.Size(317, 1039);
             this.pnlMenu.TabIndex = 0;
             this.pnlMenu.Paint += new System.Windows.Forms.PaintEventHandler(this.panel1_Paint);
+            // 
+            // button1
+            // 
+            this.button1.FlatAppearance.BorderSize = 0;
+            this.button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.button1.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.button1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(203)))), ((int)(((byte)(213)))), ((int)(((byte)(225)))));
+            this.button1.Location = new System.Drawing.Point(4, 291);
+            this.button1.Margin = new System.Windows.Forms.Padding(4);
+            this.button1.Name = "button1";
+            this.button1.Padding = new System.Windows.Forms.Padding(16, 0, 0, 0);
+            this.button1.Size = new System.Drawing.Size(261, 44);
+            this.button1.TabIndex = 19;
+            this.button1.Text = "📅  Lớp học";
+            this.button1.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.button1.UseVisualStyleBackColor = true;
             // 
             // FrmMain
             // 
@@ -549,14 +531,13 @@
         private System.Windows.Forms.Button btnHocphi;
         private System.Windows.Forms.Button btnThuhocphi;
         private System.Windows.Forms.Label lblTuyensinh;
-        private System.Windows.Forms.Button btnChuyenlopHuy;
         private System.Windows.Forms.Button btnDangkyDuyet;
         private System.Windows.Forms.Label lblGiangvien;
-        private System.Windows.Forms.Button btnDiemdanh;
         private System.Windows.Forms.Label lblBaocao;
         private System.Windows.Forms.Button btnThongke;
         private System.Windows.Forms.PictureBox picMain;
         private System.Windows.Forms.Panel pnlMenu;
         private System.Windows.Forms.Button btnMnDiemdanh;
+        private System.Windows.Forms.Button button1;
     }
 }
