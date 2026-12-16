@@ -1,50 +1,18 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "D:\\H\u1ECDc t\u1EADp t\u1EA1i HVNH\\Studying\\M\u00F4n chuy\u00EAn ng\u00E0nh\\4. L\u1EADp tr\u00ECnh .Net\\B\u00E0i t\u1EADp l\u1EDBn\\Teobuu\\BTLltrinhdotnet\\",
+  "WorkspaceRootPath": "D:\\.NET\\3.BTL\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{E3DD1370-9571-49AE-B5C6-6134C5047C13}|BTL_NET\\BTL_NET.csproj|d:\\h\u1ECDc t\u1EADp t\u1EA1i hvnh\\studying\\m\u00F4n chuy\u00EAn ng\u00E0nh\\4. l\u1EADp tr\u00ECnh .net\\b\u00E0i t\u1EADp l\u1EDBn\\teobuu\\btlltrinhdotnet\\btl_net\\form\\ke_toan\\frmmuchocphi.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{E3DD1370-9571-49AE-B5C6-6134C5047C13}|BTL_NET\\BTL_NET.csproj|solutionrelative:btl_net\\form\\ke_toan\\frmmuchocphi.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{E3DD1370-9571-49AE-B5C6-6134C5047C13}|BTL_NET\\BTL_NET.csproj|d:\\.net\\3.btl\\btl_net\\form\\giang_vien\\frmdiemdanhvabaocao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E3DD1370-9571-49AE-B5C6-6134C5047C13}|BTL_NET\\BTL_NET.csproj|solutionrelative:btl_net\\form\\giang_vien\\frmdiemdanhvabaocao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{E3DD1370-9571-49AE-B5C6-6134C5047C13}|BTL_NET\\BTL_NET.csproj|d:\\h\u1ECDc t\u1EADp t\u1EA1i hvnh\\studying\\m\u00F4n chuy\u00EAn ng\u00E0nh\\4. l\u1EADp tr\u00ECnh .net\\b\u00E0i t\u1EADp l\u1EDBn\\teobuu\\btlltrinhdotnet\\btl_net\\form\\ke_toan\\frmmuchocphi.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
-      "RelativeMoniker": "D:0:0:{E3DD1370-9571-49AE-B5C6-6134C5047C13}|BTL_NET\\BTL_NET.csproj|solutionrelative:btl_net\\form\\ke_toan\\frmmuchocphi.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+      "AbsoluteMoniker": "D:0:0:{E3DD1370-9571-49AE-B5C6-6134C5047C13}|BTL_NET\\BTL_NET.csproj|d:\\.net\\3.btl\\btl_net\\form\\giang_vien\\frmdiemdanhvabaocao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{E3DD1370-9571-49AE-B5C6-6134C5047C13}|BTL_NET\\BTL_NET.csproj|solutionrelative:btl_net\\form\\giang_vien\\frmdiemdanhvabaocao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{E3DD1370-9571-49AE-B5C6-6134C5047C13}|BTL_NET\\BTL_NET.csproj|d:\\h\u1ECDc t\u1EADp t\u1EA1i hvnh\\studying\\m\u00F4n chuy\u00EAn ng\u00E0nh\\4. l\u1EADp tr\u00ECnh .net\\b\u00E0i t\u1EADp l\u1EDBn\\teobuu\\btlltrinhdotnet\\btl_net\\form\\ke_toan\\frmmuchocphi.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{E3DD1370-9571-49AE-B5C6-6134C5047C13}|BTL_NET\\BTL_NET.csproj|solutionrelative:btl_net\\form\\ke_toan\\frmmuchocphi.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{E3DD1370-9571-49AE-B5C6-6134C5047C13}|BTL_NET\\BTL_NET.csproj|d:\\h\u1ECDc t\u1EADp t\u1EA1i hvnh\\studying\\m\u00F4n chuy\u00EAn ng\u00E0nh\\4. l\u1EADp tr\u00ECnh .net\\b\u00E0i t\u1EADp l\u1EDBn\\teobuu\\btlltrinhdotnet\\btl_net\\form\\frmmain.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
-      "RelativeMoniker": "D:0:0:{E3DD1370-9571-49AE-B5C6-6134C5047C13}|BTL_NET\\BTL_NET.csproj|solutionrelative:btl_net\\form\\frmmain.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{E3DD1370-9571-49AE-B5C6-6134C5047C13}|BTL_NET\\BTL_NET.csproj|d:\\h\u1ECDc t\u1EADp t\u1EA1i hvnh\\studying\\m\u00F4n chuy\u00EAn ng\u00E0nh\\4. l\u1EADp tr\u00ECnh .net\\b\u00E0i t\u1EADp l\u1EDBn\\teobuu\\btlltrinhdotnet\\btl_net\\form\\danh_muc\\frmkhoahoc.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
-      "RelativeMoniker": "D:0:0:{E3DD1370-9571-49AE-B5C6-6134C5047C13}|BTL_NET\\BTL_NET.csproj|solutionrelative:btl_net\\form\\danh_muc\\frmkhoahoc.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{E3DD1370-9571-49AE-B5C6-6134C5047C13}|BTL_NET\\BTL_NET.csproj|d:\\h\u1ECDc t\u1EADp t\u1EA1i hvnh\\studying\\m\u00F4n chuy\u00EAn ng\u00E0nh\\4. l\u1EADp tr\u00ECnh .net\\b\u00E0i t\u1EADp l\u1EDBn\\teobuu\\btlltrinhdotnet\\btl_net\\form\\danh_muc\\frmlichhoc.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
-      "RelativeMoniker": "D:0:0:{E3DD1370-9571-49AE-B5C6-6134C5047C13}|BTL_NET\\BTL_NET.csproj|solutionrelative:btl_net\\form\\danh_muc\\frmlichhoc.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{E3DD1370-9571-49AE-B5C6-6134C5047C13}|BTL_NET\\BTL_NET.csproj|d:\\h\u1ECDc t\u1EADp t\u1EA1i hvnh\\studying\\m\u00F4n chuy\u00EAn ng\u00E0nh\\4. l\u1EADp tr\u00ECnh .net\\b\u00E0i t\u1EADp l\u1EDBn\\teobuu\\btlltrinhdotnet\\btl_net\\form\\frmmain.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{E3DD1370-9571-49AE-B5C6-6134C5047C13}|BTL_NET\\BTL_NET.csproj|solutionrelative:btl_net\\form\\frmmain.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{E3DD1370-9571-49AE-B5C6-6134C5047C13}|BTL_NET\\BTL_NET.csproj|d:\\h\u1ECDc t\u1EADp t\u1EA1i hvnh\\studying\\m\u00F4n chuy\u00EAn ng\u00E0nh\\4. l\u1EADp tr\u00ECnh .net\\b\u00E0i t\u1EADp l\u1EDBn\\teobuu\\btlltrinhdotnet\\btl_net\\form\\ke_toan\\frmthuhocphi.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{E3DD1370-9571-49AE-B5C6-6134C5047C13}|BTL_NET\\BTL_NET.csproj|solutionrelative:btl_net\\form\\ke_toan\\frmthuhocphi.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{E3DD1370-9571-49AE-B5C6-6134C5047C13}|BTL_NET\\BTL_NET.csproj|d:\\h\u1ECDc t\u1EADp t\u1EA1i hvnh\\studying\\m\u00F4n chuy\u00EAn ng\u00E0nh\\4. l\u1EADp tr\u00ECnh .net\\b\u00E0i t\u1EADp l\u1EDBn\\teobuu\\btlltrinhdotnet\\btl_net\\form\\ke_toan\\frmthuhocphi.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
-      "RelativeMoniker": "D:0:0:{E3DD1370-9571-49AE-B5C6-6134C5047C13}|BTL_NET\\BTL_NET.csproj|solutionrelative:btl_net\\form\\ke_toan\\frmthuhocphi.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{E3DD1370-9571-49AE-B5C6-6134C5047C13}|BTL_NET\\BTL_NET.csproj|d:\\h\u1ECDc t\u1EADp t\u1EA1i hvnh\\studying\\m\u00F4n chuy\u00EAn ng\u00E0nh\\4. l\u1EADp tr\u00ECnh .net\\b\u00E0i t\u1EADp l\u1EDBn\\teobuu\\btlltrinhdotnet\\btl_net\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{E3DD1370-9571-49AE-B5C6-6134C5047C13}|BTL_NET\\BTL_NET.csproj|solutionrelative:btl_net\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{E3DD1370-9571-49AE-B5C6-6134C5047C13}|BTL_NET\\BTL_NET.csproj|d:\\h\u1ECDc t\u1EADp t\u1EA1i hvnh\\studying\\m\u00F4n chuy\u00EAn ng\u00E0nh\\4. l\u1EADp tr\u00ECnh .net\\b\u00E0i t\u1EADp l\u1EDBn\\teobuu\\btlltrinhdotnet\\btl_net\\form\\nvts\\frmquanlytuyensinh.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
-      "RelativeMoniker": "D:0:0:{E3DD1370-9571-49AE-B5C6-6134C5047C13}|BTL_NET\\BTL_NET.csproj|solutionrelative:btl_net\\form\\nvts\\frmquanlytuyensinh.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+      "AbsoluteMoniker": "D:0:0:{E3DD1370-9571-49AE-B5C6-6134C5047C13}|BTL_NET\\BTL_NET.csproj|d:\\.net\\3.btl\\btl_net\\functions\\kimthilan.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E3DD1370-9571-49AE-B5C6-6134C5047C13}|BTL_NET\\BTL_NET.csproj|solutionrelative:btl_net\\functions\\kimthilan.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -54,7 +22,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 14,
+          "SelectedChildIndex": 6,
           "Children": [
             {
               "$type": "Bookmark",
@@ -82,151 +50,41 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "FrmMain.cs [Design]",
-              "DocumentMoniker": "D:\\H\u1ECDc t\u1EADp t\u1EA1i HVNH\\Studying\\M\u00F4n chuy\u00EAn ng\u00E0nh\\4. L\u1EADp tr\u00ECnh .Net\\B\u00E0i t\u1EADp l\u1EDBn\\Teobuu\\BTLltrinhdotnet\\BTL_NET\\form\\FrmMain.cs",
-              "RelativeDocumentMoniker": "BTL_NET\\form\\FrmMain.cs",
-              "ToolTip": "D:\\H\u1ECDc t\u1EADp t\u1EA1i HVNH\\Studying\\M\u00F4n chuy\u00EAn ng\u00E0nh\\4. L\u1EADp tr\u00ECnh .Net\\B\u00E0i t\u1EADp l\u1EDBn\\Teobuu\\BTLltrinhdotnet\\BTL_NET\\form\\FrmMain.cs [Design]",
-              "RelativeToolTip": "BTL_NET\\form\\FrmMain.cs [Design]",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-16T03:02:57.781Z",
-              "EditorCaption": " [Design]",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "FrmLichhoc.cs [Design]",
-              "DocumentMoniker": "D:\\H\u1ECDc t\u1EADp t\u1EA1i HVNH\\Studying\\M\u00F4n chuy\u00EAn ng\u00E0nh\\4. L\u1EADp tr\u00ECnh .Net\\B\u00E0i t\u1EADp l\u1EDBn\\Teobuu\\BTLltrinhdotnet\\BTL_NET\\form\\Danh_muc\\FrmLichhoc.cs",
-              "RelativeDocumentMoniker": "BTL_NET\\form\\Danh_muc\\FrmLichhoc.cs",
-              "ToolTip": "D:\\H\u1ECDc t\u1EADp t\u1EA1i HVNH\\Studying\\M\u00F4n chuy\u00EAn ng\u00E0nh\\4. L\u1EADp tr\u00ECnh .Net\\B\u00E0i t\u1EADp l\u1EDBn\\Teobuu\\BTLltrinhdotnet\\BTL_NET\\form\\Danh_muc\\FrmLichhoc.cs [Design]",
-              "RelativeToolTip": "BTL_NET\\form\\Danh_muc\\FrmLichhoc.cs [Design]",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-16T03:02:46.864Z",
-              "EditorCaption": " [Design]",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "FrmKhoahoc.cs [Design]",
-              "DocumentMoniker": "D:\\H\u1ECDc t\u1EADp t\u1EA1i HVNH\\Studying\\M\u00F4n chuy\u00EAn ng\u00E0nh\\4. L\u1EADp tr\u00ECnh .Net\\B\u00E0i t\u1EADp l\u1EDBn\\Teobuu\\BTLltrinhdotnet\\BTL_NET\\form\\Danh_muc\\FrmKhoahoc.cs",
-              "RelativeDocumentMoniker": "BTL_NET\\form\\Danh_muc\\FrmKhoahoc.cs",
-              "ToolTip": "D:\\H\u1ECDc t\u1EADp t\u1EA1i HVNH\\Studying\\M\u00F4n chuy\u00EAn ng\u00E0nh\\4. L\u1EADp tr\u00ECnh .Net\\B\u00E0i t\u1EADp l\u1EDBn\\Teobuu\\BTLltrinhdotnet\\BTL_NET\\form\\Danh_muc\\FrmKhoahoc.cs [Design]",
-              "RelativeToolTip": "BTL_NET\\form\\Danh_muc\\FrmKhoahoc.cs [Design]",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-16T03:02:34.027Z",
-              "EditorCaption": " [Design]",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "FrmMain.cs",
-              "DocumentMoniker": "D:\\H\u1ECDc t\u1EADp t\u1EA1i HVNH\\Studying\\M\u00F4n chuy\u00EAn ng\u00E0nh\\4. L\u1EADp tr\u00ECnh .Net\\B\u00E0i t\u1EADp l\u1EDBn\\Teobuu\\BTLltrinhdotnet\\BTL_NET\\form\\FrmMain.cs",
-              "RelativeDocumentMoniker": "BTL_NET\\form\\FrmMain.cs",
-              "ToolTip": "D:\\H\u1ECDc t\u1EADp t\u1EA1i HVNH\\Studying\\M\u00F4n chuy\u00EAn ng\u00E0nh\\4. L\u1EADp tr\u00ECnh .Net\\B\u00E0i t\u1EADp l\u1EDBn\\Teobuu\\BTLltrinhdotnet\\BTL_NET\\form\\FrmMain.cs",
-              "RelativeToolTip": "BTL_NET\\form\\FrmMain.cs",
-              "ViewState": "AgIAALUAAAAAAAAAAAAnwLgAAAA+AAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-16T03:00:33.024Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 7,
-              "Title": "FrmThuhocphi.Designer.cs",
-              "DocumentMoniker": "D:\\H\u1ECDc t\u1EADp t\u1EA1i HVNH\\Studying\\M\u00F4n chuy\u00EAn ng\u00E0nh\\4. L\u1EADp tr\u00ECnh .Net\\B\u00E0i t\u1EADp l\u1EDBn\\Teobuu\\BTLltrinhdotnet\\BTL_NET\\form\\Ke_toan\\FrmThuhocphi.Designer.cs",
-              "RelativeDocumentMoniker": "BTL_NET\\form\\Ke_toan\\FrmThuhocphi.Designer.cs",
-              "ToolTip": "D:\\H\u1ECDc t\u1EADp t\u1EA1i HVNH\\Studying\\M\u00F4n chuy\u00EAn ng\u00E0nh\\4. L\u1EADp tr\u00ECnh .Net\\B\u00E0i t\u1EADp l\u1EDBn\\Teobuu\\BTLltrinhdotnet\\BTL_NET\\form\\Ke_toan\\FrmThuhocphi.Designer.cs",
-              "RelativeToolTip": "BTL_NET\\form\\Ke_toan\\FrmThuhocphi.Designer.cs",
-              "ViewState": "AgIAAB8CAAAAAAAAAAA5wDMCAAA4AAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-16T03:00:15.228Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 8,
-              "Title": "FrmThuhocphi.cs [Design]",
-              "DocumentMoniker": "D:\\H\u1ECDc t\u1EADp t\u1EA1i HVNH\\Studying\\M\u00F4n chuy\u00EAn ng\u00E0nh\\4. L\u1EADp tr\u00ECnh .Net\\B\u00E0i t\u1EADp l\u1EDBn\\Teobuu\\BTLltrinhdotnet\\BTL_NET\\form\\Ke_toan\\FrmThuhocphi.cs",
-              "RelativeDocumentMoniker": "BTL_NET\\form\\Ke_toan\\FrmThuhocphi.cs",
-              "ToolTip": "D:\\H\u1ECDc t\u1EADp t\u1EA1i HVNH\\Studying\\M\u00F4n chuy\u00EAn ng\u00E0nh\\4. L\u1EADp tr\u00ECnh .Net\\B\u00E0i t\u1EADp l\u1EDBn\\Teobuu\\BTLltrinhdotnet\\BTL_NET\\form\\Ke_toan\\FrmThuhocphi.cs [Design]",
-              "RelativeToolTip": "BTL_NET\\form\\Ke_toan\\FrmThuhocphi.cs [Design]",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-16T02:57:48.421Z",
-              "EditorCaption": " [Design]",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 9,
-              "Title": "Program.cs",
-              "DocumentMoniker": "D:\\H\u1ECDc t\u1EADp t\u1EA1i HVNH\\Studying\\M\u00F4n chuy\u00EAn ng\u00E0nh\\4. L\u1EADp tr\u00ECnh .Net\\B\u00E0i t\u1EADp l\u1EDBn\\Teobuu\\BTLltrinhdotnet\\BTL_NET\\Program.cs",
-              "RelativeDocumentMoniker": "BTL_NET\\Program.cs",
-              "ToolTip": "D:\\H\u1ECDc t\u1EADp t\u1EA1i HVNH\\Studying\\M\u00F4n chuy\u00EAn ng\u00E0nh\\4. L\u1EADp tr\u00ECnh .Net\\B\u00E0i t\u1EADp l\u1EDBn\\Teobuu\\BTLltrinhdotnet\\BTL_NET\\Program.cs",
-              "RelativeToolTip": "BTL_NET\\Program.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAtAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-16T02:55:11.743Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "FrmMuchocphi.Designer.cs",
-              "DocumentMoniker": "D:\\H\u1ECDc t\u1EADp t\u1EA1i HVNH\\Studying\\M\u00F4n chuy\u00EAn ng\u00E0nh\\4. L\u1EADp tr\u00ECnh .Net\\B\u00E0i t\u1EADp l\u1EDBn\\Teobuu\\BTLltrinhdotnet\\BTL_NET\\form\\Ke_toan\\FrmMuchocphi.Designer.cs",
-              "RelativeDocumentMoniker": "BTL_NET\\form\\Ke_toan\\FrmMuchocphi.Designer.cs",
-              "ToolTip": "D:\\H\u1ECDc t\u1EADp t\u1EA1i HVNH\\Studying\\M\u00F4n chuy\u00EAn ng\u00E0nh\\4. L\u1EADp tr\u00ECnh .Net\\B\u00E0i t\u1EADp l\u1EDBn\\Teobuu\\BTLltrinhdotnet\\BTL_NET\\form\\Ke_toan\\FrmMuchocphi.Designer.cs",
-              "RelativeToolTip": "BTL_NET\\form\\Ke_toan\\FrmMuchocphi.Designer.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAI0BAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-16T02:53:51.64Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "FrmMuchocphi.cs",
-              "DocumentMoniker": "D:\\H\u1ECDc t\u1EADp t\u1EA1i HVNH\\Studying\\M\u00F4n chuy\u00EAn ng\u00E0nh\\4. L\u1EADp tr\u00ECnh .Net\\B\u00E0i t\u1EADp l\u1EDBn\\Teobuu\\BTLltrinhdotnet\\BTL_NET\\form\\Ke_toan\\FrmMuchocphi.cs",
-              "RelativeDocumentMoniker": "BTL_NET\\form\\Ke_toan\\FrmMuchocphi.cs",
-              "ToolTip": "D:\\H\u1ECDc t\u1EADp t\u1EA1i HVNH\\Studying\\M\u00F4n chuy\u00EAn ng\u00E0nh\\4. L\u1EADp tr\u00ECnh .Net\\B\u00E0i t\u1EADp l\u1EDBn\\Teobuu\\BTLltrinhdotnet\\BTL_NET\\form\\Ke_toan\\FrmMuchocphi.cs",
-              "RelativeToolTip": "BTL_NET\\form\\Ke_toan\\FrmMuchocphi.cs",
-              "ViewState": "AgIAAAwAAAAAAAAAAAAYwFEAAABNAAAAAAAAAA==",
+              "Title": "FrmDiemdanhvabaocao.cs",
+              "DocumentMoniker": "D:\\.NET\\3.BTL\\BTL_NET\\form\\Giang_vien\\FrmDiemdanhvabaocao.cs",
+              "RelativeDocumentMoniker": "BTL_NET\\form\\Giang_vien\\FrmDiemdanhvabaocao.cs",
+              "ToolTip": "D:\\.NET\\3.BTL\\BTL_NET\\form\\Giang_vien\\FrmDiemdanhvabaocao.cs",
+              "RelativeToolTip": "BTL_NET\\form\\Giang_vien\\FrmDiemdanhvabaocao.cs",
+              "ViewState": "AgIAAMMAAAAAAAAAAAAawNMAAAA9AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-16T02:53:06.134Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
+              "WhenOpened": "2026-12-16T07:38:14.248Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 1,
-              "Title": "FrmMuchocphi.cs [Design]",
-              "DocumentMoniker": "D:\\H\u1ECDc t\u1EADp t\u1EA1i HVNH\\Studying\\M\u00F4n chuy\u00EAn ng\u00E0nh\\4. L\u1EADp tr\u00ECnh .Net\\B\u00E0i t\u1EADp l\u1EDBn\\Teobuu\\BTLltrinhdotnet\\BTL_NET\\form\\Ke_toan\\FrmMuchocphi.cs",
-              "RelativeDocumentMoniker": "BTL_NET\\form\\Ke_toan\\FrmMuchocphi.cs",
-              "ToolTip": "D:\\H\u1ECDc t\u1EADp t\u1EA1i HVNH\\Studying\\M\u00F4n chuy\u00EAn ng\u00E0nh\\4. L\u1EADp tr\u00ECnh .Net\\B\u00E0i t\u1EADp l\u1EDBn\\Teobuu\\BTLltrinhdotnet\\BTL_NET\\form\\Ke_toan\\FrmMuchocphi.cs [Design]",
-              "RelativeToolTip": "BTL_NET\\form\\Ke_toan\\FrmMuchocphi.cs [Design]",
+              "Title": "FrmDiemdanhvabaocao.cs [Design]",
+              "DocumentMoniker": "D:\\.NET\\3.BTL\\BTL_NET\\form\\Giang_vien\\FrmDiemdanhvabaocao.cs",
+              "RelativeDocumentMoniker": "BTL_NET\\form\\Giang_vien\\FrmDiemdanhvabaocao.cs",
+              "ToolTip": "D:\\.NET\\3.BTL\\BTL_NET\\form\\Giang_vien\\FrmDiemdanhvabaocao.cs [Design]",
+              "RelativeToolTip": "BTL_NET\\form\\Giang_vien\\FrmDiemdanhvabaocao.cs [Design]",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-16T02:52:47.752Z",
-              "EditorCaption": " [Design]",
-              "OwnerCaption": "%2"
+              "WhenOpened": "2026-12-16T07:38:12.146Z",
+              "EditorCaption": " [Design]"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
-              "Title": "FrmQuanlytuyensinh.cs [Design]",
-              "DocumentMoniker": "D:\\H\u1ECDc t\u1EADp t\u1EA1i HVNH\\Studying\\M\u00F4n chuy\u00EAn ng\u00E0nh\\4. L\u1EADp tr\u00ECnh .Net\\B\u00E0i t\u1EADp l\u1EDBn\\Teobuu\\BTLltrinhdotnet\\BTL_NET\\form\\NVTS\\FrmQuanlytuyensinh.cs",
-              "RelativeDocumentMoniker": "BTL_NET\\form\\NVTS\\FrmQuanlytuyensinh.cs",
-              "ToolTip": "D:\\H\u1ECDc t\u1EADp t\u1EA1i HVNH\\Studying\\M\u00F4n chuy\u00EAn ng\u00E0nh\\4. L\u1EADp tr\u00ECnh .Net\\B\u00E0i t\u1EADp l\u1EDBn\\Teobuu\\BTLltrinhdotnet\\BTL_NET\\form\\NVTS\\FrmQuanlytuyensinh.cs [Design]",
-              "RelativeToolTip": "BTL_NET\\form\\NVTS\\FrmQuanlytuyensinh.cs [Design]",
+              "DocumentIndex": 2,
+              "Title": "KimThiLan.cs",
+              "DocumentMoniker": "D:\\.NET\\3.BTL\\BTL_NET\\Functions\\KimThiLan.cs",
+              "RelativeDocumentMoniker": "BTL_NET\\Functions\\KimThiLan.cs",
+              "ToolTip": "D:\\.NET\\3.BTL\\BTL_NET\\Functions\\KimThiLan.cs",
+              "RelativeToolTip": "BTL_NET\\Functions\\KimThiLan.cs",
+              "ViewState": "AgIAACEAAAAAAAAAAAAYwDoAAAAJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-16T02:51:57.76Z",
-              "EditorCaption": " [Design]",
-              "OwnerCaption": "%2"
+              "WhenOpened": "2026-12-16T06:55:34.329Z",
+              "EditorCaption": ""
             }
           ]
         }

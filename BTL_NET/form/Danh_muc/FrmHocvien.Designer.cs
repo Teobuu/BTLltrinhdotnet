@@ -329,6 +329,7 @@
             // picAnh
             // 
             this.picAnh.BackColor = System.Drawing.Color.Bisque;
+            this.picAnh.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.picAnh.Location = new System.Drawing.Point(46, 69);
             this.picAnh.Name = "picAnh";
             this.picAnh.Size = new System.Drawing.Size(204, 219);
