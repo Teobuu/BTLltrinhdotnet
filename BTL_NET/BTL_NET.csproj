@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
   <PropertyGroup>
@@ -46,6 +46,7 @@
     <Reference Include="System.Windows.Forms.DataVisualization" />
     <Reference Include="System.IO.Compression" />
     <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Functions\Brand.cs" />
@@ -155,6 +156,13 @@
       <DependentUpon>Settings.settings</DependentUpon>
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
     </Compile>
+    <Compile Include="Functions\FuncTuyensinh.cs" />
+    <Compile Include="form\Giang_vien\FrmTracuulichsudiemdanh.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="form\Giang_vien\FrmTracuulichsudiemdanh.Designer.cs">
+      <DependentUpon>FrmTracuulichsudiemdanh.cs</DependentUpon>
+    </Compile>
   </ItemGroup>
   <ItemGroup>
     <!-- Danh_muc -->
@@ -208,6 +216,9 @@
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
       <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="form\Giang_vien\FrmTracuulichsudiemdanh.resx">
+      <DependentUpon>FrmTracuulichsudiemdanh.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>
