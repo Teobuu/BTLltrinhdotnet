@@ -53,7 +53,6 @@
             this.btnChuyenlopHuy = new System.Windows.Forms.Button();
             this.lblGiangvien = new System.Windows.Forms.Label();
             this.btnDiemdanh = new System.Windows.Forms.Button();
-            this.button2 = new System.Windows.Forms.Button();
             this.btnMnDiemdanh = new System.Windows.Forms.Button();
             this.lblBaocao = new System.Windows.Forms.Label();
             this.btnThongke = new System.Windows.Forms.Button();
@@ -71,9 +70,9 @@
             this.pnlContent.AutoScroll = true;
             this.pnlContent.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(244)))), ((int)(((byte)(248)))));
             this.pnlContent.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.pnlContent.Location = new System.Drawing.Point(297, 84);
+            this.pnlContent.Location = new System.Drawing.Point(317, 84);
             this.pnlContent.Name = "pnlContent";
-            this.pnlContent.Size = new System.Drawing.Size(1437, 955);
+            this.pnlContent.Size = new System.Drawing.Size(1417, 955);
             this.pnlContent.TabIndex = 2;
             this.pnlContent.Paint += new System.Windows.Forms.PaintEventHandler(this.pnlContent_Paint);
             // 
@@ -83,7 +82,7 @@
             this.lblTenvaitro.AutoSize = true;
             this.lblTenvaitro.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblTenvaitro.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(44)))), ((int)(((byte)(74)))));
-            this.lblTenvaitro.Location = new System.Drawing.Point(1284, 17);
+            this.lblTenvaitro.Location = new System.Drawing.Point(1264, 17);
             this.lblTenvaitro.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblTenvaitro.Name = "lblTenvaitro";
             this.lblTenvaitro.Size = new System.Drawing.Size(74, 28);
@@ -105,7 +104,7 @@
             // 
             this.picAnh.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.picAnh.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(192)))), ((int)(((byte)(255)))));
-            this.picAnh.Location = new System.Drawing.Point(1216, 12);
+            this.picAnh.Location = new System.Drawing.Point(1196, 12);
             this.picAnh.Name = "picAnh";
             this.picAnh.Size = new System.Drawing.Size(61, 58);
             this.picAnh.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
@@ -144,10 +143,10 @@
             this.pnlHead.Controls.Add(this.lblWelcome);
             this.pnlHead.Controls.Add(this.lblTenvaitro);
             this.pnlHead.Dock = System.Windows.Forms.DockStyle.Top;
-            this.pnlHead.Location = new System.Drawing.Point(297, 0);
+            this.pnlHead.Location = new System.Drawing.Point(317, 0);
             this.pnlHead.Margin = new System.Windows.Forms.Padding(4);
             this.pnlHead.Name = "pnlHead";
-            this.pnlHead.Size = new System.Drawing.Size(1437, 84);
+            this.pnlHead.Size = new System.Drawing.Size(1417, 84);
             this.pnlHead.TabIndex = 1;
             // 
             // btnLogout
@@ -161,7 +160,7 @@
             this.btnLogout.Margin = new System.Windows.Forms.Padding(4);
             this.btnLogout.Name = "btnLogout";
             this.btnLogout.Padding = new System.Windows.Forms.Padding(24, 0, 0, 0);
-            this.btnLogout.Size = new System.Drawing.Size(297, 61);
+            this.btnLogout.Size = new System.Drawing.Size(317, 61);
             this.btnLogout.TabIndex = 2;
             this.btnLogout.Text = "↪   Đăng xuất";
             this.btnLogout.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -190,7 +189,6 @@
             this.flpMenu.Controls.Add(this.btnChuyenlopHuy);
             this.flpMenu.Controls.Add(this.lblGiangvien);
             this.flpMenu.Controls.Add(this.btnDiemdanh);
-            this.flpMenu.Controls.Add(this.button2);
             this.flpMenu.Controls.Add(this.btnMnDiemdanh);
             this.flpMenu.Controls.Add(this.lblBaocao);
             this.flpMenu.Controls.Add(this.btnThongke);
@@ -198,7 +196,7 @@
             this.flpMenu.FlowDirection = System.Windows.Forms.FlowDirection.TopDown;
             this.flpMenu.Location = new System.Drawing.Point(3, 115);
             this.flpMenu.Name = "flpMenu";
-            this.flpMenu.Size = new System.Drawing.Size(291, 856);
+            this.flpMenu.Size = new System.Drawing.Size(311, 856);
             this.flpMenu.TabIndex = 1;
             this.flpMenu.WrapContents = false;
             // 
@@ -434,36 +432,19 @@
             this.btnDiemdanh.UseVisualStyleBackColor = true;
             this.btnDiemdanh.Click += new System.EventHandler(this.btnDiemdanh_Click);
             // 
-            // button2
-            // 
-            this.button2.FlatAppearance.BorderSize = 0;
-            this.button2.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button2.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.button2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(203)))), ((int)(((byte)(213)))), ((int)(((byte)(225)))));
-            this.button2.Location = new System.Drawing.Point(4, 684);
-            this.button2.Margin = new System.Windows.Forms.Padding(4);
-            this.button2.Name = "button2";
-            this.button2.Padding = new System.Windows.Forms.Padding(16, 0, 0, 0);
-            this.button2.Size = new System.Drawing.Size(261, 44);
-            this.button2.TabIndex = 15;
-            this.button2.Text = "📋 Tra cứu lịch sử điểm danh";
-            this.button2.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.button2.UseVisualStyleBackColor = true;
-            this.button2.Click += new System.EventHandler(this.button2_Click_1);
-            // 
             // btnMnDiemdanh
             // 
             this.btnMnDiemdanh.FlatAppearance.BorderSize = 0;
             this.btnMnDiemdanh.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnMnDiemdanh.Font = new System.Drawing.Font("Segoe UI", 9.5F);
             this.btnMnDiemdanh.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(203)))), ((int)(((byte)(213)))), ((int)(((byte)(225)))));
-            this.btnMnDiemdanh.Location = new System.Drawing.Point(4, 736);
+            this.btnMnDiemdanh.Location = new System.Drawing.Point(4, 684);
             this.btnMnDiemdanh.Margin = new System.Windows.Forms.Padding(4);
             this.btnMnDiemdanh.Name = "btnMnDiemdanh";
             this.btnMnDiemdanh.Padding = new System.Windows.Forms.Padding(16, 0, 0, 0);
             this.btnMnDiemdanh.Size = new System.Drawing.Size(261, 44);
             this.btnMnDiemdanh.TabIndex = 16;
-            this.btnMnDiemdanh.Text = "📋 Điểm danh";
+            this.btnMnDiemdanh.Text = "📋 Điểm danh và báo cáo";
             this.btnMnDiemdanh.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnMnDiemdanh.UseVisualStyleBackColor = true;
             this.btnMnDiemdanh.Click += new System.EventHandler(this.button1_Click_1);
@@ -472,7 +453,7 @@
             // 
             this.lblBaocao.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.lblBaocao.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(148)))), ((int)(((byte)(163)))), ((int)(((byte)(184)))));
-            this.lblBaocao.Location = new System.Drawing.Point(4, 784);
+            this.lblBaocao.Location = new System.Drawing.Point(4, 732);
             this.lblBaocao.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblBaocao.Name = "lblBaocao";
             this.lblBaocao.Size = new System.Drawing.Size(261, 27);
@@ -485,7 +466,7 @@
             this.btnThongke.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnThongke.Font = new System.Drawing.Font("Segoe UI", 9.5F);
             this.btnThongke.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(203)))), ((int)(((byte)(213)))), ((int)(((byte)(225)))));
-            this.btnThongke.Location = new System.Drawing.Point(4, 815);
+            this.btnThongke.Location = new System.Drawing.Point(4, 763);
             this.btnThongke.Margin = new System.Windows.Forms.Padding(4);
             this.btnThongke.Name = "btnThongke";
             this.btnThongke.Padding = new System.Windows.Forms.Padding(16, 0, 0, 0);
@@ -520,7 +501,7 @@
             this.pnlMenu.Location = new System.Drawing.Point(0, 0);
             this.pnlMenu.Margin = new System.Windows.Forms.Padding(4);
             this.pnlMenu.Name = "pnlMenu";
-            this.pnlMenu.Size = new System.Drawing.Size(297, 1039);
+            this.pnlMenu.Size = new System.Drawing.Size(317, 1039);
             this.pnlMenu.TabIndex = 0;
             this.pnlMenu.Paint += new System.Windows.Forms.PaintEventHandler(this.panel1_Paint);
             // 
@@ -576,7 +557,6 @@
         private System.Windows.Forms.Button btnThongke;
         private System.Windows.Forms.PictureBox picMain;
         private System.Windows.Forms.Panel pnlMenu;
-        private System.Windows.Forms.Button button2;
         private System.Windows.Forms.Button btnMnDiemdanh;
     }
 }
