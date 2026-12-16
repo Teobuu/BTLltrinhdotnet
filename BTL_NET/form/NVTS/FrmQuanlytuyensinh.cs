@@ -846,6 +846,11 @@ namespace BTL_NET.form.NVTS
                 return cmd.ExecuteNonQuery();
             }
         }
+
+        private void FrmQuanlytuyensinh_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 
     // =========================================================================

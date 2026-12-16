@@ -20,7 +20,8 @@ namespace BTL_NET
             }
 
             //Thiết lập giá trị cho chuỗi kết nối
-            connString = "Data Source=OIDOIOI\\SQLEXPRESS;Initial Catalog=Quan_ly_Khoa_Hoc;Integrated Security=True;Encrypt=True;TrustServerCertificate=True";
+            connString = "Data Source = MYSELF\\KIMTHILAN; Initial Catalog = Quan_ly_Khoa_Hoc; Integrated Security = True; Encrypt = False";
+            //connString = "Data Source=OIDOIOI\\SQLEXPRESS;Initial Catalog=Quan_ly_Khoa_Hoc;Integrated Security=True;Encrypt=True;TrustServerCertificate=True";
             if (Conn != null)
             {
                 Conn.Dispose();
