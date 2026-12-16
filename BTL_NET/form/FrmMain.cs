@@ -184,7 +184,7 @@ namespace BTL_NET.form
 
         private void button6_Click(object sender, EventArgs e)
         {
-            OpenChildForm(new BTL_NET.form.Ke_toan.FrmMuchocphi());
+            OpenChildForm(new BTL_NET.form.FrmMuchocphi());
         }
 
         private void button8_Click(object sender, EventArgs e)
