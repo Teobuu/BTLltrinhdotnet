@@ -48,7 +48,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Brand.cs" />
+    <Compile Include="Functions\Brand.cs" />
     <Compile Include="form\NVTS\FrmQuanlytuyensinh.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -57,8 +57,8 @@
     </Compile>
     <Compile Include="Function.cs" />
     <Compile Include="Functions\FuncDangnhap.cs" />
-    <Compile Include="Functions\FuncTuyensinh.cs" />
-    <Compile Include="KimThiLan.cs" />
+    <Compile Include="Functions\KimThiLan.cs" />
+    <Compile Include="MaiHuong.cs" />
     <Compile Include="Models\Phanquyen.cs" />
     <Compile Include="Models\Users.cs" />
     <Compile Include="Program.cs" />
@@ -132,12 +132,6 @@
     <Compile Include="form\Giang_vien\FrmDiemdanhvabaocao.Designer.cs">
       <DependentUpon>FrmDiemdanhvabaocao.cs</DependentUpon>
     </Compile>
-    <Compile Include="form\Giang_vien\FrmTracuulichsudiemdanh.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="form\Giang_vien\FrmTracuulichsudiemdanh.Designer.cs">
-      <DependentUpon>FrmTracuulichsudiemdanh.cs</DependentUpon>
-    </Compile>
     <!-- Ke_toan -->
     <Compile Include="form\Ke_toan\FrmMuchocphi.cs">
       <SubType>Form</SubType>
@@ -199,9 +193,6 @@
     <!-- Giang_vien -->
     <EmbeddedResource Include="form\Giang_vien\FrmDiemdanhvabaocao.resx">
       <DependentUpon>FrmDiemdanhvabaocao.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="form\Giang_vien\FrmTracuulichsudiemdanh.resx">
-      <DependentUpon>FrmTracuulichsudiemdanh.cs</DependentUpon>
     </EmbeddedResource>
     <!-- Ke_toan -->
     <EmbeddedResource Include="form\Ke_toan\FrmMuchocphi.resx">
