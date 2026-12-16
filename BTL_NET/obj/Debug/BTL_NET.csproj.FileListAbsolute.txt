@@ -92,3 +92,4 @@ D:\Học tập tại HVNH\Studying\Lập trình .Net\Teobuu\BTLltrinhdotnet\BTL_
 D:\Học tập tại HVNH\Studying\Lập trình .Net\Teobuu\BTLltrinhdotnet\BTL_NET\obj\Debug\BTL_NET.csproj.CoreCompileInputs.cache
 D:\Học tập tại HVNH\Studying\Lập trình .Net\Teobuu\BTLltrinhdotnet\BTL_NET\obj\Debug\BTL_NET.exe
 D:\Học tập tại HVNH\Studying\Lập trình .Net\Teobuu\BTLltrinhdotnet\BTL_NET\obj\Debug\BTL_NET.pdb
+D:\Học tập tại HVNH\Studying\Lập trình .Net\Teobuu\BTLltrinhdotnet\BTL_NET\obj\Debug\BTL_NET.form.NVTS.FrmQuanlytuyensinh.resources
