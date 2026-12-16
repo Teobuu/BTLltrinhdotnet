@@ -15,29 +15,34 @@ namespace BTL_NET
         public static void Connect()
         {
             if (Conn != null && Conn.State == ConnectionState.Open)
+            {
                 return;
-
-            Disconnect();
-            connString = ConfigurationManager.ConnectionStrings["EduCare"]?.ConnectionString;
-            if (string.IsNullOrWhiteSpace(connString))
-                throw new ConfigurationErrorsException("Thiếu chuỗi kết nối EduCare trong App.config.");
-
-            var ketNoi = new SqlConnection(connString);
-            try
-            {
-                ketNoi.Open();
-                Conn = ketNoi;
             }
-            catch
+
+            //Thiết lập giá trị cho chuỗi kết nối
+            connString = "Data Source=OIDOIOI\\SQLEXPRESS;Initial Catalog=Quan_ly_Khoa_Hoc;Integrated Security=True;Encrypt=True;TrustServerCertificate=True";
+            if (Conn != null)
             {
-                ketNoi.Dispose();
-                throw;
+                Conn.Dispose();
             }
+
+            Conn = new SqlConnection(connString);
+            Conn.Open();
         }
 
         public static void Disconnect()
         {
-            Conn?.Dispose();
+            if (Conn == null)
+            {
+                return;
+            }
+
+            if (Conn.State == ConnectionState.Open)
+            {
+                Conn.Close();
+            }
+
+            Conn.Dispose();
             Conn = null;
         }
         //public static SqlConnection Conn;
