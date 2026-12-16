@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
   <PropertyGroup>
@@ -34,6 +34,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="System" />
+    <Reference Include="System.Configuration" />
     <Reference Include="System.Core" />
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />
@@ -48,7 +49,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Brand.cs" />
+    <Compile Include="Functions\Brand.cs" />
     <Compile Include="form\NVTS\FrmQuanlytuyensinh.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -58,9 +59,10 @@
     <Compile Include="Function.cs" />
     <Compile Include="Functions\FuncDangnhap.cs" />
     <Compile Include="Functions\FuncTuyensinh.cs" />
-    <Compile Include="KimThiLan.cs" />
+    <Compile Include="Functions\KimThiLan.cs" />
     <Compile Include="Models\Phanquyen.cs" />
     <Compile Include="Models\Users.cs" />
+    <Compile Include="MaiHuong.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <!-- Danh_muc -->

@@ -1,4 +1,4 @@
-using BTL_NET;
+﻿using BTL_NET;
 using BTL_NET.Functions;
 using BTL_NET.Models;
 using System;
@@ -101,7 +101,12 @@ namespace BTL_NET.form
             FrmMain frm = new FrmMain(user, this);
             
             this.Hide();   // Ẩn Form đăng nhập
-            frm.Show();  // Đóng ứng dụng khi Form chính đóng
+            frm.FormClosed += (source, args) =>
+            {
+                if (!Visible && !IsDisposed)
+                    Close();
+            };
+            frm.Show();
         }
 
         private void txtTendangnhap_TextChanged(object sender, EventArgs e)

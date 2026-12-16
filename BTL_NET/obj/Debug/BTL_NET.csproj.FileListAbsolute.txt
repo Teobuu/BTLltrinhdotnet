@@ -93,3 +93,27 @@ D:\Học tập tại HVNH\Studying\Lập trình .Net\Teobuu\BTLltrinhdotnet\BTL_
 D:\Học tập tại HVNH\Studying\Lập trình .Net\Teobuu\BTLltrinhdotnet\BTL_NET\obj\Debug\BTL_NET.exe
 D:\Học tập tại HVNH\Studying\Lập trình .Net\Teobuu\BTLltrinhdotnet\BTL_NET\obj\Debug\BTL_NET.pdb
 D:\Học tập tại HVNH\Studying\Lập trình .Net\Teobuu\BTLltrinhdotnet\BTL_NET\obj\Debug\BTL_NET.form.NVTS.FrmQuanlytuyensinh.resources
+C:\Users\DELL\Desktop\File bài tập nhóm\pushmain123\BTL_NET\obj\Debug\BTL_NET.csproj.AssemblyReference.cache
+C:\Users\DELL\Desktop\File bài tập nhóm\pushmain123\BTL_NET\obj\Debug\BTL_NET.exe
+C:\Users\DELL\Desktop\File bài tập nhóm\pushmain123\BTL_NET\obj\Debug\BTL_NET.pdb
+C:\Users\DELL\Desktop\File bài tập nhóm\pushmain123\BTL_NET\obj\Debug\BTL_NET.form.FrmHocvien.resources
+C:\Users\DELL\Desktop\File bài tập nhóm\pushmain123\BTL_NET\obj\Debug\BTL_NET.form.FrmKhoahoc.resources
+C:\Users\DELL\Desktop\File bài tập nhóm\pushmain123\BTL_NET\obj\Debug\BTL_NET.form.FrmLichhoc.resources
+C:\Users\DELL\Desktop\File bài tập nhóm\pushmain123\BTL_NET\obj\Debug\BTL_NET.form.Danh_muc.FrmNhanvien.resources
+C:\Users\DELL\Desktop\File bài tập nhóm\pushmain123\BTL_NET\obj\Debug\BTL_NET.form.FrmDangnhap.resources
+C:\Users\DELL\Desktop\File bài tập nhóm\pushmain123\BTL_NET\obj\Debug\BTL_NET.form.FrmMain.resources
+C:\Users\DELL\Desktop\File bài tập nhóm\pushmain123\BTL_NET\obj\Debug\BTL_NET.form.FrmQuanlyvaPhanquyen.resources
+C:\Users\DELL\Desktop\File bài tập nhóm\pushmain123\BTL_NET\obj\Debug\BTL_NET.form.FrmThongkebaocao.resources
+C:\Users\DELL\Desktop\File bài tập nhóm\pushmain123\BTL_NET\obj\Debug\BTL_NET.form.FrmTrangchu.resources
+C:\Users\DELL\Desktop\File bài tập nhóm\pushmain123\BTL_NET\obj\Debug\BTL_NET.form.Tuyen_sinh.FrmTuyensinh.resources
+C:\Users\DELL\Desktop\File bài tập nhóm\pushmain123\BTL_NET\obj\Debug\BTL_NET.form.Giang_vien.FrmDiemdanhvabaocao.resources
+C:\Users\DELL\Desktop\File bài tập nhóm\pushmain123\BTL_NET\obj\Debug\BTL_NET.FrmTracuulichsudiemdanh.resources
+C:\Users\DELL\Desktop\File bài tập nhóm\pushmain123\BTL_NET\obj\Debug\BTL_NET.form.Ke_toan.FrmMuchocphi.resources
+C:\Users\DELL\Desktop\File bài tập nhóm\pushmain123\BTL_NET\obj\Debug\BTL_NET.form.Ke_toan.FrmThuhocphi.resources
+C:\Users\DELL\Desktop\File bài tập nhóm\pushmain123\BTL_NET\obj\Debug\BTL_NET.form.NVTS.FrmQuanlytuyensinh.resources
+C:\Users\DELL\Desktop\File bài tập nhóm\pushmain123\BTL_NET\obj\Debug\BTL_NET.Properties.Resources.resources
+C:\Users\DELL\Desktop\File bài tập nhóm\pushmain123\BTL_NET\obj\Debug\BTL_NET.csproj.GenerateResource.cache
+C:\Users\DELL\Desktop\File bài tập nhóm\pushmain123\BTL_NET\obj\Debug\BTL_NET.csproj.CoreCompileInputs.cache
+C:\Users\DELL\Desktop\File bài tập nhóm\pushmain123\BTL_NET\bin\Debug\BTL_NET.exe.config
+C:\Users\DELL\Desktop\File bài tập nhóm\pushmain123\BTL_NET\bin\Debug\BTL_NET.exe
+C:\Users\DELL\Desktop\File bài tập nhóm\pushmain123\BTL_NET\bin\Debug\BTL_NET.pdb

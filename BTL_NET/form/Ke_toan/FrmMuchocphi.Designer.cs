@@ -1,10 +1,11 @@
-﻿namespace BTL_NET.form
+namespace BTL_NET.form.Ke_toan
 {
     partial class FrmMuchocphi
     {
         /// <summary>
         /// Required designer variable.
         /// </summary>
+        private System.Windows.Forms.Label label7;
         private System.ComponentModel.IContainer components = null;
 
         /// <summary>
@@ -395,3 +396,4 @@
         private System.Windows.Forms.TextBox txtTimkiem;
     }
 }
+
