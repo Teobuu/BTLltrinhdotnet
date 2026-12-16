@@ -49,15 +49,14 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Brand.cs" />
-    <Compile Include="form\NVTS\FrmTuyensinh.cs">
+    <Compile Include="form\NVTS\FrmQuanlytuyensinh.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="form\NVTS\FrmTuyensinh.Designer.cs">
-      <DependentUpon>FrmTuyensinh.cs</DependentUpon>
+    <Compile Include="form\NVTS\FrmQuanlytuyensinh.Designer.cs">
+      <DependentUpon>FrmQuanlytuyensinh.cs</DependentUpon>
     </Compile>
     <Compile Include="Function.cs" />
     <Compile Include="Functions\FuncDangnhap.cs" />
-    <Compile Include="Functions\FuncTuyensinh.cs" />
     <Compile Include="KimThiLan.cs" />
     <Compile Include="Models\Phanquyen.cs" />
     <Compile Include="Models\Users.cs" />
@@ -210,8 +209,8 @@
     <EmbeddedResource Include="form\Ke_toan\FrmThuhocphi.resx">
       <DependentUpon>FrmThuhocphi.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="form\NVTS\FrmTuyensinh.resx">
-      <DependentUpon>FrmTuyensinh.cs</DependentUpon>
+    <EmbeddedResource Include="form\NVTS\FrmQuanlytuyensinh.resx">
+      <DependentUpon>FrmQuanlytuyensinh.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
@@ -231,3 +230,5 @@
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
+
+
