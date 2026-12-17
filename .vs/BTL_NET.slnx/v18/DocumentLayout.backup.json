@@ -3,15 +3,7 @@
   "WorkspaceRootPath": "D:\\.NET\\3.BTL\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{E3DD1370-9571-49AE-B5C6-6134C5047C13}|BTL_NET\\BTL_NET.csproj|d:\\.net\\3.btl\\btl_net\\form\\giang_vien\\frmdiemdanhvabaocao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{E3DD1370-9571-49AE-B5C6-6134C5047C13}|BTL_NET\\BTL_NET.csproj|solutionrelative:btl_net\\form\\giang_vien\\frmdiemdanhvabaocao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{E3DD1370-9571-49AE-B5C6-6134C5047C13}|BTL_NET\\BTL_NET.csproj|d:\\.net\\3.btl\\btl_net\\form\\giang_vien\\frmdiemdanhvabaocao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
-      "RelativeMoniker": "D:0:0:{E3DD1370-9571-49AE-B5C6-6134C5047C13}|BTL_NET\\BTL_NET.csproj|solutionrelative:btl_net\\form\\giang_vien\\frmdiemdanhvabaocao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{E3DD1370-9571-49AE-B5C6-6134C5047C13}|BTL_NET\\BTL_NET.csproj|d:\\.net\\3.btl\\btl_net\\functions\\kimthilan.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{E3DD1370-9571-49AE-B5C6-6134C5047C13}|BTL_NET\\BTL_NET.csproj|D:\\.NET\\3.BTL\\btl_net\\functions\\kimthilan.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{E3DD1370-9571-49AE-B5C6-6134C5047C13}|BTL_NET\\BTL_NET.csproj|solutionrelative:btl_net\\functions\\kimthilan.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
@@ -22,7 +14,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 7,
+          "SelectedChildIndex": 6,
           "Children": [
             {
               "$type": "Bookmark",
@@ -50,41 +42,16 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 0,
               "Title": "KimThiLan.cs",
               "DocumentMoniker": "D:\\.NET\\3.BTL\\BTL_NET\\Functions\\KimThiLan.cs",
               "RelativeDocumentMoniker": "BTL_NET\\Functions\\KimThiLan.cs",
               "ToolTip": "D:\\.NET\\3.BTL\\BTL_NET\\Functions\\KimThiLan.cs",
               "RelativeToolTip": "BTL_NET\\Functions\\KimThiLan.cs",
-              "ViewState": "AgIAADIAAAAAAAAAAAAgwDAAAAANAAAAAAAAAA==",
+              "ViewState": "AgIAADcAAAAAAAAAAAAAAD4AAAAPAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-16T06:55:34.329Z",
               "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "FrmDiemdanhvabaocao.cs",
-              "DocumentMoniker": "D:\\.NET\\3.BTL\\BTL_NET\\form\\Giang_vien\\FrmDiemdanhvabaocao.cs",
-              "RelativeDocumentMoniker": "BTL_NET\\form\\Giang_vien\\FrmDiemdanhvabaocao.cs",
-              "ToolTip": "D:\\.NET\\3.BTL\\BTL_NET\\form\\Giang_vien\\FrmDiemdanhvabaocao.cs",
-              "RelativeToolTip": "BTL_NET\\form\\Giang_vien\\FrmDiemdanhvabaocao.cs",
-              "ViewState": "AgIAAFcAAAAAAAAAAIAwwGcAAAASAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-16T05:07:19.387Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "FrmDiemdanhvabaocao.cs [Design]",
-              "DocumentMoniker": "D:\\.NET\\3.BTL\\BTL_NET\\form\\Giang_vien\\FrmDiemdanhvabaocao.cs",
-              "RelativeDocumentMoniker": "BTL_NET\\form\\Giang_vien\\FrmDiemdanhvabaocao.cs",
-              "ToolTip": "D:\\.NET\\3.BTL\\BTL_NET\\form\\Giang_vien\\FrmDiemdanhvabaocao.cs [Design]",
-              "RelativeToolTip": "BTL_NET\\form\\Giang_vien\\FrmDiemdanhvabaocao.cs [Design]",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-16T05:07:17.483Z",
-              "EditorCaption": " [Design]"
             }
           ]
         }

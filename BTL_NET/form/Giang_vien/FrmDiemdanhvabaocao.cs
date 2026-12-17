@@ -57,6 +57,7 @@ namespace BTL_NET.form.Giang_vien
             txtVangmat.Enabled = false;
             txtGiangvien.Enabled = false;
             cboBuoihoc.Enabled = false;
+            btnLuuphieu.Enabled = false;
         }
         private void resetTracuu()
         {
@@ -135,7 +136,6 @@ namespace BTL_NET.form.Giang_vien
             string SoHV = KimThiLan.GetFielValues("select count(*) from Phieu_Dang_Ky where MaTrangThai = 2 and MaLop = " + MaLop + "");
             if (SoHV == "0")
             {
-                cboBuoihoc.DataSource = null;
                 MessageBox.Show("Lớp này chưa có học viên!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
@@ -164,25 +164,28 @@ namespace BTL_NET.form.Giang_vien
             string lop = cboLophoc.SelectedValue.ToString();
             string lich = cboBuoihoc.SelectedValue.ToString();
             string buoi = "(select BuoiSo from Lich_Hoc where MaLichHoc = " + lich + ")";
-
+            // Học viên đang thuộc lớp này (sau buổi cuối cùng của lần chuyển vào)
+            string dangHoc =
+                "select DK.MaDK, DK.MaHV, 0 as DaChuyen from Phieu_Dang_Ky DK " +
+                "where DK.MaTrangThai = 2 and DK.MaLop = " + lop + " " +
+                "and " + buoi + " > isnull((select max(BuoiCuoiCung) from LICH_SU_CHUYEN_LOP " +
+                "                           where MaDK = DK.MaDK and MaLopMoi = DK.MaLop), 0)";
+            // Học viên đã chuyển đi lớp khác nhưng buổi này vẫn còn học ở lớp này
+            string daChuyen =
+                "select DK.MaDK, DK.MaHV, 1 from Phieu_Dang_Ky DK " +
+                "where DK.MaTrangThai = 2 and DK.MaLop <> " + lop + " " +
+                "and " + buoi + " <= isnull((select max(BuoiCuoiCung) from LICH_SU_CHUYEN_LOP " +
+                "                            where MaDK = DK.MaDK and MaLopCu = " + lop + "), 0) " +
+                "and " + buoi + " > isnull((select max(BuoiCuoiCung) from LICH_SU_CHUYEN_LOP " +
+    "                                        where MaDK = DK.MaDK and MaLopMoi = " + lop + "), 0)";
             string sql =
                 "select X.MaDK, HV.MaHV, HV.HoTen, " +
                 "cast(case when DD.TrangThaiDiemDanh = N'Có' then 1 else 0 end as bit) as CoMat, " +
-                "DD.LyDoVang as LyDoVang, X.DaChuyen " +
-                "from ( " +
-                "  select DK.MaDK, DK.MaHV, 0 as DaChuyen from Phieu_Dang_Ky DK " +
-                "  where DK.MaTrangThai = 2 and DK.MaLop = " + lop + " and " + buoi + " > " +
-                "        isnull((select max(BuoiCuoiCung) from LICH_SU_CHUYEN_LOP " +
-                "                where MaDK = DK.MaDK and MaLopMoi = DK.MaLop), 0) " +
-                "  union all " +
-                "  select DK.MaDK, DK.MaHV, 1 from Phieu_Dang_Ky DK " +
-                "  where DK.MaTrangThai = 2 and DK.MaLop <> " + lop + " and " + buoi + " <= " +
-                "        isnull((select max(BuoiCuoiCung) from LICH_SU_CHUYEN_LOP " +
-                "                where MaDK = DK.MaDK and MaLopCu = " + lop + "), 0) " +
-                ") X " +
+                "DD.LyDoVang, X.DaChuyen " +
+                "from (" + dangHoc + " union all " + daChuyen + ") X " +
                 "inner join Hoc_Vien HV on X.MaHV = HV.MaHV " +
-                "left join Phieu_Diem_Danh DD on DD.MaDK = X.MaDK and DD.MaLichHoc = " + lich +
-                " order by HV.MaHV";
+                "left join Phieu_Diem_Danh DD on DD.MaDK = X.MaDK and DD.MaLichHoc = " + lich + " " +
+                "order by HV.MaHV";
 
             DataTable tbl = KimThiLan.GetDataToTable(sql);
             dgriPhieudiemdanh.Columns.Clear();
@@ -219,11 +222,12 @@ namespace BTL_NET.form.Giang_vien
             dgriPhieudiemdanh.Columns["CoMat"].ReadOnly = !duocDiemDanh;
             dgriPhieudiemdanh.Columns["LyDoVang"].ReadOnly = !duocDiemDanh;
             btnLuuphieu.Enabled = duocDiemDanh;
+            Capnhatthongkesoluong();
+
             if (trangThai == 0)
                 MessageBox.Show("Chưa đến giờ mở điểm danh (chỉ mở trước giờ học 30 phút)!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
             else if (trangThai == 2)
                 MessageBox.Show("Đã qua ngày học, chỉ được xem, không được chỉnh sửa!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            Capnhatthongkesoluong();
         }
 
         private void cboBuoihoc_SelectedIndexChanged(object sender, EventArgs e)
@@ -254,30 +258,22 @@ namespace BTL_NET.form.Giang_vien
 
         private void btnLuuphieu_Click(object sender, EventArgs e)
         {
-            if (dgriPhieudiemdanh.Rows.Count == 0)
+            if (cboLophoc.SelectedValue == null)
             {
-                MessageBox.Show("Không có dữ liệu điểm danh để lưu hay Bạn chưa chọn lớp nào!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show("Bạn chưa chọn lớp học!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
             if (cboBuoihoc.SelectedValue == null)
             {
-                MessageBox.Show("Bạn chưa chọn buổi học nào!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show("Bạn chưa chọn buổi học!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+            if (dgriPhieudiemdanh.Rows.Count == 0)
+            {
+                MessageBox.Show("Buổi học này chưa có học viên để điểm danh!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
             string MaLich = cboBuoihoc.SelectedValue.ToString();
-            int tt = TrangThaiDiemDanh(MaLich);
-            if (tt != 1)
-            {
-                if (tt == 0)
-                {
-                    MessageBox.Show("Chưa đến giờ mở điểm danh (mở trước giờ học 30 phút)!","Không thể lưu", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                }
-                else if (tt == 2)
-                {
-                    MessageBox.Show("Chỉ được điểm danh trong ngày học, buổi này đã quá hạn!", "Không thể lưu", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                }
-                return;
-            }
 
             int MaNV = Convert.ToInt32(KimThiLan.GetFielValues("select MaNV from Lop_Hoc where MaLop = " + cboLophoc.SelectedValue + ""));
 
@@ -314,6 +310,9 @@ namespace BTL_NET.form.Giang_vien
                 KimThiLan.Runsql(sql);
             }
             MessageBox.Show("Lưu thông tin điểm danh thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            cboLophoc.SelectedIndex = -1;
+            txtGiangvien.Text = "";
+            resetDiemdanh();
         }
 
         private void btnLammoi_Click(object sender, EventArgs e)
@@ -358,31 +357,37 @@ namespace BTL_NET.form.Giang_vien
         {
             string MaHV = cboHocvien.SelectedValue.ToString();
             string MaKhoa = cboKhoahoc.SelectedValue.ToString();
+
+            // 1. Các lớp học viên từng học trong khóa: lớp hiện tại + các lớp cũ đã chuyển đi
+            string lopHienTai =
+                "select DK.MaDK, DK.MaLop from Phieu_Dang_Ky DK " +
+                "join Lop_Hoc L on L.MaLop = DK.MaLop " +
+                "where DK.MaHV = " + MaHV + " and L.MaKhoa = " + MaKhoa + " and DK.MaTrangThai = 2";
+            string lopCu =
+                "select CL.MaDK, CL.MaLopCu from LICH_SU_CHUYEN_LOP CL " +
+                "join Phieu_Dang_Ky DK on DK.MaDK = CL.MaDK " +
+                "join Lop_Hoc L on L.MaLop = CL.MaLopCu " +
+                "where DK.MaHV = " + MaHV + " and L.MaKhoa = " + MaKhoa + " and DK.MaTrangThai = 2";
+            // 2. Khoảng buổi học viên thực sự học ở lớp đó
+            string buoiBatDau =
+                "isnull((select max(BuoiCuoiCung) from LICH_SU_CHUYEN_LOP " +
+                "        where MaDK = LK.MaDK and MaLopMoi = LK.MaLop), 0)";
+
+            string buoiKetThuc =
+                "isnull((select max(BuoiCuoiCung) from LICH_SU_CHUYEN_LOP " +
+                "        where MaDK = LK.MaDK and MaLopCu = LK.MaLop), 2147483647)";
+            // 3. Ghép lại, chỉ xét theo ngày học <= hôm nay
             string sql =
                 "select LH.BuoiSo, LH.NgayHoc, L.TenLop, " +
-                "       case when DD.TrangThaiDiemDanh = N'Có' then N'Có' else N'Vắng' end as TrangThaiDiemDanh, DD.LyDoVang " +
-                "from ( " +
-                "    select DK.MaDK, DK.MaLop from Phieu_Dang_Ky DK " +
-                "    join Lop_Hoc L on L.MaLop = DK.MaLop " +
-                "    where DK.MaHV = " + MaHV + " and L.MaKhoa = " + MaKhoa + " and DK.MaTrangThai = 2 " +
-                "    union " +
-                "    select CL.MaDK, CL.MaLopCu from LICH_SU_CHUYEN_LOP CL " +
-                "    join Phieu_Dang_Ky DK on DK.MaDK = CL.MaDK " +
-                "    join Lop_Hoc L on L.MaLop = CL.MaLopCu " +
-                "    where DK.MaHV = " + MaHV + " and L.MaKhoa = " + MaKhoa + " and DK.MaTrangThai = 2 " +
-                ") LK " +
+                "case when DD.TrangThaiDiemDanh = N'Có' then N'Có' else N'Vắng' end as TrangThaiDiemDanh, " +
+                "DD.LyDoVang " +
+                "from (" + lopHienTai + " union " + lopCu + ") LK " +
                 "join Lop_Hoc L on L.MaLop = LK.MaLop " +
                 "join Lich_Hoc LH on LH.MaLop = LK.MaLop " +
                 "left join Phieu_Diem_Danh DD on DD.MaLichHoc = LH.MaLichHoc and DD.MaDK = LK.MaDK " +
-                "where LH.BuoiSo > isnull((select max(BuoiCuoiCung) from LICH_SU_CHUYEN_LOP " +
-                "                          where MaDK = LK.MaDK and MaLopMoi = LK.MaLop), 0) " +
-                "  and LH.BuoiSo <= isnull((select max(BuoiCuoiCung) from LICH_SU_CHUYEN_LOP " +
-                "                          where MaDK = LK.MaDK and MaLopCu = LK.MaLop), 2147483647) " +
-                // chỉ lấy buổi đã bắt đầu tính đến thời điểm hiện tại (ngày + giờ bắt đầu ca)
-                "  and cast(LH.NgayHoc as datetime) + cast(" +
-                "  case when LH.CaHoc like N'Ca sáng%'  then '08:00' " +
-                "       when LH.CaHoc like N'Ca chiều%' then '15:00' " +
-                "       when LH.CaHoc like N'Ca tối%'   then '19:00' end as datetime) <= getdate() " +
+                "where LH.BuoiSo > " + buoiBatDau + " " +
+                "  and LH.BuoiSo <= " + buoiKetThuc + " " +
+                "  and LH.NgayHoc <= cast(getdate() as date) " +
                 "order by LH.BuoiSo";
 
             DataTable tbl = KimThiLan.GetDataToTable(sql);
@@ -430,7 +435,6 @@ namespace BTL_NET.form.Giang_vien
             rdoKhac.Checked = false;
             rdoNam.Checked = false;
             rdoNu.Checked = false;
-            picAnh.Image = null;
             picAnh.Image = KimThiLan.LayAnhHocVien("");
             mskNgaysinh.Text = "";
             mskSDT.Text = "";
