@@ -140,3 +140,6 @@ D:\.NET\3.BTL\BTL_NET\obj\Debug\BTL_NET.csproj.CoreCompileInputs.cache
 D:\.NET\3.BTL\BTL_NET\obj\Debug\BTL_NET.exe
 D:\.NET\3.BTL\BTL_NET\obj\Debug\BTL_NET.pdb
 D:\.NET\3.BTL\BTL_NET\bin\Debug\image\user.jpg
+D:\Học tập tại HVNH\Studying\Môn chuyên ngành\4. Lập trình .Net\Bài tập lớn\Teobuu\BTLltrinhdotnet\BTL_NET\obj\Debug\BTL_NET.form.Ke_toan.FrmMuchocphi.resources
+D:\Học tập tại HVNH\Studying\Môn chuyên ngành\4. Lập trình .Net\Bài tập lớn\Teobuu\BTLltrinhdotnet\BTL_NET\obj\Debug\BTL_NET.FrmTracuulichsudiemdanh.resources
+D:\Học tập tại HVNH\Studying\Môn chuyên ngành\4. Lập trình .Net\Bài tập lớn\Teobuu\BTLltrinhdotnet\BTL_NET\bin\Debug\image\user.jpg

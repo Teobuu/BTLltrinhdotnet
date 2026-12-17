@@ -32,18 +32,17 @@
             this.pictureBox3 = new System.Windows.Forms.PictureBox();
             this.grpNavigation = new System.Windows.Forms.GroupBox();
             this.flowLayoutPanel1 = new System.Windows.Forms.FlowLayoutPanel();
-            this.button1 = new System.Windows.Forms.Button();
-            this.button2 = new System.Windows.Forms.Button();
-            this.button3 = new System.Windows.Forms.Button();
-            this.button13 = new System.Windows.Forms.Button();
-            this.button8 = new System.Windows.Forms.Button();
-            this.button7 = new System.Windows.Forms.Button();
-            this.button6 = new System.Windows.Forms.Button();
-            this.button5 = new System.Windows.Forms.Button();
-            this.button12 = new System.Windows.Forms.Button();
-            this.button11 = new System.Windows.Forms.Button();
-            this.button10 = new System.Windows.Forms.Button();
-            this.button9 = new System.Windows.Forms.Button();
+            this.btnNV = new System.Windows.Forms.Button();
+            this.btnKH = new System.Windows.Forms.Button();
+            this.btnHV = new System.Windows.Forms.Button();
+            this.btnTHP = new System.Windows.Forms.Button();
+            this.btnMHP = new System.Windows.Forms.Button();
+            this.btnTKBC = new System.Windows.Forms.Button();
+            this.btnLichhoc = new System.Windows.Forms.Button();
+            this.btnDd = new System.Windows.Forms.Button();
+            this.btnLH = new System.Windows.Forms.Button();
+            this.btnQLTS = new System.Windows.Forms.Button();
+            this.btnQLTK = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox3)).BeginInit();
             this.grpNavigation.SuspendLayout();
             this.flowLayoutPanel1.SuspendLayout();
@@ -85,229 +84,211 @@
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.flowLayoutPanel1.AutoScroll = true;
-            this.flowLayoutPanel1.Controls.Add(this.button1);
-            this.flowLayoutPanel1.Controls.Add(this.button3);
-            this.flowLayoutPanel1.Controls.Add(this.button2);
-            this.flowLayoutPanel1.Controls.Add(this.button8);
-            this.flowLayoutPanel1.Controls.Add(this.button7);
-            this.flowLayoutPanel1.Controls.Add(this.button5);
-            this.flowLayoutPanel1.Controls.Add(this.button12);
-            this.flowLayoutPanel1.Controls.Add(this.button10);
-            this.flowLayoutPanel1.Controls.Add(this.button9);
-            this.flowLayoutPanel1.Controls.Add(this.button13);
-            this.flowLayoutPanel1.Controls.Add(this.button6);
-            this.flowLayoutPanel1.Controls.Add(this.button11);
+            this.flowLayoutPanel1.Controls.Add(this.btnNV);
+            this.flowLayoutPanel1.Controls.Add(this.btnKH);
+            this.flowLayoutPanel1.Controls.Add(this.btnHV);
+            this.flowLayoutPanel1.Controls.Add(this.btnTHP);
+            this.flowLayoutPanel1.Controls.Add(this.btnTKBC);
+            this.flowLayoutPanel1.Controls.Add(this.btnMHP);
+            this.flowLayoutPanel1.Controls.Add(this.btnLichhoc);
+            this.flowLayoutPanel1.Controls.Add(this.btnDd);
+            this.flowLayoutPanel1.Controls.Add(this.btnLH);
+            this.flowLayoutPanel1.Controls.Add(this.btnQLTS);
+            this.flowLayoutPanel1.Controls.Add(this.btnQLTK);
             this.flowLayoutPanel1.Location = new System.Drawing.Point(21, 30);
             this.flowLayoutPanel1.Name = "flowLayoutPanel1";
             this.flowLayoutPanel1.Size = new System.Drawing.Size(1610, 406);
             this.flowLayoutPanel1.TabIndex = 12;
             this.flowLayoutPanel1.Paint += new System.Windows.Forms.PaintEventHandler(this.flowLayoutPanel1_Paint);
             // 
-            // button1
+            // btnNV
             // 
-            this.button1.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.btnNV.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.button1.AutoSize = true;
-            this.button1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(238)))), ((int)(((byte)(255)))));
-            this.button1.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.button1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(54)))), ((int)(((byte)(74)))));
-            this.button1.Location = new System.Drawing.Point(10, 10);
-            this.button1.Margin = new System.Windows.Forms.Padding(10, 10, 50, 10);
-            this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(466, 85);
-            this.button1.TabIndex = 1;
-            this.button1.Text = "👥    Nhân viên             \r\nQuản lý thông tin và hồ sơ nhân viên \r\ncủa trung tâ" +
+            this.btnNV.AutoSize = true;
+            this.btnNV.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(238)))), ((int)(((byte)(255)))));
+            this.btnNV.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnNV.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(54)))), ((int)(((byte)(74)))));
+            this.btnNV.Location = new System.Drawing.Point(10, 10);
+            this.btnNV.Margin = new System.Windows.Forms.Padding(10, 10, 50, 10);
+            this.btnNV.Name = "btnNV";
+            this.btnNV.Size = new System.Drawing.Size(466, 85);
+            this.btnNV.TabIndex = 1;
+            this.btnNV.Text = "👥    Nhân viên             \r\nQuản lý thông tin và hồ sơ nhân viên \r\ncủa trung tâ" +
     "m.\r\n";
-            this.button1.UseVisualStyleBackColor = false;
-            this.button1.Click += new System.EventHandler(this.button1_Click_1);
+            this.btnNV.UseVisualStyleBackColor = false;
+            this.btnNV.Click += new System.EventHandler(this.button1_Click_1);
             // 
-            // button2
+            // btnKH
             // 
-            this.button2.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.btnKH.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.button2.AutoSize = true;
-            this.button2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(238)))), ((int)(((byte)(255)))));
-            this.button2.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.button2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(54)))), ((int)(((byte)(74)))));
-            this.button2.Location = new System.Drawing.Point(1062, 10);
-            this.button2.Margin = new System.Windows.Forms.Padding(10, 10, 50, 10);
-            this.button2.Name = "button2";
-            this.button2.Size = new System.Drawing.Size(466, 85);
-            this.button2.TabIndex = 2;
-            this.button2.Text = "🎓    Học viên\r\nTheo dõi và quản lý thông tin học viên.";
-            this.button2.UseVisualStyleBackColor = false;
+            this.btnKH.AutoSize = true;
+            this.btnKH.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(238)))), ((int)(((byte)(255)))));
+            this.btnKH.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnKH.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(54)))), ((int)(((byte)(74)))));
+            this.btnKH.Location = new System.Drawing.Point(536, 10);
+            this.btnKH.Margin = new System.Windows.Forms.Padding(10, 10, 50, 10);
+            this.btnKH.Name = "btnKH";
+            this.btnKH.Size = new System.Drawing.Size(466, 85);
+            this.btnKH.TabIndex = 3;
+            this.btnKH.Text = "📘    Khóa học\r\nQuản lý danh sách và thông tin các khóa học \r\nđào tạo.";
+            this.btnKH.UseVisualStyleBackColor = false;
             // 
-            // button3
+            // btnHV
             // 
-            this.button3.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.btnHV.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.button3.AutoSize = true;
-            this.button3.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(238)))), ((int)(((byte)(255)))));
-            this.button3.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.button3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(54)))), ((int)(((byte)(74)))));
-            this.button3.Location = new System.Drawing.Point(536, 10);
-            this.button3.Margin = new System.Windows.Forms.Padding(10, 10, 50, 10);
-            this.button3.Name = "button3";
-            this.button3.Size = new System.Drawing.Size(466, 85);
-            this.button3.TabIndex = 3;
-            this.button3.Text = "📘    Khóa học\r\nQuản lý danh sách và thông tin các khóa học \r\nđào tạo.";
-            this.button3.UseVisualStyleBackColor = false;
+            this.btnHV.AutoSize = true;
+            this.btnHV.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(238)))), ((int)(((byte)(255)))));
+            this.btnHV.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnHV.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(54)))), ((int)(((byte)(74)))));
+            this.btnHV.Location = new System.Drawing.Point(1062, 10);
+            this.btnHV.Margin = new System.Windows.Forms.Padding(10, 10, 50, 10);
+            this.btnHV.Name = "btnHV";
+            this.btnHV.Size = new System.Drawing.Size(466, 85);
+            this.btnHV.TabIndex = 2;
+            this.btnHV.Text = "🎓    Học viên\r\nTheo dõi và quản lý thông tin học viên.";
+            this.btnHV.UseVisualStyleBackColor = false;
             // 
-            // button13
+            // btnTHP
             // 
-            this.button13.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.btnTHP.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.button13.AutoSize = true;
-            this.button13.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(238)))), ((int)(((byte)(255)))));
-            this.button13.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.button13.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(54)))), ((int)(((byte)(74)))));
-            this.button13.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.button13.Location = new System.Drawing.Point(10, 325);
-            this.button13.Margin = new System.Windows.Forms.Padding(10, 10, 50, 10);
-            this.button13.Name = "button13";
-            this.button13.Size = new System.Drawing.Size(466, 85);
-            this.button13.TabIndex = 4;
-            this.button13.Text = "📅    Lớp học\r\nQuản lý thông tin và danh sách các lớp học.";
-            this.button13.UseVisualStyleBackColor = false;
+            this.btnTHP.AutoSize = true;
+            this.btnTHP.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(238)))), ((int)(((byte)(255)))));
+            this.btnTHP.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnTHP.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(54)))), ((int)(((byte)(74)))));
+            this.btnTHP.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnTHP.Location = new System.Drawing.Point(10, 115);
+            this.btnTHP.Margin = new System.Windows.Forms.Padding(10, 10, 50, 10);
+            this.btnTHP.Name = "btnTHP";
+            this.btnTHP.Size = new System.Drawing.Size(466, 85);
+            this.btnTHP.TabIndex = 11;
+            this.btnTHP.Text = "💳    Thu học phí \r\nQuản lý các khoản thu và tình trạng \r\nthanh toán học phí.";
+            this.btnTHP.UseVisualStyleBackColor = false;
             // 
-            // button8
+            // btnMHP
             // 
-            this.button8.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.btnMHP.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.button8.AutoSize = true;
-            this.button8.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(238)))), ((int)(((byte)(255)))));
-            this.button8.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.button8.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(54)))), ((int)(((byte)(74)))));
-            this.button8.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.button8.Location = new System.Drawing.Point(10, 115);
-            this.button8.Margin = new System.Windows.Forms.Padding(10, 10, 50, 10);
-            this.button8.Name = "button8";
-            this.button8.Size = new System.Drawing.Size(466, 85);
-            this.button8.TabIndex = 11;
-            this.button8.Text = "💳    Thu học phí \r\nQuản lý các khoản thu và tình trạng \r\nthanh toán học phí.";
-            this.button8.UseVisualStyleBackColor = false;
+            this.btnMHP.AutoSize = true;
+            this.btnMHP.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(238)))), ((int)(((byte)(255)))));
+            this.btnMHP.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnMHP.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(54)))), ((int)(((byte)(74)))));
+            this.btnMHP.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnMHP.Location = new System.Drawing.Point(1062, 115);
+            this.btnMHP.Margin = new System.Windows.Forms.Padding(10, 10, 50, 10);
+            this.btnMHP.Name = "btnMHP";
+            this.btnMHP.Size = new System.Drawing.Size(466, 85);
+            this.btnMHP.TabIndex = 10;
+            this.btnMHP.Text = "💰   Mức học phí\r\nThiết lập và quản lý mức học phí của từng \r\nkhóa học.";
+            this.btnMHP.UseVisualStyleBackColor = false;
             // 
-            // button7
+            // btnTKBC
             // 
-            this.button7.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.btnTKBC.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.button7.AutoSize = true;
-            this.button7.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(238)))), ((int)(((byte)(255)))));
-            this.button7.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.button7.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(54)))), ((int)(((byte)(74)))));
-            this.button7.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.button7.Location = new System.Drawing.Point(536, 115);
-            this.button7.Margin = new System.Windows.Forms.Padding(10, 10, 50, 10);
-            this.button7.Name = "button7";
-            this.button7.Size = new System.Drawing.Size(466, 85);
-            this.button7.TabIndex = 10;
-            this.button7.Text = "💰   Mức học phí\r\nThiết lập và quản lý mức học phí của từng \r\nkhóa học.";
-            this.button7.UseVisualStyleBackColor = false;
-            // 
-            // button6
-            // 
-            this.button6.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.button6.AutoSize = true;
-            this.button6.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(238)))), ((int)(((byte)(255)))));
-            this.button6.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.button6.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(54)))), ((int)(((byte)(74)))));
-            this.button6.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.button6.Location = new System.Drawing.Point(536, 325);
-            this.button6.Margin = new System.Windows.Forms.Padding(10, 10, 50, 10);
-            this.button6.Name = "button6";
-            this.button6.Size = new System.Drawing.Size(466, 85);
-            this.button6.TabIndex = 9;
-            this.button6.Text = "⇄     Chuyển lớp\r\nTiếp nhận và xử lý yêu cầu chuyển lớp của \r\nhọc viên.";
-            this.button6.UseVisualStyleBackColor = false;
-            // 
-            // button5
-            // 
-            this.button5.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.button5.AutoSize = true;
-            this.button5.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(238)))), ((int)(((byte)(255)))));
-            this.button5.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.button5.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(54)))), ((int)(((byte)(74)))));
-            this.button5.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.button5.Location = new System.Drawing.Point(1062, 115);
-            this.button5.Margin = new System.Windows.Forms.Padding(10, 10, 50, 10);
-            this.button5.Name = "button5";
-            this.button5.Size = new System.Drawing.Size(466, 85);
-            this.button5.TabIndex = 8;
-            this.button5.Text = "📋    Đăng ký && Duyệt\r\nTiếp nhận và xử lý yêu cầu đăng ký khóa học.";
-            this.button5.UseVisualStyleBackColor = false;
-            // 
-            // button12
-            // 
-            this.button12.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.button12.AutoSize = true;
-            this.button12.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(238)))), ((int)(((byte)(255)))));
-            this.button12.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.button12.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(54)))), ((int)(((byte)(74)))));
-            this.button12.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.button12.Location = new System.Drawing.Point(10, 220);
-            this.button12.Margin = new System.Windows.Forms.Padding(10, 10, 50, 10);
-            this.button12.Name = "button12";
-            this.button12.Size = new System.Drawing.Size(466, 85);
-            this.button12.TabIndex = 15;
-            this.button12.Text = "📊    Thống kê && Báo cáo\r\nTổng hợp số liệu và theo dõi tình hình \r\nhoạt động của" +
+            this.btnTKBC.AutoSize = true;
+            this.btnTKBC.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(238)))), ((int)(((byte)(255)))));
+            this.btnTKBC.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnTKBC.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(54)))), ((int)(((byte)(74)))));
+            this.btnTKBC.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnTKBC.Location = new System.Drawing.Point(536, 115);
+            this.btnTKBC.Margin = new System.Windows.Forms.Padding(10, 10, 50, 10);
+            this.btnTKBC.Name = "btnTKBC";
+            this.btnTKBC.Size = new System.Drawing.Size(466, 85);
+            this.btnTKBC.TabIndex = 15;
+            this.btnTKBC.Text = "📊    Thống kê && Báo cáo\r\nTổng hợp số liệu và theo dõi tình hình \r\nhoạt động của" +
     " trung tâm.";
-            this.button12.UseVisualStyleBackColor = false;
+            this.btnTKBC.UseVisualStyleBackColor = false;
             // 
-            // button11
+            // btnLichhoc
             // 
-            this.button11.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.btnLichhoc.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.button11.AutoSize = true;
-            this.button11.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(238)))), ((int)(((byte)(255)))));
-            this.button11.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.button11.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(54)))), ((int)(((byte)(74)))));
-            this.button11.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.button11.Location = new System.Drawing.Point(1062, 325);
-            this.button11.Margin = new System.Windows.Forms.Padding(10, 10, 50, 10);
-            this.button11.Name = "button11";
-            this.button11.Size = new System.Drawing.Size(466, 85);
-            this.button11.TabIndex = 14;
-            this.button11.Text = "⚙   Quản lý tài khoản\r\nQuản lý tài khoản đăng nhập và phân quyền \r\nngười dùng.";
-            this.button11.UseVisualStyleBackColor = false;
+            this.btnLichhoc.AutoSize = true;
+            this.btnLichhoc.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(238)))), ((int)(((byte)(255)))));
+            this.btnLichhoc.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnLichhoc.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(54)))), ((int)(((byte)(74)))));
+            this.btnLichhoc.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnLichhoc.Location = new System.Drawing.Point(10, 220);
+            this.btnLichhoc.Margin = new System.Windows.Forms.Padding(10, 10, 50, 10);
+            this.btnLichhoc.Name = "btnLichhoc";
+            this.btnLichhoc.Size = new System.Drawing.Size(466, 85);
+            this.btnLichhoc.TabIndex = 13;
+            this.btnLichhoc.Text = "📁    Lịch học\r\nTheo dõi và cập nhật thông tin hồ sơ cá nhân.";
+            this.btnLichhoc.UseVisualStyleBackColor = false;
             // 
-            // button10
+            // btnDd
             // 
-            this.button10.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.btnDd.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.button10.AutoSize = true;
-            this.button10.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(238)))), ((int)(((byte)(255)))));
-            this.button10.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.button10.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(54)))), ((int)(((byte)(74)))));
-            this.button10.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.button10.Location = new System.Drawing.Point(536, 220);
-            this.button10.Margin = new System.Windows.Forms.Padding(10, 10, 50, 10);
-            this.button10.Name = "button10";
-            this.button10.Size = new System.Drawing.Size(466, 85);
-            this.button10.TabIndex = 13;
-            this.button10.Text = "📁    Hồ sơ\r\nTheo dõi và cập nhật thông tin hồ sơ cá nhân.";
-            this.button10.UseVisualStyleBackColor = false;
+            this.btnDd.AutoSize = true;
+            this.btnDd.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(238)))), ((int)(((byte)(255)))));
+            this.btnDd.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnDd.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(54)))), ((int)(((byte)(74)))));
+            this.btnDd.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnDd.Location = new System.Drawing.Point(536, 220);
+            this.btnDd.Margin = new System.Windows.Forms.Padding(10, 10, 50, 10);
+            this.btnDd.Name = "btnDd";
+            this.btnDd.Size = new System.Drawing.Size(466, 85);
+            this.btnDd.TabIndex = 12;
+            this.btnDd.Text = "📋    Điểm danh && Báo cáo\r\nTheo dõi lịch giảng dạy và quản lý tình hình \r\nđiểm d" +
+    "anh.";
+            this.btnDd.UseVisualStyleBackColor = false;
+            this.btnDd.Click += new System.EventHandler(this.button9_Click);
             // 
-            // button9
+            // btnLH
             // 
-            this.button9.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.btnLH.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.button9.AutoSize = true;
-            this.button9.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(238)))), ((int)(((byte)(255)))));
-            this.button9.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.button9.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(54)))), ((int)(((byte)(74)))));
-            this.button9.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.button9.Location = new System.Drawing.Point(1062, 220);
-            this.button9.Margin = new System.Windows.Forms.Padding(10, 10, 50, 10);
-            this.button9.Name = "button9";
-            this.button9.Size = new System.Drawing.Size(466, 85);
-            this.button9.TabIndex = 12;
-            this.button9.Text = "📋    Lịch dạy && Điểm danh\r\nTheo dõi lịch giảng dạy và quản lý tình hình \r\nđiểm " +
-    "danh.";
-            this.button9.UseVisualStyleBackColor = false;
-            this.button9.Click += new System.EventHandler(this.button9_Click);
+            this.btnLH.AutoSize = true;
+            this.btnLH.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(238)))), ((int)(((byte)(255)))));
+            this.btnLH.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnLH.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(54)))), ((int)(((byte)(74)))));
+            this.btnLH.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnLH.Location = new System.Drawing.Point(1062, 220);
+            this.btnLH.Margin = new System.Windows.Forms.Padding(10, 10, 50, 10);
+            this.btnLH.Name = "btnLH";
+            this.btnLH.Size = new System.Drawing.Size(466, 85);
+            this.btnLH.TabIndex = 4;
+            this.btnLH.Text = "📅    Lớp học\r\nQuản lý thông tin và danh sách các lớp học.";
+            this.btnLH.UseVisualStyleBackColor = false;
+            // 
+            // btnQLTS
+            // 
+            this.btnQLTS.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnQLTS.AutoSize = true;
+            this.btnQLTS.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(238)))), ((int)(((byte)(255)))));
+            this.btnQLTS.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnQLTS.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(54)))), ((int)(((byte)(74)))));
+            this.btnQLTS.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnQLTS.Location = new System.Drawing.Point(10, 325);
+            this.btnQLTS.Margin = new System.Windows.Forms.Padding(10, 10, 50, 10);
+            this.btnQLTS.Name = "btnQLTS";
+            this.btnQLTS.Size = new System.Drawing.Size(466, 85);
+            this.btnQLTS.TabIndex = 9;
+            this.btnQLTS.Text = "⇄     Quản lý tuyển sinh\r\nTiếp nhận và xử lý yêu cầu chuyển lớp của \r\nhọc viên.";
+            this.btnQLTS.UseVisualStyleBackColor = false;
+            // 
+            // btnQLTK
+            // 
+            this.btnQLTK.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnQLTK.AutoSize = true;
+            this.btnQLTK.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(238)))), ((int)(((byte)(255)))));
+            this.btnQLTK.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnQLTK.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(54)))), ((int)(((byte)(74)))));
+            this.btnQLTK.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnQLTK.Location = new System.Drawing.Point(536, 325);
+            this.btnQLTK.Margin = new System.Windows.Forms.Padding(10, 10, 50, 10);
+            this.btnQLTK.Name = "btnQLTK";
+            this.btnQLTK.Size = new System.Drawing.Size(466, 85);
+            this.btnQLTK.TabIndex = 14;
+            this.btnQLTK.Text = "⚙   Quản lý tài khoản\r\nQuản lý tài khoản đăng nhập và phân quyền \r\nngười dùng.";
+            this.btnQLTK.UseVisualStyleBackColor = false;
             // 
             // FrmTrangchu
             // 
@@ -334,17 +315,16 @@
         private System.Windows.Forms.PictureBox pictureBox3;
         private System.Windows.Forms.GroupBox grpNavigation;
         private System.Windows.Forms.FlowLayoutPanel flowLayoutPanel1;
-        private System.Windows.Forms.Button button1;
-        private System.Windows.Forms.Button button2;
-        private System.Windows.Forms.Button button3;
-        private System.Windows.Forms.Button button13;
-        private System.Windows.Forms.Button button8;
-        private System.Windows.Forms.Button button7;
-        private System.Windows.Forms.Button button6;
-        private System.Windows.Forms.Button button5;
-        private System.Windows.Forms.Button button12;
-        private System.Windows.Forms.Button button11;
-        private System.Windows.Forms.Button button10;
-        private System.Windows.Forms.Button button9;
+        private System.Windows.Forms.Button btnNV;
+        private System.Windows.Forms.Button btnHV;
+        private System.Windows.Forms.Button btnKH;
+        private System.Windows.Forms.Button btnLH;
+        private System.Windows.Forms.Button btnTHP;
+        private System.Windows.Forms.Button btnMHP;
+        private System.Windows.Forms.Button btnQLTS;
+        private System.Windows.Forms.Button btnTKBC;
+        private System.Windows.Forms.Button btnQLTK;
+        private System.Windows.Forms.Button btnLichhoc;
+        private System.Windows.Forms.Button btnDd;
     }
 }

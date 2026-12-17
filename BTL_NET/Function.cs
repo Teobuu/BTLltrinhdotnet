@@ -45,6 +45,8 @@ namespace BTL_NET
             Conn.Dispose();
             Conn = null;
         }
+
+        
         //public static SqlConnection Conn;
         public static DataTable GetDataToTable(string sql)
         {

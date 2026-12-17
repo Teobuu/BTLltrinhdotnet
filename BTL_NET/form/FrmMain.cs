@@ -43,7 +43,6 @@ namespace BTL_NET.form
         public FrmMain()
         {
             InitializeComponent();
-            btnChuyenlopHuy.Click += btnDangKyDuyet_Click;
 
         }
         public FrmMain(Users user, FrmDangnhap loginForm) : this()
@@ -62,6 +61,7 @@ namespace BTL_NET.form
             lblTenvaitro.Text = Nguoidung.TenVaiTro;
             ApplyPermissions();
             OpenChildForm(new FrmTrangchu(Nguoidung));  // Mở mặc định trang chủ sau khi đăng nhập
+            ActiveMenu(btnMain);
         }
 
         private void ApplyPermissions()    // Phân quyền hiển thị Menu theo vai trò
@@ -75,12 +75,12 @@ namespace BTL_NET.form
             btnNhanvien.Visible = PermissionManager.IsAdmin(Nguoidung);
             btnHocvien.Visible = PermissionManager.IsNhanvienTS(Nguoidung) || PermissionManager.IsAdmin(Nguoidung);
             btnKhoahoc.Visible = PermissionManager.IsAdmin(Nguoidung) || PermissionManager.IsGiangvien(Nguoidung) || PermissionManager.IsNhanvienTS(Nguoidung);
-            btnLophoc.Visible = PermissionManager.IsAdmin(Nguoidung) || PermissionManager.IsGiangvien(Nguoidung) || PermissionManager.IsNhanvienTS(Nguoidung);
+            btnLichhoc.Visible = PermissionManager.IsAdmin(Nguoidung) || PermissionManager.IsGiangvien(Nguoidung) || PermissionManager.IsNhanvienTS(Nguoidung);
             btnDangkyDuyet.Visible = PermissionManager.IsNhanvienTS(Nguoidung) || PermissionManager.IsAdmin(Nguoidung);
-            btnChuyenlopHuy.Visible = PermissionManager.IsNhanvienTS(Nguoidung) || PermissionManager.IsAdmin(Nguoidung);
             btnHocphi.Visible = PermissionManager.IsKeToan(Nguoidung) || PermissionManager.IsAdmin(Nguoidung);
             btnThuhocphi.Visible = PermissionManager.IsKeToan(Nguoidung) || PermissionManager.IsAdmin(Nguoidung);
             btnDiemdanh.Visible = PermissionManager.IsGiangvien(Nguoidung) || PermissionManager.IsAdmin(Nguoidung);
+            btnLophoc.Visible = PermissionManager.IsAdmin(Nguoidung) || PermissionManager.IsGiangvien(Nguoidung) || PermissionManager.IsNhanvienTS(Nguoidung);
 
             lblBaocao.Visible = PermissionManager.IsAdmin(Nguoidung);
             lblKetoan.Visible = PermissionManager.IsAdmin(Nguoidung);
@@ -106,6 +106,7 @@ namespace BTL_NET.form
                 return;
 
             OpenChildForm(new BTL_NET.form.NVTS.FrmQuanlytuyensinh(Nguoidung));
+            ActiveMenu(btnDangkyDuyet);
         }
 
         private void button5_Click(object sender, EventArgs e)
@@ -121,6 +122,7 @@ namespace BTL_NET.form
         private void button7_Click(object sender, EventArgs e)
         {
             OpenChildForm(new BTL_NET.form.FrmThongkebaocao());
+            ActiveMenu(btnThongke);
         }
 
         private void label2_Click(object sender, EventArgs e)
@@ -130,22 +132,25 @@ namespace BTL_NET.form
 
         private void pictureBox1_Click(object sender, EventArgs e)
         {
-
+            OpenChildForm(new FrmTrangchu(Nguoidung));
         }
 
         private void button4_Click(object sender, EventArgs e)
         {
             OpenChildForm(new BTL_NET.form.FrmHocvien());
+            ActiveMenu(btnHocvien);
         }
 
         private void btnLopHocLichHoc_Click(object sender, EventArgs e)
         {
             OpenChildForm(new BTL_NET.form.FrmLichhoc());
+            ActiveMenu(btnLichhoc);
         }
 
         private void btnThuHocPhi_Click(object sender, EventArgs e)
         {
             OpenChildForm(new BTL_NET.form.Ke_toan.FrmThuhocphi());
+            ActiveMenu(btnThuhocphi);
         }
 
         private void button1_Click(object sender, EventArgs e)
@@ -165,7 +170,22 @@ namespace BTL_NET.form
             
 
         }
+        private void ActiveMenu(Button btnSelected)
+        {
+            // Reset tất cả button về trạng thái mặc định
+            foreach (Control ctrl in flpMenu.Controls)
+            {
+                if (ctrl is Button btn)
+                {
+                    btn.BackColor = Color.FromArgb(15, 41, 77);
+                    btn.ForeColor = Color.White;
+                }
+            }
 
+            // Đổi màu button đang được chọn
+            btnSelected.BackColor = Color.FromArgb(1, 146, 198);
+            btnSelected.ForeColor = Color.White;
+        }
         private void pnlContent_Paint(object sender, PaintEventArgs e)
         {
 
@@ -184,16 +204,19 @@ namespace BTL_NET.form
         private void btnKhoaHocHocPhi_Click(object sender, EventArgs e)
         {
             OpenChildForm(new BTL_NET.form.FrmKhoahoc());
+            ActiveMenu(btnKhoahoc);
         }
 
         private void button6_Click(object sender, EventArgs e)
         {
             OpenChildForm(new BTL_NET.form.Ke_toan.FrmMuchocphi());
+            ActiveMenu(btnHocphi);
         }
 
         private void button8_Click(object sender, EventArgs e)
         {
             OpenChildForm(new BTL_NET.form.Danh_muc.FrmNhanvien());
+            ActiveMenu(btnNhanvien);
 
         }
 
@@ -210,23 +233,35 @@ namespace BTL_NET.form
         private void btnMain_Click(object sender, EventArgs e)
         {
             OpenChildForm(new FrmTrangchu(Nguoidung));
+            ActiveMenu(btnMain);
         }
 
         private void btnQuanlyTK_Click(object sender, EventArgs e)
         {
             OpenChildForm(new FrmQuanlyvaPhanquyen());
+            ActiveMenu(btnQuanlyTK);
         }
 
         private void btnDiemdanh_Click(object sender, EventArgs e)
         {
             OpenChildForm(new BTL_NET.form.FrmLichhoc());
+            
         }
 
         private void button1_Click_1(object sender, EventArgs e)
         {
             OpenChildForm(new BTL_NET.form.Giang_vien.FrmDiemdanhvabaocao());
+            ActiveMenu(btnDiemdanh);
         }
 
-        
+        private void flpMenu_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void btnLophoc_Click(object sender, EventArgs e)
+        {
+            ActiveMenu(btnLophoc);
+        }
     }
 }

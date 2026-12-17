@@ -8,6 +8,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using static BTL_NET.Models.Phanquyen;
 
 namespace BTL_NET.form
 {
@@ -35,7 +36,27 @@ namespace BTL_NET.form
 
         private void FrmTrangchu_Load(object sender, EventArgs e)
         {
+            ApplyPermissions();  // Áp dụng phân quyền khi tải form
+        }
+        private void ApplyPermissions()    // Phân quyền hiển thị Menu theo vai trò
+        {
+            if (Nguoidung == null)
+                return;
+
+            btnMain.Visible = true;
+            // Phân quyền cấp 1 theo chức năng
+            btnQLTK.Visible = PermissionManager.IsAdmin(Nguoidung);
+            btnNV.Visible = PermissionManager.IsAdmin(Nguoidung);
+            btnHV.Visible = PermissionManager.IsNhanvienTS(Nguoidung) || PermissionManager.IsAdmin(Nguoidung);
+            btnKH.Visible = PermissionManager.IsAdmin(Nguoidung) || PermissionManager.IsGiangvien(Nguoidung) || PermissionManager.IsNhanvienTS(Nguoidung);
+            btnLH.Visible = PermissionManager.IsAdmin(Nguoidung) || PermissionManager.IsGiangvien(Nguoidung) || PermissionManager.IsNhanvienTS(Nguoidung);
+            btnQLTS.Visible = PermissionManager.IsNhanvienTS(Nguoidung) || PermissionManager.IsAdmin(Nguoidung);
+            btnHP.Visible = PermissionManager.IsKeToan(Nguoidung) || PermissionManager.IsAdmin(Nguoidung);
+            btnTHP.Visible = PermissionManager.IsKeToan(Nguoidung) || PermissionManager.IsAdmin(Nguoidung);
+            btnMHP.Visible = PermissionManager.IsKeToan(Nguoidung) || PermissionManager.IsAdmin(Nguoidung);
+            btnDD.Visible = PermissionManager.IsGiangvien(Nguoidung) || PermissionManager.IsAdmin(Nguoidung);
             
+
         }
 
         private void grpNavigation_Enter(object sender, EventArgs e)
