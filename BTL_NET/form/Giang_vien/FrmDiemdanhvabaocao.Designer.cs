@@ -382,7 +382,7 @@
             // 
             // btnLuuphieu
             // 
-            this.btnLuuphieu.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(44)))), ((int)(((byte)(74)))));
+            this.btnLuuphieu.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(128)))), ((int)(((byte)(0)))));
             this.btnLuuphieu.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnLuuphieu.ForeColor = System.Drawing.Color.White;
             this.btnLuuphieu.Location = new System.Drawing.Point(877, 239);
