@@ -1,4 +1,4 @@
-﻿using BTL_NET.Models;
+using BTL_NET.Models;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -17,6 +17,7 @@ namespace BTL_NET.form
     public partial class FrmMain : Form
     {
         private Users Nguoidung;
+        internal Users TaiKhoanHienTai => Nguoidung;
         private FrmDangnhap frmDangnhap;
         private Form currentForm;
         private void OpenChildForm(Form childForm)
@@ -140,7 +141,7 @@ namespace BTL_NET.form
 
         private void btnLopHocLichHoc_Click(object sender, EventArgs e)
         {
-            OpenChildForm(new BTL_NET.form.FrmLichhoc());
+            OpenChildForm(new BTL_NET.form.FrmLophoc());
         }
 
         private void btnThuHocPhi_Click(object sender, EventArgs e)
