@@ -55,7 +55,7 @@
             this.label2 = new System.Windows.Forms.Label();
             this.txtMahocphi = new System.Windows.Forms.TextBox();
             this.label10 = new System.Windows.Forms.Label();
-            this.label7 = new System.Windows.Forms.Label();
+            //this.label7 = new System.Windows.Forms.Label();
             this.panel1.SuspendLayout();
             this.grpDanhsach.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgridMuchocphi)).BeginInit();
