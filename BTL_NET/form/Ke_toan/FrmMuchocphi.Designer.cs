@@ -389,12 +389,12 @@
             // 
             // label7
             // 
-            this.label7.AutoSize = true;
-            this.label7.Location = new System.Drawing.Point(29, 87);
-            this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(86, 23);
-            this.label7.TabIndex = 52;
-            this.label7.Text = "Khóa học:";
+            //this.label7.AutoSize = true;
+            //this.label7.Location = new System.Drawing.Point(29, 87);
+            //this.label7.Name = "label7";
+            //this.label7.Size = new System.Drawing.Size(86, 23);
+            //this.label7.TabIndex = 52;
+            //this.label7.Text = "Khóa học:";
             // 
             // FrmMuchocphi
             // 
