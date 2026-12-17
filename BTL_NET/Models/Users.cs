@@ -21,5 +21,6 @@ namespace BTL_NET.Models
         public int MaVaiTro { get; set; }
 
         public string TenVaiTro { get; set; }
+        public int? MaNV { get; set; }
     }
 }

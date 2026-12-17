@@ -21,11 +21,8 @@ namespace BTL_NET.Functions
             {
                 Function.Connect();
                 string query = @"
-                    select tk.MaTK, TenDangNhap, MatKhau, NgayTao, TrangThai, tk.MaVaiTro, vt.TenVaiTro, HoTen
-                    from TAI_KHOAN tk join VAI_TRO vt 
-                    on tk.MaVaiTro = vt.MaVaiTro 
-                    left join NHAN_VIEN nv 
-                    on tk.MaTK=nv.MaTK
+                    select tk.MaTK, TenDangNhap, MatKhau, NgayTao, TrangThai, tk.MaVaiTro, vt.TenVaiTro, HoTen from TAI_KHOAN tk join VAI_TRO vt on tk.MaVaiTro = vt.MaVaiTro 
+                    left join NHAN_VIEN nv on tk.MaTK=nv.MaTK
                     where tk.TenDangNhap = @TenDangNhap";
 
                 using (SqlCommand cmd = new SqlCommand(query, Function.Conn))

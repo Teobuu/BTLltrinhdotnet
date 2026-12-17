@@ -22,10 +22,20 @@ namespace BTL_NET.form
         private Form currentForm;
         private void OpenChildForm(Form childForm)
         {
+            if (childForm == null || childForm.IsDisposed)
+                return;
+
             if (currentForm != null)
             {
-                currentForm.Close();
-                currentForm.Dispose();
+                pnlContent.Controls.Remove(currentForm);
+
+                if (!currentForm.IsDisposed)
+                {
+                    currentForm.Close();
+                    currentForm.Dispose();
+                }
+
+                currentForm = null;
             }
 
             currentForm = childForm;
@@ -52,18 +62,7 @@ namespace BTL_NET.form
             frmDangnhap = loginForm;
         }
 
-        private void FrmMain_Load(object sender, EventArgs e)
-        {
-            this.WindowState = FormWindowState.Maximized;
-            if (Nguoidung == null)
-                return;
-
-            lblTennguoidung.Text = Nguoidung.HoTen + "!";
-            lblTenvaitro.Text = Nguoidung.TenVaiTro;
-            ApplyPermissions();
-            OpenChildForm(new FrmTrangchu(Nguoidung));  // Mở mặc định trang chủ sau khi đăng nhập
-            ActiveMenu(btnMain);
-        }
+ 
 
         private void ApplyPermissions()    // Phân quyền hiển thị Menu theo vai trò
         {
@@ -74,14 +73,15 @@ namespace BTL_NET.form
             // Phân quyền cấp 1 theo chức năng
             btnQuanlyTK.Visible = PermissionManager.IsAdmin(Nguoidung);
             btnNhanvien.Visible = PermissionManager.IsAdmin(Nguoidung);
+
             btnHocvien.Visible = PermissionManager.IsNhanvienTS(Nguoidung) || PermissionManager.IsAdmin(Nguoidung);
-            btnKhoahoc.Visible = PermissionManager.IsAdmin(Nguoidung) || PermissionManager.IsGiangvien(Nguoidung) || PermissionManager.IsNhanvienTS(Nguoidung);
+            btnKhoahoc.Visible =PermissionManager.IsAdmin(Nguoidung) || PermissionManager.IsGiangvien(Nguoidung)|| PermissionManager.IsNhanvienTS(Nguoidung);
             btnLichhoc.Visible = PermissionManager.IsAdmin(Nguoidung) || PermissionManager.IsGiangvien(Nguoidung) || PermissionManager.IsNhanvienTS(Nguoidung);
             btnDangkyDuyet.Visible = PermissionManager.IsNhanvienTS(Nguoidung) || PermissionManager.IsAdmin(Nguoidung);
-            btnHocphi.Visible = PermissionManager.IsKeToan(Nguoidung) || PermissionManager.IsAdmin(Nguoidung);
+            btnHocphi.Visible =  PermissionManager.IsKeToan(Nguoidung) || PermissionManager.IsAdmin(Nguoidung);
             btnThuhocphi.Visible = PermissionManager.IsKeToan(Nguoidung) || PermissionManager.IsAdmin(Nguoidung);
-            btnDiemdanh.Visible = PermissionManager.IsGiangvien(Nguoidung) || PermissionManager.IsAdmin(Nguoidung);
-            btnLophoc.Visible = PermissionManager.IsAdmin(Nguoidung) || PermissionManager.IsGiangvien(Nguoidung) || PermissionManager.IsNhanvienTS(Nguoidung);
+            btnDiemdanh.Visible =PermissionManager.IsGiangvien(Nguoidung) || PermissionManager.IsAdmin(Nguoidung);
+            btnLophoc.Visible = PermissionManager.IsAdmin(Nguoidung)|| PermissionManager.IsGiangvien(Nguoidung) || PermissionManager.IsNhanvienTS(Nguoidung);
 
             lblBaocao.Visible = PermissionManager.IsAdmin(Nguoidung);
             lblKetoan.Visible = PermissionManager.IsAdmin(Nguoidung);
@@ -89,6 +89,19 @@ namespace BTL_NET.form
             lblDanhmuc.Visible = PermissionManager.IsAdmin(Nguoidung);
             lblGiangvien.Visible = PermissionManager.IsAdmin(Nguoidung);
 
+        }
+        private void FrmMain_Load(object sender, EventArgs e)
+        {
+            this.WindowState = FormWindowState.Maximized;
+            if (Nguoidung == null)
+                return;
+
+            lblTennguoidung.Text = Nguoidung.HoTen + "!";
+            lblTenvaitro.Text = Nguoidung.TenVaiTro;
+            ApplyPermissions();
+            FrmTrangchu frm = new FrmTrangchu(Nguoidung, OpenChildForm);
+            OpenChildForm(frm);  // Mở mặc định trang chủ sau khi đăng nhập
+            ActiveMenu(btnMain);
         }
 
         private void lblHeaderTitle_Click(object sender, EventArgs e)
@@ -122,7 +135,7 @@ namespace BTL_NET.form
 
         private void button7_Click(object sender, EventArgs e)
         {
-            OpenChildForm(new BTL_NET.form.FrmThongkebaocao());
+            OpenChildForm(new BTL_NET.form.FrmThongkebaocao(Nguoidung));
             ActiveMenu(btnThongke);
         }
 
@@ -133,18 +146,19 @@ namespace BTL_NET.form
 
         private void pictureBox1_Click(object sender, EventArgs e)
         {
-            OpenChildForm(new FrmTrangchu(Nguoidung));
+            FrmTrangchu frm = new FrmTrangchu(Nguoidung, OpenChildForm);
+            OpenChildForm(frm);
         }
 
         private void button4_Click(object sender, EventArgs e)
         {
-            OpenChildForm(new BTL_NET.form.FrmHocvien());
+            OpenChildForm(new BTL_NET.form.FrmHocvien(Nguoidung));
             ActiveMenu(btnHocvien);
         }
 
         private void btnLopHocLichHoc_Click(object sender, EventArgs e)
         {
-            OpenChildForm(new BTL_NET.form.FrmLichhoc());
+            OpenChildForm(new FrmLichhoc(Nguoidung));
             ActiveMenu(btnLichhoc);
         }
 
@@ -204,7 +218,7 @@ namespace BTL_NET.form
 
         private void btnKhoaHocHocPhi_Click(object sender, EventArgs e)
         {
-            OpenChildForm(new BTL_NET.form.FrmKhoahoc());
+            OpenChildForm(new FrmKhoahoc(Nguoidung));
             ActiveMenu(btnKhoahoc);
         }
 
@@ -233,7 +247,8 @@ namespace BTL_NET.form
 
         private void btnMain_Click(object sender, EventArgs e)
         {
-            OpenChildForm(new FrmTrangchu(Nguoidung));
+            FrmTrangchu frm = new FrmTrangchu(Nguoidung, OpenChildForm);
+            OpenChildForm(frm);
             ActiveMenu(btnMain);
         }
 
@@ -245,8 +260,9 @@ namespace BTL_NET.form
 
         private void btnDiemdanh_Click(object sender, EventArgs e)
         {
-            OpenChildForm(new BTL_NET.form.FrmLichhoc());
-            
+            OpenChildForm(new BTL_NET.form.Giang_vien.FrmDiemdanhvabaocao());
+            ActiveMenu(btnDiemdanh);
+
         }
 
         private void button1_Click_1(object sender, EventArgs e)
@@ -262,6 +278,7 @@ namespace BTL_NET.form
 
         private void btnLophoc_Click(object sender, EventArgs e)
         {
+            OpenChildForm(new FrmLophoc(Nguoidung));
             ActiveMenu(btnLophoc);
         }
     }

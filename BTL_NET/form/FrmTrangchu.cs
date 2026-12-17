@@ -1,4 +1,6 @@
-﻿using BTL_NET.Models;
+﻿using BTL_NET.form.Giang_vien;
+using BTL_NET.form.NVTS;
+using BTL_NET.Models;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -21,11 +23,14 @@ namespace BTL_NET.form
         public FrmTrangchu()
         {
             InitializeComponent();
-    
+
         }
-        public FrmTrangchu(Users user) : this()
+        // Nhận phương thức mở Form từ FrmMain
+        public Action<Form> OpenForm { get; set; }
+        public FrmTrangchu(Users user, Action<Form> openForm) : this()
         {
             Nguoidung = user;
+            OpenForm = openForm;
         }
 
 
@@ -43,19 +48,19 @@ namespace BTL_NET.form
             if (Nguoidung == null)
                 return;
 
-            btnMain.Visible = true;
             // Phân quyền cấp 1 theo chức năng
-            btnQLTK.Visible = PermissionManager.IsAdmin(Nguoidung);
-            btnNV.Visible = PermissionManager.IsAdmin(Nguoidung);
-            btnHV.Visible = PermissionManager.IsNhanvienTS(Nguoidung) || PermissionManager.IsAdmin(Nguoidung);
-            btnKH.Visible = PermissionManager.IsAdmin(Nguoidung) || PermissionManager.IsGiangvien(Nguoidung) || PermissionManager.IsNhanvienTS(Nguoidung);
-            btnLH.Visible = PermissionManager.IsAdmin(Nguoidung) || PermissionManager.IsGiangvien(Nguoidung) || PermissionManager.IsNhanvienTS(Nguoidung);
-            btnQLTS.Visible = PermissionManager.IsNhanvienTS(Nguoidung) || PermissionManager.IsAdmin(Nguoidung);
-            btnHP.Visible = PermissionManager.IsKeToan(Nguoidung) || PermissionManager.IsAdmin(Nguoidung);
-            btnTHP.Visible = PermissionManager.IsKeToan(Nguoidung) || PermissionManager.IsAdmin(Nguoidung);
-            btnMHP.Visible = PermissionManager.IsKeToan(Nguoidung) || PermissionManager.IsAdmin(Nguoidung);
-            btnDD.Visible = PermissionManager.IsGiangvien(Nguoidung) || PermissionManager.IsAdmin(Nguoidung);
-            
+            btnQLTaiKhoan.Visible = PermissionManager.IsAdmin(Nguoidung);
+            btnNhanVien.Visible = PermissionManager.IsAdmin(Nguoidung);
+
+            btnHocVien.Visible = PermissionManager.IsNhanvienTS(Nguoidung) || PermissionManager.IsAdmin(Nguoidung);
+            btnKhoaHoc.Visible = PermissionManager.IsAdmin(Nguoidung) || PermissionManager.IsGiangvien(Nguoidung) || PermissionManager.IsNhanvienTS(Nguoidung);
+            btnLichHoc.Visible = PermissionManager.IsAdmin(Nguoidung) || PermissionManager.IsGiangvien(Nguoidung) || PermissionManager.IsNhanvienTS(Nguoidung);
+            btnQLTuyenSinh.Visible = PermissionManager.IsNhanvienTS(Nguoidung) || PermissionManager.IsAdmin(Nguoidung);
+            btnMucHocPhi.Visible = PermissionManager.IsKeToan(Nguoidung) || PermissionManager.IsAdmin(Nguoidung);
+            btnThuHocPhi.Visible = PermissionManager.IsKeToan(Nguoidung) || PermissionManager.IsAdmin(Nguoidung);
+            btnDiemDanh.Visible = PermissionManager.IsGiangvien(Nguoidung) || PermissionManager.IsAdmin(Nguoidung);
+            btnLopHoc.Visible = PermissionManager.IsAdmin(Nguoidung) || PermissionManager.IsGiangvien(Nguoidung) || PermissionManager.IsNhanvienTS(Nguoidung);
+
 
         }
 
@@ -81,12 +86,59 @@ namespace BTL_NET.form
 
         private void button9_Click(object sender, EventArgs e)
         {
-
+            OpenForm?.Invoke(new BTL_NET.form.Giang_vien.FrmDiemdanhvabaocao());
         }
 
         private void button1_Click_1(object sender, EventArgs e)
         {
+            OpenForm?.Invoke(new BTL_NET.form.Danh_muc.FrmNhanvien());
+        }
 
+        private void btnLH_Click(object sender, EventArgs e)
+        {
+            OpenForm?.Invoke(new FrmLophoc());
+        }
+
+        private void btnHocVien_Click(object sender, EventArgs e)
+        {
+            OpenForm?.Invoke(new FrmHocvien(Nguoidung));
+        }
+
+        private void btnThuHocPhi_Click(object sender, EventArgs e)
+        {
+            OpenForm?.Invoke(new BTL_NET.form.Ke_toan.FrmThuhocphi());
+        }
+
+        private void btnQLTuyenSinh_Click(object sender, EventArgs e)
+        {
+            OpenForm?.Invoke(new BTL_NET.form.NVTS.FrmQuanlytuyensinh(Nguoidung));
+        }
+
+        private void btnKhoaHoc_Click(object sender, EventArgs e)
+        {
+            OpenForm?.Invoke(new BTL_NET.form.FrmKhoahoc(Nguoidung));
+        }
+
+        private void btnMucHocPhi_Click(object sender, EventArgs e)
+        {
+            OpenForm?.Invoke(new BTL_NET.form.Ke_toan.FrmMuchocphi());
+        }
+
+        private void btnQLTaiKhoan_Click(object sender, EventArgs e)
+        {
+            OpenForm?.Invoke(new BTL_NET.form.FrmQuanlyvaPhanquyen());
+        }
+
+        private void btnLichHoc_Click(object sender, EventArgs e)
+        {
+            OpenForm?.Invoke(new BTL_NET.form.FrmLichhoc());
+        }
+
+        private void btnThongKe_Click(object sender, EventArgs e)
+        {
+            OpenForm?.Invoke(new FrmThongkebaocao(Nguoidung));
         }
     }
 }
+    
+    

@@ -7,14 +7,48 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using BTL_NET.Models;
+using BTL_NET.Functions;
+using static BTL_NET.Models.Phanquyen;
 
 namespace BTL_NET.form.Danh_muc
 {
     public partial class FrmNhanvien : Form
     {
+        private Users Nguoidung;
+
         public FrmNhanvien()
         {
             InitializeComponent();
+        }
+
+        public FrmNhanvien(Users user) : this()
+        {
+            Nguoidung = user;
+        }
+        private void ApDungPhanQuyen()
+        {
+            bool coQuyenXem = FuncPhanquyen.CoQuyen(Nguoidung, DoiTuong.NhanVien, ThaoTac.Xem);
+            bool coQuyenThem = FuncPhanquyen.CoQuyen(Nguoidung, DoiTuong.NhanVien, ThaoTac.Them);
+            bool coQuyenSua = FuncPhanquyen.CoQuyen(Nguoidung, DoiTuong.NhanVien, ThaoTac.Sua);
+            bool coQuyenXoa = FuncPhanquyen.CoQuyen(Nguoidung, DoiTuong.NhanVien, ThaoTac.Xoa);
+
+            bool dangThem = !btnThem.Enabled && btnLuu.Enabled;
+            bool coBanGhi = !string.IsNullOrWhiteSpace(txtMaNV.Text);
+
+            btnThem.Enabled = !dangThem && coQuyenThem;
+            btnSua.Enabled = !dangThem && coBanGhi && coQuyenSua;
+            btnXoa.Enabled = !dangThem && coBanGhi && coQuyenXoa;
+
+            btnLuu.Enabled = dangThem && coQuyenThem;
+            btnBoqua.Enabled = dangThem;
+
+            txtTimkiem.Enabled = coQuyenXem;
+            cboLoc.Enabled = coQuyenXem;
+            btnTimkiem.Enabled = coQuyenXem;
+            btnLoc.Enabled = coQuyenXem;
+            btnLammoi.Enabled = coQuyenXem;
+            dgridNhanvien.Enabled = coQuyenXem;
         }
         DataTable tblNhanVien;
         private void load_data()
@@ -67,24 +101,35 @@ namespace BTL_NET.form.Danh_muc
 
         private void FrmNhanvien_Load(object sender, EventArgs e)
         {
+            // Kiểm tra quyền xem danh sách nhân viên
+            if (!FuncPhanquyen.KiemTraQuyen(Nguoidung, DoiTuong.NhanVien, ThaoTac.Xem))
+            {
+                MessageBox.Show("Bạn không có quyền truy cập chức năng quản lý nhân viên!",  "Thông báo",MessageBoxButtons.OK,MessageBoxIcon.Warning);
+                Close();
+                return;
+            }
+
             Function.Connect();
             txtMaNV.Enabled = false;
             txtTaikhoan.Enabled = false;
             txtTongsoNV.Enabled = false;
+
             btnLuu.Enabled = false;
             btnBoqua.Enabled = false;
+
             load_data();
+            ApDungPhanQuyen();
         }
 
         private void dgridNhanvien_Click(object sender, EventArgs e)
         {
-            if (btnThem.Enabled == false)
+            if (!btnThem.Enabled && btnLuu.Enabled)
             {
                 MessageBox.Show("Đang ở chế độ thêm mới!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 txtHoten.Focus();
                 return;
             }
-            if (tblNhanVien.Rows.Count == 0)
+            if (dgridNhanvien.Rows.Count == 0 || dgridNhanvien.CurrentRow == null)
             {
                 MessageBox.Show("Không có dữ liệu!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
@@ -105,32 +150,37 @@ namespace BTL_NET.form.Danh_muc
             txtTaikhoan.Text = KimThiLan.GetFielValues("select MaTK from Nhan_Vien where MaNV=" + txtMaNV.Text);
             maCV = KimThiLan.GetFielValues("select MaChucVu from Nhan_Vien where MaNV=" + txtMaNV.Text + "");
             cboChucvu.Text = KimThiLan.GetFielValues("select TenChucVu from Chuc_Vu where MaChucVu = " + maCV);
-            btnSua.Enabled = true;
-            btnXoa.Enabled = true;
-            btnBoqua.Enabled = true;
+            ApDungPhanQuyen();
         }
 
         private void btnThem_Click(object sender, EventArgs e)
         {
+            if (!FuncPhanquyen.KiemTraQuyen(Nguoidung, DoiTuong.NhanVien, ThaoTac.Them))
+                return;
             reset();
+
             btnThem.Enabled = false;
             btnSua.Enabled = false;
             btnXoa.Enabled = false;
             btnLuu.Enabled = true;
             btnBoqua.Enabled = true;
+
+            ApDungPhanQuyen();
             txtHoten.Focus();
         }
 
         private void btnSua_Click(object sender, EventArgs e)
         {
+            if (!FuncPhanquyen.KiemTraQuyen(Nguoidung, DoiTuong.NhanVien, ThaoTac.Sua))
+                return;
             if (txtMaNV.Text == "")
             {
                 MessageBox.Show("Bạn chưa chọn bản ghi nào!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
-            if (tblNhanVien.Rows.Count == 0)
+            if (dgridNhanvien.Rows.Count == 0 || dgridNhanvien.CurrentRow == null)
             {
-                MessageBox.Show("Không còn dữ liệu!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show("Không có dữ liệu!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
             if (txtHoten.Text.Trim() == "")
@@ -243,12 +293,14 @@ namespace BTL_NET.form.Danh_muc
             string sql = "update Nhan_Vien set HoTen=N'" + txtHoten.Text + "',GioiTinh=N'" + gt + "',NgaySinh='" + KimThiLan.ConvertDateTime(mskNgaysinh.Text) + "',SDT='" + mskSDT.Text + "',Email=N'" + txtEmail.Text + "',NgayVaoLam='" + KimThiLan.ConvertDateTime(mskNgayvaolam.Text) + "', DiaChi=N'" + txtDiachi.Text.Trim()+"',MaChucVu=" + cboChucvu.SelectedValue +" where MaNV=" + txtMaNV.Text+"";
             KimThiLan.Runsql(sql);
             load_data();
-            btnBoqua.Enabled = false;
             reset();
+            ApDungPhanQuyen();
         }
 
         private void btnXoa_Click(object sender, EventArgs e)
         {
+            if (!FuncPhanquyen.KiemTraQuyen(Nguoidung, DoiTuong.NhanVien, ThaoTac.Xoa))
+                return;
             if (txtMaNV.Text == "")
             {
                 MessageBox.Show("Bạn chưa chọn bản ghi nào!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -265,11 +317,14 @@ namespace BTL_NET.form.Danh_muc
                 KimThiLan.RunsqlDev(sql);
                 load_data();
                 reset();
+                ApDungPhanQuyen();
             }
         }
 
         private void btnLuu_Click(object sender, EventArgs e)
         {
+            if (!FuncPhanquyen.KiemTraQuyen(Nguoidung, DoiTuong.NhanVien, ThaoTac.Them))
+                return;
             if (txtHoten.Text.Trim() == "")
             {
                 MessageBox.Show("Chưa nhập họ tên nhân viên!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -381,20 +436,22 @@ namespace BTL_NET.form.Danh_muc
             load_data();
             reset();
             btnThem.Enabled = true;
-            btnSua.Enabled = true;
-            btnXoa.Enabled = true;
             btnLuu.Enabled = false;
             btnBoqua.Enabled = false;
+            ApDungPhanQuyen();
         }
 
         private void btnBoqua_Click(object sender, EventArgs e)
         {
+            if (!FuncPhanquyen.KiemTraQuyen(Nguoidung, DoiTuong.NhanVien, ThaoTac.Them))
+                return;
+
             reset();
             btnThem.Enabled = true;
-            btnSua.Enabled = true;
-            btnXoa.Enabled = true;
             btnLuu.Enabled = false;
             btnBoqua.Enabled = false;
+
+            ApDungPhanQuyen();
         }
         private void TimKiemvaLocDuLieu()
         {
@@ -422,21 +479,31 @@ namespace BTL_NET.form.Danh_muc
         }
         private void btnTimkiem_Click(object sender, EventArgs e)
         {
+            if (!FuncPhanquyen.KiemTraQuyen(Nguoidung, DoiTuong.NhanVien, ThaoTac.Xem))
+                return;
+
             TimKiemvaLocDuLieu();
             reset();
         }
 
         private void btnLoc_Click(object sender, EventArgs e)
         {
+            if (!FuncPhanquyen.KiemTraQuyen(Nguoidung, DoiTuong.NhanVien, ThaoTac.Xem))
+                return;
+
             TimKiemvaLocDuLieu();
             reset();
         }
 
         private void btnLammoi_Click(object sender, EventArgs e)
         {
+            if (!FuncPhanquyen.KiemTraQuyen(Nguoidung, DoiTuong.NhanVien, ThaoTac.Xem))
+                return;
+
             txtTimkiem.Text = "";
             load_data();
             reset();
+            ApDungPhanQuyen();
         }
 
         private void lblHeaderTitle_Click(object sender, EventArgs e)
@@ -450,6 +517,11 @@ namespace BTL_NET.form.Danh_muc
         }
 
         private void cboThongtinNV_Enter(object sender, EventArgs e)
+        {
+
+        }
+
+        private void dgridNhanvien_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
 
         }

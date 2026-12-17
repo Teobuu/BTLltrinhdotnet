@@ -7,15 +7,26 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using BTL_NET.Functions;
+using BTL_NET.Models;
+using static BTL_NET.Models.Phanquyen;
 
 namespace BTL_NET.form
 {
     public partial class FrmHocvien : Form
     {
-        public FrmHocvien()
+        private Users Nguoidung;
+
+        public FrmHocvien(Users user)
         {
             InitializeComponent();
+            Nguoidung = user;
         }
+        private void ApDungPhanQuyen()
+        {
+            FuncPhanquyen.ApDungQuyenCRUD(Nguoidung, DoiTuong.HocVien,btnThem,btnSua,btnXoa);
+        }
+
         DataTable tblHocvien;
         private void load_data()
         {
@@ -60,6 +71,12 @@ namespace BTL_NET.form
         private void FrmHocvien_Load(object sender, EventArgs e)
         {
             Function.Connect();
+            //Phân quyền CRUD cho các nút trên Form
+            if (!FuncPhanquyen.KiemTraQuyen(Nguoidung, DoiTuong.HocVien, ThaoTac.Xem))
+            {
+                return;
+            }
+
             txtMaHV.Enabled = false;
             txtTongsoHV.Enabled = false;
             btnLuu.Enabled = false;
@@ -67,6 +84,7 @@ namespace BTL_NET.form
             load_data();
             picAnh.SizeMode = PictureBoxSizeMode.StretchImage;
             picAnh.Image = KimThiLan.LayAnhHocVien("");
+            ApDungPhanQuyen();
         }
 
         private void dgridHocvien_CellContentClick(object sender, DataGridViewCellEventArgs e)
@@ -82,7 +100,7 @@ namespace BTL_NET.form
                 txtHoten.Focus();
                 return;
             }
-            if (tblHocvien.Rows.Count == 0)
+            if (dgridHocvien.Rows.Count == 0 || dgridHocvien.CurrentRow == null)
             {
                 MessageBox.Show("Không có dữ liệu!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
@@ -100,16 +118,18 @@ namespace BTL_NET.form
             anh = KimThiLan.GetFielValues("select AnhCaNhan from Hoc_Vien where MaHV=N'" + txtMaHV.Text + "'");
             picAnh.Image = KimThiLan.LayAnhHocVien(anh);
             btnBoqua.Enabled = true;
-            btnBoqua.Enabled = true;
         }
 
         private void btnSua_Click(object sender, EventArgs e)
         {
-            if (tblHocvien.Rows.Count == 0)
+            if (!FuncPhanquyen.KiemTraQuyen(Nguoidung, DoiTuong.HocVien, ThaoTac.Sua))
+                return;
+            if (dgridHocvien.Rows.Count == 0 || dgridHocvien.CurrentRow == null)
             {
-                MessageBox.Show("Không còn dữ liệu!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show("Không có dữ liệu!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
+
             if (txtMaHV.Text.Trim() == "")
             {
                 MessageBox.Show("Bạn chưa chọn bản ghi nào", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -177,16 +197,16 @@ namespace BTL_NET.form
         private void btnBoqua_Click(object sender, EventArgs e)
         {
             reset();
-            btnThem.Enabled = true;
-            btnXoa.Enabled = true;
-            btnSua.Enabled = true;
             btnLuu.Enabled = false;
             btnBoqua.Enabled = false;
             txtMaHV.Enabled = false;
+            ApDungPhanQuyen();
         }
 
         private void btnLuu_Click(object sender, EventArgs e)
         {
+            if (!FuncPhanquyen.KiemTraQuyen(Nguoidung, DoiTuong.HocVien, ThaoTac.Them))
+                return;
             if (txtHoten.Text.Trim() == "")
             {
                 MessageBox.Show("Bạn không được để trống họ tên học viên", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -243,31 +263,56 @@ namespace BTL_NET.form
             reset();
             btnLuu.Enabled = false;
             btnBoqua.Enabled = false;
-            btnThem.Enabled = true;
-            btnXoa.Enabled = true;
-            btnSua.Enabled = true;
+            // Khôi phục quyền theo vai trò
+            ApDungPhanQuyen();
         }
+
 
         private void btnXoa_Click(object sender, EventArgs e)
         {
+            // 1. Kiểm tra quyền xóa
+            if (!FuncPhanquyen.KiemTraQuyen(Nguoidung, DoiTuong.HocVien, ThaoTac.Xoa))
+                return;
+
+            // 2. Kiểm tra dữ liệu
             if (tblHocvien.Rows.Count == 0)
             {
                 MessageBox.Show("Không còn dữ liệu!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
-            if (txtMaHV.Text == "")
+
+            if (txtMaHV.Text.Trim() == "")
             {
-                MessageBox.Show("Bạn chưa chọn bản ghi nào", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show("Bạn chưa chọn bản ghi nào", "Thông báo",MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
-            if (MessageBox.Show("Bạn có muốn xóa bản ghi không?", "Thông báo", MessageBoxButtons.OKCancel, MessageBoxIcon.Question) == DialogResult.OK)
+
+            // 3. Kiểm tra học viên đã có phiếu đăng ký chưa
+            string maHV = txtMaHV.Text.Trim();
+            string sqlKiemTra = "select count(*) from Phieu_Dang_Ky where MaHV = " + maHV;
+
+            DataTable dt = KimThiLan.GetDataToTable(sqlKiemTra);
+
+            if (Convert.ToInt32(dt.Rows[0][0]) > 0)
             {
-                string sql = "delete Hoc_Vien where MaHV = N'" + txtMaHV.Text + "'";
-                KimThiLan.RunsqlDev(sql);
+                MessageBox.Show("Không thể xóa học viên này vì đã phát sinh phiếu đăng ký" + "\n Hệ thống cần bảo toàn dữ liệu đăng ký", "Không thể xóa",  MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            // 4. Xác nhận xóa
+            if (MessageBox.Show("Bạn có chắc chắn muốn xóa học viên này không?","Xác nhận xóa", MessageBoxButtons.OKCancel, MessageBoxIcon.Question) == DialogResult.OK)
+            {
+                string sqlXoa = "delete from Hoc_Vien where MaHV = " + maHV;
+
+                KimThiLan.RunsqlDev(sqlXoa);
+
+                MessageBox.Show("Xóa học viên thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
                 load_data();
                 reset();
             }
         }
+
         private void TimKiemvaLocDuLieu()
         {
             string tukhoa = txtTimkiem.Text.Trim();
@@ -297,18 +342,24 @@ namespace BTL_NET.form
         }
         private void btnTimkiem_Click(object sender, EventArgs e)
         {
+            if (!FuncPhanquyen.KiemTraQuyen(Nguoidung, DoiTuong.HocVien, ThaoTac.Xem))
+                return;
             TimKiemvaLocDuLieu();
             reset();
         }
 
         private void btnLoc_Click(object sender, EventArgs e)
         {
+            if (!FuncPhanquyen.KiemTraQuyen(Nguoidung, DoiTuong.HocVien, ThaoTac.Xem))
+                return;
             TimKiemvaLocDuLieu();
             reset();
         }
 
         private void btnLammoi_Click(object sender, EventArgs e)
         {
+            if (!FuncPhanquyen.KiemTraQuyen(Nguoidung, DoiTuong.HocVien, ThaoTac.Xem))
+                return;
             txtTimkiem.Text = "";
             cboLoc.SelectedIndex = -1;
             load_data();
@@ -317,6 +368,8 @@ namespace BTL_NET.form
 
         private void btnThem_Click(object sender, EventArgs e)
         {
+            if (!FuncPhanquyen.KiemTraQuyen(Nguoidung, DoiTuong.HocVien, ThaoTac.Them))
+                return;
             reset();
             btnBoqua.Enabled = true;
             btnLuu.Enabled = true;

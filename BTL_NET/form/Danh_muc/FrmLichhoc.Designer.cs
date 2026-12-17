@@ -28,6 +28,9 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle5 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle6 = new System.Windows.Forms.DataGridViewCellStyle();
             this.lblHeaderTitle = new System.Windows.Forms.Label();
             this.panel1 = new System.Windows.Forms.Panel();
             this.label3 = new System.Windows.Forms.Label();
@@ -77,19 +80,19 @@
             // 
             this.lblHeaderTitle.AutoSize = true;
             this.lblHeaderTitle.Font = new System.Drawing.Font("Segoe UI", 19.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblHeaderTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(44)))), ((int)(((byte)(74)))));
-            this.lblHeaderTitle.Location = new System.Drawing.Point(6, 0);
+            this.lblHeaderTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(41)))), ((int)(((byte)(77)))));
+            this.lblHeaderTitle.Location = new System.Drawing.Point(2, 5);
             this.lblHeaderTitle.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblHeaderTitle.Name = "lblHeaderTitle";
-            this.lblHeaderTitle.Size = new System.Drawing.Size(324, 45);
+            this.lblHeaderTitle.Size = new System.Drawing.Size(517, 45);
             this.lblHeaderTitle.TabIndex = 52;
-            this.lblHeaderTitle.Text = "QUẢN LÝ LỊCH HỌC";
+            this.lblHeaderTitle.Text = "QUẢN LÝ DANH MỤC LỊCH HỌC";
             // 
             // panel1
             // 
             this.panel1.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.panel1.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.panel1.BackColor = System.Drawing.Color.White;
             this.panel1.Controls.Add(this.label3);
             this.panel1.Controls.Add(this.cboLocca);
             this.panel1.Controls.Add(this.label1);
@@ -97,56 +100,49 @@
             this.panel1.Controls.Add(this.cboLoclop);
             this.panel1.Controls.Add(this.btnLammoi);
             this.panel1.Controls.Add(this.label11);
-            this.panel1.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.panel1.Location = new System.Drawing.Point(7, 49);
+            this.panel1.Location = new System.Drawing.Point(1, 53);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(2031, 68);
+            this.panel1.Size = new System.Drawing.Size(1700, 72);
             this.panel1.TabIndex = 53;
             // 
             // label3
             // 
-            this.label3.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
             this.label3.AutoSize = true;
             this.label3.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label3.Location = new System.Drawing.Point(883, 21);
+            this.label3.Location = new System.Drawing.Point(650, 23);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(72, 23);
+            this.label3.Size = new System.Drawing.Size(67, 23);
             this.label3.TabIndex = 59;
-            this.label3.Text = "Ca học: ";
+            this.label3.Text = "Ca học:";
             // 
             // cboLocca
             // 
             this.cboLocca.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(254)))), ((int)(((byte)(243)))), ((int)(((byte)(199)))));
             this.cboLocca.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cboLocca.Font = new System.Drawing.Font("Segoe UI", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.cboLocca.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cboLocca.FormattingEnabled = true;
-            this.cboLocca.Location = new System.Drawing.Point(961, 13);
+            this.cboLocca.Location = new System.Drawing.Point(725, 20);
             this.cboLocca.Name = "cboLocca";
-            this.cboLocca.Size = new System.Drawing.Size(161, 33);
+            this.cboLocca.Size = new System.Drawing.Size(161, 31);
             this.cboLocca.TabIndex = 58;
             this.cboLocca.SelectedIndexChanged += new System.EventHandler(this.cboLocca_SelectedIndexChanged);
             // 
             // label1
             // 
-            this.label1.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.Location = new System.Drawing.Point(40, 16);
+            this.label1.Location = new System.Drawing.Point(13, 23);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(79, 23);
+            this.label1.Size = new System.Drawing.Size(83, 23);
             this.label1.TabIndex = 57;
-            this.label1.Text = "Tìm kiếm";
+            this.label1.Text = "Tìm kiếm:";
             // 
             // txtTimkiem
             // 
-            this.txtTimkiem.Font = new System.Drawing.Font("Segoe UI", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtTimkiem.Location = new System.Drawing.Point(179, 16);
+            this.txtTimkiem.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtTimkiem.Location = new System.Drawing.Point(105, 20);
             this.txtTimkiem.Name = "txtTimkiem";
-            this.txtTimkiem.Size = new System.Drawing.Size(218, 31);
+            this.txtTimkiem.Size = new System.Drawing.Size(250, 30);
             this.txtTimkiem.TabIndex = 56;
             this.txtTimkiem.TextChanged += new System.EventHandler(this.txtTimkiem_TextChanged);
             // 
@@ -154,20 +150,20 @@
             // 
             this.cboLoclop.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(254)))), ((int)(((byte)(243)))), ((int)(((byte)(199)))));
             this.cboLoclop.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cboLoclop.Font = new System.Drawing.Font("Segoe UI", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.cboLoclop.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cboLoclop.FormattingEnabled = true;
-            this.cboLoclop.Location = new System.Drawing.Point(614, 16);
+            this.cboLoclop.Location = new System.Drawing.Point(450, 20);
             this.cboLoclop.Name = "cboLoclop";
-            this.cboLoclop.Size = new System.Drawing.Size(161, 33);
+            this.cboLoclop.Size = new System.Drawing.Size(180, 31);
             this.cboLoclop.TabIndex = 55;
             this.cboLoclop.SelectedIndexChanged += new System.EventHandler(this.cboLoclop_SelectedIndexChanged);
             // 
             // btnLammoi
             // 
             this.btnLammoi.BackColor = System.Drawing.Color.DarkOrange;
-            this.btnLammoi.Font = new System.Drawing.Font("Segoe UI Semibold", 10.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnLammoi.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnLammoi.ForeColor = System.Drawing.Color.White;
-            this.btnLammoi.Location = new System.Drawing.Point(1211, 7);
+            this.btnLammoi.Location = new System.Drawing.Point(905, 13);
             this.btnLammoi.Name = "btnLammoi";
             this.btnLammoi.Size = new System.Drawing.Size(101, 42);
             this.btnLammoi.TabIndex = 50;
@@ -177,12 +173,9 @@
             // 
             // label11
             // 
-            this.label11.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
             this.label11.AutoSize = true;
             this.label11.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label11.Location = new System.Drawing.Point(536, 21);
+            this.label11.Location = new System.Drawing.Point(369, 23);
             this.label11.Name = "label11";
             this.label11.Size = new System.Drawing.Size(75, 23);
             this.label11.TabIndex = 43;
@@ -190,31 +183,61 @@
             // 
             // GrbDSHV
             // 
+            this.GrbDSHV.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left)));
+            this.GrbDSHV.BackColor = System.Drawing.Color.White;
             this.GrbDSHV.Controls.Add(this.dgridLichhoc);
-            this.GrbDSHV.Font = new System.Drawing.Font("Segoe UI Semibold", 13.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.GrbDSHV.Location = new System.Drawing.Point(12, 129);
+            this.GrbDSHV.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.GrbDSHV.Location = new System.Drawing.Point(10, 140);
             this.GrbDSHV.Name = "GrbDSHV";
-            this.GrbDSHV.Size = new System.Drawing.Size(921, 439);
+            this.GrbDSHV.Size = new System.Drawing.Size(921, 445);
             this.GrbDSHV.TabIndex = 54;
             this.GrbDSHV.TabStop = false;
-            this.GrbDSHV.Text = "Danh sách lịch học";
+            this.GrbDSHV.Text = "DANH SÁCH LỊCH HỌC";
             // 
             // dgridLichhoc
             // 
+            this.dgridLichhoc.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.dgridLichhoc.BackgroundColor = System.Drawing.SystemColors.ButtonFace;
+            dataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle4.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(44)))), ((int)(((byte)(74)))));
+            dataGridViewCellStyle4.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle4.ForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle4.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(44)))), ((int)(((byte)(74)))));
+            dataGridViewCellStyle4.SelectionForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle4.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgridLichhoc.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle4;
             this.dgridLichhoc.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgridLichhoc.Location = new System.Drawing.Point(14, 45);
+            this.dgridLichhoc.EnableHeadersVisualStyles = false;
+            this.dgridLichhoc.Location = new System.Drawing.Point(14, 29);
             this.dgridLichhoc.Name = "dgridLichhoc";
+            dataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle5.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(44)))), ((int)(((byte)(74)))));
+            dataGridViewCellStyle5.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle5.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle5.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle5.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle5.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgridLichhoc.RowHeadersDefaultCellStyle = dataGridViewCellStyle5;
+            this.dgridLichhoc.RowHeadersVisible = false;
             this.dgridLichhoc.RowHeadersWidth = 51;
+            dataGridViewCellStyle6.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(238)))), ((int)(((byte)(255)))));
+            dataGridViewCellStyle6.SelectionForeColor = System.Drawing.Color.Black;
+            this.dgridLichhoc.RowsDefaultCellStyle = dataGridViewCellStyle6;
             this.dgridLichhoc.RowTemplate.Height = 24;
-            this.dgridLichhoc.Size = new System.Drawing.Size(888, 377);
+            this.dgridLichhoc.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.dgridLichhoc.Size = new System.Drawing.Size(893, 402);
             this.dgridLichhoc.TabIndex = 0;
             this.dgridLichhoc.SelectionChanged += new System.EventHandler(this.dgridLichhoc_SelectionChanged);
             // 
             // cboThongtinHV
             // 
-            this.cboThongtinHV.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.cboThongtinHV.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.cboThongtinHV.BackColor = System.Drawing.Color.Transparent;
+            this.cboThongtinHV.BackColor = System.Drawing.Color.White;
             this.cboThongtinHV.Controls.Add(this.groupBox1);
             this.cboThongtinHV.Controls.Add(this.dtpNgayhoc);
             this.cboThongtinHV.Controls.Add(this.label16);
@@ -236,13 +259,13 @@
             this.cboThongtinHV.Controls.Add(this.label13);
             this.cboThongtinHV.Controls.Add(this.txtMalichhoc);
             this.cboThongtinHV.Controls.Add(this.label10);
-            this.cboThongtinHV.Font = new System.Drawing.Font("Segoe UI Semibold", 13.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.cboThongtinHV.Location = new System.Drawing.Point(939, 123);
+            this.cboThongtinHV.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.cboThongtinHV.Location = new System.Drawing.Point(937, 140);
             this.cboThongtinHV.Name = "cboThongtinHV";
-            this.cboThongtinHV.Size = new System.Drawing.Size(820, 445);
+            this.cboThongtinHV.Size = new System.Drawing.Size(764, 445);
             this.cboThongtinHV.TabIndex = 55;
             this.cboThongtinHV.TabStop = false;
-            this.cboThongtinHV.Text = "Thông tin lịch học";
+            this.cboThongtinHV.Text = "THÔNG TIN LỊCH HỌC";
             // 
             // groupBox1
             // 
@@ -250,9 +273,10 @@
             this.groupBox1.Controls.Add(this.rdoCasang);
             this.groupBox1.Controls.Add(this.rdoCachieu);
             this.groupBox1.Controls.Add(this.rdoCatoi);
+            this.groupBox1.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.groupBox1.Location = new System.Drawing.Point(125, 268);
             this.groupBox1.Name = "groupBox1";
-            this.groupBox1.Size = new System.Drawing.Size(651, 68);
+            this.groupBox1.Size = new System.Drawing.Size(630, 68);
             this.groupBox1.TabIndex = 67;
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "Ca học";
@@ -260,19 +284,19 @@
             // label9
             // 
             this.label9.AutoSize = true;
-            this.label9.Font = new System.Drawing.Font("Segoe UI", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label9.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label9.Location = new System.Drawing.Point(8, 18);
             this.label9.Name = "label9";
-            this.label9.Size = new System.Drawing.Size(0, 25);
+            this.label9.Size = new System.Drawing.Size(0, 23);
             this.label9.TabIndex = 53;
             // 
             // rdoCasang
             // 
             this.rdoCasang.AutoSize = true;
-            this.rdoCasang.Font = new System.Drawing.Font("Segoe UI", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.rdoCasang.Location = new System.Drawing.Point(106, 20);
+            this.rdoCasang.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.rdoCasang.Location = new System.Drawing.Point(40, 24);
             this.rdoCasang.Name = "rdoCasang";
-            this.rdoCasang.Size = new System.Drawing.Size(145, 29);
+            this.rdoCasang.Size = new System.Drawing.Size(138, 27);
             this.rdoCasang.TabIndex = 51;
             this.rdoCasang.TabStop = true;
             this.rdoCasang.Text = "Sáng (8h-10h)";
@@ -281,10 +305,10 @@
             // rdoCachieu
             // 
             this.rdoCachieu.AutoSize = true;
-            this.rdoCachieu.Font = new System.Drawing.Font("Segoe UI", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.rdoCachieu.Location = new System.Drawing.Point(277, 18);
+            this.rdoCachieu.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.rdoCachieu.Location = new System.Drawing.Point(235, 24);
             this.rdoCachieu.Name = "rdoCachieu";
-            this.rdoCachieu.Size = new System.Drawing.Size(159, 29);
+            this.rdoCachieu.Size = new System.Drawing.Size(153, 27);
             this.rdoCachieu.TabIndex = 50;
             this.rdoCachieu.TabStop = true;
             this.rdoCachieu.Text = "Chiều (15h-17h)";
@@ -293,10 +317,10 @@
             // rdoCatoi
             // 
             this.rdoCatoi.AutoSize = true;
-            this.rdoCatoi.Font = new System.Drawing.Font("Segoe UI", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.rdoCatoi.Location = new System.Drawing.Point(472, 20);
+            this.rdoCatoi.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.rdoCatoi.Location = new System.Drawing.Point(440, 24);
             this.rdoCatoi.Name = "rdoCatoi";
-            this.rdoCatoi.Size = new System.Drawing.Size(139, 29);
+            this.rdoCatoi.Size = new System.Drawing.Size(132, 27);
             this.rdoCatoi.TabIndex = 49;
             this.rdoCatoi.TabStop = true;
             this.rdoCatoi.Text = "Tối (19h-21h)";
@@ -304,105 +328,105 @@
             // 
             // dtpNgayhoc
             // 
-            this.dtpNgayhoc.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dtpNgayhoc.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.dtpNgayhoc.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
             this.dtpNgayhoc.Location = new System.Drawing.Point(214, 228);
             this.dtpNgayhoc.Name = "dtpNgayhoc";
-            this.dtpNgayhoc.Size = new System.Drawing.Size(162, 34);
+            this.dtpNgayhoc.Size = new System.Drawing.Size(162, 30);
             this.dtpNgayhoc.TabIndex = 66;
             // 
             // label16
             // 
             this.label16.AutoSize = true;
-            this.label16.Font = new System.Drawing.Font("Segoe UI", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label16.Location = new System.Drawing.Point(443, 236);
+            this.label16.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label16.Location = new System.Drawing.Point(443, 234);
             this.label16.Name = "label16";
-            this.label16.Size = new System.Drawing.Size(75, 25);
+            this.label16.Size = new System.Drawing.Size(70, 23);
             this.label16.TabIndex = 65;
             this.label16.Text = "Buổi số:";
             // 
             // nudBuoiso
             // 
-            this.nudBuoiso.Font = new System.Drawing.Font("Segoe UI", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.nudBuoiso.Location = new System.Drawing.Point(544, 231);
+            this.nudBuoiso.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.nudBuoiso.Location = new System.Drawing.Point(544, 230);
             this.nudBuoiso.Name = "nudBuoiso";
-            this.nudBuoiso.Size = new System.Drawing.Size(99, 31);
+            this.nudBuoiso.Size = new System.Drawing.Size(99, 30);
             this.nudBuoiso.TabIndex = 63;
             // 
             // label8
             // 
             this.label8.AutoSize = true;
-            this.label8.Font = new System.Drawing.Font("Segoe UI", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label8.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label8.Location = new System.Drawing.Point(559, 231);
             this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(0, 25);
+            this.label8.Size = new System.Drawing.Size(0, 23);
             this.label8.TabIndex = 62;
             // 
             // cboPhonghoc
             // 
             this.cboPhonghoc.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(254)))), ((int)(((byte)(243)))), ((int)(((byte)(199)))));
             this.cboPhonghoc.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cboPhonghoc.Font = new System.Drawing.Font("Segoe UI", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.cboPhonghoc.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cboPhonghoc.FormattingEnabled = true;
-            this.cboPhonghoc.Location = new System.Drawing.Point(279, 349);
+            this.cboPhonghoc.Location = new System.Drawing.Point(214, 349);
             this.cboPhonghoc.Name = "cboPhonghoc";
-            this.cboPhonghoc.Size = new System.Drawing.Size(302, 33);
+            this.cboPhonghoc.Size = new System.Drawing.Size(302, 31);
             this.cboPhonghoc.TabIndex = 61;
             // 
             // txtThoigian
             // 
-            this.txtThoigian.Font = new System.Drawing.Font("Segoe UI", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtThoigian.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtThoigian.Location = new System.Drawing.Point(214, 186);
             this.txtThoigian.Name = "txtThoigian";
-            this.txtThoigian.Size = new System.Drawing.Size(434, 31);
+            this.txtThoigian.Size = new System.Drawing.Size(434, 30);
             this.txtThoigian.TabIndex = 60;
             // 
             // txtGiangvien
             // 
-            this.txtGiangvien.Font = new System.Drawing.Font("Segoe UI", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtGiangvien.Location = new System.Drawing.Point(217, 139);
+            this.txtGiangvien.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtGiangvien.Location = new System.Drawing.Point(214, 139);
             this.txtGiangvien.Name = "txtGiangvien";
-            this.txtGiangvien.Size = new System.Drawing.Size(431, 31);
+            this.txtGiangvien.Size = new System.Drawing.Size(434, 30);
             this.txtGiangvien.TabIndex = 59;
             // 
             // cboLophoc
             // 
             this.cboLophoc.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(254)))), ((int)(((byte)(243)))), ((int)(((byte)(199)))));
             this.cboLophoc.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cboLophoc.Font = new System.Drawing.Font("Segoe UI", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.cboLophoc.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cboLophoc.FormattingEnabled = true;
             this.cboLophoc.Location = new System.Drawing.Point(214, 91);
             this.cboLophoc.Name = "cboLophoc";
-            this.cboLophoc.Size = new System.Drawing.Size(429, 33);
+            this.cboLophoc.Size = new System.Drawing.Size(434, 31);
             this.cboLophoc.TabIndex = 55;
             this.cboLophoc.SelectedIndexChanged += new System.EventHandler(this.cboLophoc_SelectedIndexChanged);
             // 
             // label14
             // 
             this.label14.AutoSize = true;
-            this.label14.Font = new System.Drawing.Font("Segoe UI", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label14.Location = new System.Drawing.Point(90, 357);
+            this.label14.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label14.Location = new System.Drawing.Point(91, 353);
             this.label14.Name = "label14";
-            this.label14.Size = new System.Drawing.Size(102, 25);
+            this.label14.Size = new System.Drawing.Size(97, 23);
             this.label14.TabIndex = 54;
             this.label14.Text = "Phòng học:";
             // 
             // label7
             // 
             this.label7.AutoSize = true;
-            this.label7.Font = new System.Drawing.Font("Segoe UI", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label7.Location = new System.Drawing.Point(95, 91);
+            this.label7.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label7.Location = new System.Drawing.Point(91, 95);
             this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(80, 25);
+            this.label7.Size = new System.Drawing.Size(75, 23);
             this.label7.TabIndex = 52;
             this.label7.Text = "Lớp học:";
             // 
             // btnLuu
             // 
             this.btnLuu.BackColor = System.Drawing.Color.DarkOrange;
-            this.btnLuu.Font = new System.Drawing.Font("Segoe UI Semibold", 10.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnLuu.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnLuu.ForeColor = System.Drawing.Color.White;
-            this.btnLuu.Location = new System.Drawing.Point(654, 396);
+            this.btnLuu.Location = new System.Drawing.Point(581, 396);
             this.btnLuu.Name = "btnLuu";
             this.btnLuu.Size = new System.Drawing.Size(101, 43);
             this.btnLuu.TabIndex = 46;
@@ -412,10 +436,10 @@
             // 
             // btnSua
             // 
-            this.btnSua.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(21)))), ((int)(((byte)(101)))), ((int)(((byte)(192)))));
-            this.btnSua.Font = new System.Drawing.Font("Segoe UI Semibold", 10.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnSua.BackColor = System.Drawing.Color.RoyalBlue;
+            this.btnSua.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnSua.ForeColor = System.Drawing.Color.White;
-            this.btnSua.Location = new System.Drawing.Point(331, 396);
+            this.btnSua.Location = new System.Drawing.Point(258, 396);
             this.btnSua.Name = "btnSua";
             this.btnSua.Size = new System.Drawing.Size(101, 43);
             this.btnSua.TabIndex = 45;
@@ -426,8 +450,9 @@
             // btnXoa
             // 
             this.btnXoa.BackColor = System.Drawing.Color.MistyRose;
-            this.btnXoa.Font = new System.Drawing.Font("Segoe UI Semibold", 10.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnXoa.Location = new System.Drawing.Point(438, 396);
+            this.btnXoa.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnXoa.ForeColor = System.Drawing.Color.Black;
+            this.btnXoa.Location = new System.Drawing.Point(365, 396);
             this.btnXoa.Name = "btnXoa";
             this.btnXoa.Size = new System.Drawing.Size(101, 43);
             this.btnXoa.TabIndex = 44;
@@ -438,9 +463,9 @@
             // btnBoqua
             // 
             this.btnBoqua.BackColor = System.Drawing.Color.DarkOrange;
-            this.btnBoqua.Font = new System.Drawing.Font("Segoe UI Semibold", 10.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnBoqua.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnBoqua.ForeColor = System.Drawing.Color.White;
-            this.btnBoqua.Location = new System.Drawing.Point(545, 396);
+            this.btnBoqua.Location = new System.Drawing.Point(472, 396);
             this.btnBoqua.Name = "btnBoqua";
             this.btnBoqua.Size = new System.Drawing.Size(101, 43);
             this.btnBoqua.TabIndex = 43;
@@ -450,10 +475,10 @@
             // 
             // btnThem
             // 
-            this.btnThem.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(21)))), ((int)(((byte)(101)))), ((int)(((byte)(192)))));
-            this.btnThem.Font = new System.Drawing.Font("Segoe UI Semibold", 10.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnThem.BackColor = System.Drawing.Color.RoyalBlue;
+            this.btnThem.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnThem.ForeColor = System.Drawing.Color.White;
-            this.btnThem.Location = new System.Drawing.Point(224, 396);
+            this.btnThem.Location = new System.Drawing.Point(151, 396);
             this.btnThem.Name = "btnThem";
             this.btnThem.Size = new System.Drawing.Size(101, 43);
             this.btnThem.TabIndex = 39;
@@ -464,48 +489,48 @@
             // label5
             // 
             this.label5.AutoSize = true;
-            this.label5.Font = new System.Drawing.Font("Segoe UI", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label5.Location = new System.Drawing.Point(95, 236);
+            this.label5.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label5.Location = new System.Drawing.Point(91, 234);
             this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(92, 25);
+            this.label5.Size = new System.Drawing.Size(87, 23);
             this.label5.TabIndex = 36;
             this.label5.Text = "Ngày học:";
             // 
             // label2
             // 
             this.label2.AutoSize = true;
-            this.label2.Font = new System.Drawing.Font("Segoe UI", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label2.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label2.Location = new System.Drawing.Point(91, 189);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(120, 25);
+            this.label2.Size = new System.Drawing.Size(114, 23);
             this.label2.TabIndex = 35;
             this.label2.Text = "Thời gian lớp:";
             // 
             // label13
             // 
             this.label13.AutoSize = true;
-            this.label13.Font = new System.Drawing.Font("Segoe UI", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label13.Location = new System.Drawing.Point(91, 145);
+            this.label13.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label13.Location = new System.Drawing.Point(91, 142);
             this.label13.Name = "label13";
-            this.label13.Size = new System.Drawing.Size(99, 25);
+            this.label13.Size = new System.Drawing.Size(95, 23);
             this.label13.TabIndex = 23;
             this.label13.Text = "Giảng viên:";
             // 
             // txtMalichhoc
             // 
-            this.txtMalichhoc.Font = new System.Drawing.Font("Segoe UI", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtMalichhoc.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtMalichhoc.Location = new System.Drawing.Point(214, 45);
             this.txtMalichhoc.Name = "txtMalichhoc";
-            this.txtMalichhoc.Size = new System.Drawing.Size(218, 31);
+            this.txtMalichhoc.Size = new System.Drawing.Size(218, 30);
             this.txtMalichhoc.TabIndex = 7;
             // 
             // label10
             // 
             this.label10.AutoSize = true;
-            this.label10.Font = new System.Drawing.Font("Segoe UI", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label10.Location = new System.Drawing.Point(91, 51);
+            this.label10.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label10.Location = new System.Drawing.Point(91, 49);
             this.label10.Name = "label10";
-            this.label10.Size = new System.Drawing.Size(106, 25);
+            this.label10.Size = new System.Drawing.Size(102, 23);
             this.label10.TabIndex = 6;
             this.label10.Text = "Mã lịch học:";
             // 
@@ -513,8 +538,8 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.AutoSize = true;
-            this.ClientSize = new System.Drawing.Size(1727, 580);
+            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(244)))), ((int)(((byte)(248)))));
+            this.ClientSize = new System.Drawing.Size(1727, 650);
             this.Controls.Add(this.cboThongtinHV);
             this.Controls.Add(this.GrbDSHV);
             this.Controls.Add(this.panel1);

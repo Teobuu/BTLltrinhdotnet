@@ -2,11 +2,59 @@
 using System.Data;
 using System.Drawing;
 using System.Windows.Forms;
+using BTL_NET.Functions;
+using BTL_NET.Models;
+using static BTL_NET.Models.Phanquyen;
 
 namespace BTL_NET.form
 {
     public partial class FrmLichhoc : Form
     {
+        private Users Nguoidung;
+        public FrmLichhoc(Users user) : this()
+        {
+            Nguoidung = user;
+        }
+        private void ApDungPhanQuyen()
+        {
+            bool dangNhap = cheDo != "";
+
+            bool duocThem = FuncPhanquyen.CoQuyen(
+                Nguoidung, DoiTuong.LichHoc, ThaoTac.Them);
+
+            bool duocSua = FuncPhanquyen.CoQuyen(
+                Nguoidung, DoiTuong.LichHoc, ThaoTac.Sua);
+
+            bool duocXoa = FuncPhanquyen.CoQuyen(
+                Nguoidung, DoiTuong.LichHoc, ThaoTac.Xoa);
+
+            bool coDong = dgridLichhoc.CurrentRow != null
+                          && !string.IsNullOrWhiteSpace(txtMalichhoc.Text);
+
+            btnThem.Enabled = !dangNhap && duocThem;
+            btnSua.Enabled = !dangNhap && coDong && duocSua;
+            btnXoa.Enabled = !dangNhap && coDong && duocXoa;
+
+            btnLuu.Enabled = dangNhap &&
+                ((cheDo == "them" && duocThem) ||
+                 (cheDo == "sua" && duocSua));
+
+            btnBoqua.Enabled = dangNhap;
+
+            dgridLichhoc.Enabled = !dangNhap;
+            txtTimkiem.Enabled = !dangNhap;
+            cboLoclop.Enabled = !dangNhap;
+            cboLocca.Enabled = !dangNhap;
+            btnLammoi.Enabled = !dangNhap;
+
+            cboLophoc.Enabled = dangNhap && cheDo == "them";
+            dtpNgayhoc.Enabled = dangNhap;
+            nudBuoiso.Enabled = dangNhap;
+            rdoCasang.Enabled = dangNhap;
+            rdoCachieu.Enabled = dangNhap;
+            rdoCatoi.Enabled = dangNhap;
+            cboPhonghoc.Enabled = dangNhap;
+        }
         string cheDo = "";      // "them" hoặc "sua"
         bool daNap = false;     // tránh lọc khi form chưa nạp xong
 
@@ -22,10 +70,16 @@ namespace BTL_NET.form
 
         private void FrmLichhoc_Load(object sender, EventArgs e)
         {
+            if (!FuncPhanquyen.KiemTraQuyen(Nguoidung, DoiTuong.LichHoc, ThaoTac.Xem))
+            {
+                Close();
+                return;
+            }
             Function.Connect();
+            
 
-            // 1. Nạp danh sách lớp cho ô lọc Lớp học (cboLoclop)
-            DataTable tblLopLoc = MaiHuong.GetDataToTable("select MaLop, TenLop from Lop_Hoc order by TenLop");
+                // 1. Nạp danh sách lớp cho ô lọc Lớp học (cboLoclop)
+                DataTable tblLopLoc = MaiHuong.GetDataToTable("select MaLop, TenLop from Lop_Hoc order by TenLop");
             DataRow rowAll = tblLopLoc.NewRow();
             rowAll["MaLop"] = 0;
             rowAll["TenLop"] = "Tất cả lớp";
@@ -64,6 +118,7 @@ namespace BTL_NET.form
             daNap = true;
             Loaddanhsach();
             BatTatNhap(false);
+            ApDungPhanQuyen();
         }
 
         // ================= HÀM CỦA FORM =================
@@ -99,25 +154,7 @@ namespace BTL_NET.form
 
         private void BatTatNhap(bool dangNhap)
         {
-            cboLophoc.Enabled = dangNhap && cheDo == "them";
-            dtpNgayhoc.Enabled = dangNhap;
-            nudBuoiso.Enabled = dangNhap;
-            rdoCasang.Enabled = dangNhap;
-            rdoCachieu.Enabled = dangNhap;
-            rdoCatoi.Enabled = dangNhap;
-            cboPhonghoc.Enabled = dangNhap;
-
-            btnThem.Enabled = !dangNhap;
-            btnSua.Enabled = !dangNhap && dgridLichhoc.Rows.Count > 0;
-            btnXoa.Enabled = !dangNhap && dgridLichhoc.Rows.Count > 0;
-            btnLuu.Enabled = dangNhap;
-            btnBoqua.Enabled = dangNhap;
-
-            dgridLichhoc.Enabled = !dangNhap;
-            txtTimkiem.Enabled = !dangNhap;
-            cboLoclop.Enabled = !dangNhap;
-            cboLocca.Enabled = !dangNhap;
-            btnLammoi.Enabled = !dangNhap;
+            ApDungPhanQuyen();
         }
 
         private string LayCaHoc()
@@ -135,7 +172,9 @@ namespace BTL_NET.form
                          "lh.PhongHoc, " +
                          "case when exists (select 1 from Phieu_Diem_Danh dd where dd.MaLichHoc = lh.MaLichHoc) " +
                          "then N'Đã điểm danh' else N'Chưa' end as DiemDanh " +
-                         "from Lich_Hoc lh join Lop_Hoc l on lh.MaLop = l.MaLop where 1 = 1";
+                         "from Lich_Hoc lh join Lop_Hoc l on lh.MaLop = l.MaLop " +
+                         "where (@LaGiangVien = 0 or exists (" +
+                         "select 1 from NHAN_VIEN nv where nv.MaNV = l.MaNV and nv.MaTK = @MaTK))";
 
             string tk = txtTimkiem.Text.Trim().Replace("'", "''");
             if (tk != "")
@@ -153,7 +192,11 @@ namespace BTL_NET.form
 
             sql += " order by l.TenLop, lh.BuoiSo";
 
-            DataTable tbl = MaiHuong.GetDataToTable(sql);
+            bool laGiangVien = PermissionManager.IsGiangvien(Nguoidung);
+            int maTK = Nguoidung == null ? 0 : Nguoidung.MaTK;
+            DataTable tbl = MaiHuong.GetDataToTable(sql,
+                "@LaGiangVien", laGiangVien ? 1 : 0,
+                "@MaTK", maTK);
 
             dgridLichhoc.SelectionChanged -= dgridLichhoc_SelectionChanged;
 
@@ -200,6 +243,7 @@ namespace BTL_NET.form
                     }
                     dgridLichhoc.CurrentCell = dgridLichhoc.Rows[viTri].Cells["TenLop"];
                     HienThiChiTiet();
+                    ApDungPhanQuyen();
                 }
             }
             else
@@ -221,17 +265,25 @@ namespace BTL_NET.form
         private void dgridLichhoc_SelectionChanged(object sender, EventArgs e)
         {
             if (cheDo != "") return;
+
             HienThiChiTiet();
+            ApDungPhanQuyen();
         }
 
         private void txtTimkiem_TextChanged(object sender, EventArgs e)
         {
             if (!daNap) return;
+
+            if (!FuncPhanquyen.CoQuyen(Nguoidung, DoiTuong.LichHoc, ThaoTac.Xem))
+                return;
+
             Loaddanhsach();
         }
 
         private void btnLammoi_Click(object sender, EventArgs e)
         {
+            if (!FuncPhanquyen.KiemTraQuyen(Nguoidung, DoiTuong.LichHoc, ThaoTac.Xem))
+                return;
             daNap = false;
             txtTimkiem.Text = "";
             cboLoclop.SelectedIndex = 0;
@@ -242,6 +294,8 @@ namespace BTL_NET.form
 
         private void btnThem_Click(object sender, EventArgs e)
         {
+            if (!FuncPhanquyen.KiemTraQuyen(Nguoidung, DoiTuong.LichHoc, ThaoTac.Them))
+                return;
             cheDo = "them";
             ResetValues();
             BatTatNhap(true);
@@ -250,6 +304,8 @@ namespace BTL_NET.form
 
         private void btnSua_Click(object sender, EventArgs e)
         {
+            if (!FuncPhanquyen.KiemTraQuyen(Nguoidung, DoiTuong.LichHoc, ThaoTac.Sua))
+                return;
             if (txtMalichhoc.Text == "")
             {
                 MessageBox.Show("Bạn chưa chọn buổi học nào!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -266,6 +322,8 @@ namespace BTL_NET.form
 
         private void btnXoa_Click(object sender, EventArgs e)
         {
+            if (!FuncPhanquyen.KiemTraQuyen(Nguoidung, DoiTuong.LichHoc, ThaoTac.Xoa))
+                return;
             if (txtMalichhoc.Text == "")
             {
                 MessageBox.Show("Bạn chưa chọn buổi học nào!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -288,6 +346,20 @@ namespace BTL_NET.form
 
         private void btnLuu_Click(object sender, EventArgs e)
         {
+            if (cheDo == "them")
+            {
+                if (!FuncPhanquyen.KiemTraQuyen(Nguoidung, DoiTuong.LichHoc, ThaoTac.Them))
+                    return;
+            }
+            else if (cheDo == "sua")
+            {
+                if (!FuncPhanquyen.KiemTraQuyen(Nguoidung, DoiTuong.LichHoc, ThaoTac.Sua))
+                    return;
+            }
+            else
+            {
+                return;
+            }
             string maLop = cboLophoc.SelectedValue == null ? "" : cboLophoc.SelectedValue.ToString();
             string ca = LayCaHoc();
             string loi = MaiHuong.KiemTraLichHoc(cheDo, txtMalichhoc.Text, maLop, dtpNgayhoc.Value, ca, cboPhonghoc.Text, (int)nudBuoiso.Value);
@@ -345,12 +417,20 @@ namespace BTL_NET.form
         private void cboLocca_SelectedIndexChanged(object sender, EventArgs e)
         {
             if (!daNap) return;
+
+            if (!FuncPhanquyen.CoQuyen(Nguoidung, DoiTuong.LichHoc, ThaoTac.Xem))
+                return;
+
             Loaddanhsach();
         }
 
         private void cboLoclop_SelectedIndexChanged(object sender, EventArgs e)
         {
             if (!daNap) return;
+
+            if (!FuncPhanquyen.CoQuyen(Nguoidung, DoiTuong.LichHoc, ThaoTac.Xem))
+                return;
+
             Loaddanhsach();
         }
 

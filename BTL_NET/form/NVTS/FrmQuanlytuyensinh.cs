@@ -1,4 +1,6 @@
-﻿using System;
+﻿using BTL_NET.Functions;
+using BTL_NET.Models;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -8,7 +10,6 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using BTL_NET.Models;
 using static BTL_NET.Models.Phanquyen;
 
 namespace BTL_NET.form.NVTS
@@ -87,6 +88,14 @@ namespace BTL_NET.form.NVTS
             if (DesignMode)
                 return;
 
+            if (!CoQuyen(ThaoTac.Xem))
+            {
+                MessageBox.Show("Bạn không có quyền truy cập Quản lý đăng ký!",
+                                "Không có quyền", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                Close();
+                return;
+            }
+
             try
             {
                 Function.Connect();
@@ -100,14 +109,6 @@ namespace BTL_NET.form.NVTS
             {
                 BaoLoi(ex);
                 Close();
-                return;
-            }
-
-            if (!CoQuyen())
-            {
-                MessageBox.Show("Bạn không có quyền truy cập Quản lý đăng ký!",
-                                "Không có quyền", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                this.Close();
                 return;
             }
 
@@ -258,10 +259,28 @@ namespace BTL_NET.form.NVTS
             }
         }
 
-        private bool CoQuyen()
+        // Kiểm tra quyền theo từng thao tác trên đối tượng Đăng ký.
+        private bool CoQuyen(ThaoTac thaoTac)
         {
             return nguoiDung != null &&
-                   (PermissionManager.IsAdmin(nguoiDung) || PermissionManager.IsNhanvienTS(nguoiDung));
+                   FuncPhanquyen.CoQuyen(nguoiDung, DoiTuong.DangKy, thaoTac);
+        }
+
+        private bool KiemTraQuyen(ThaoTac thaoTac)
+        {
+            if (nguoiDung == null ||
+                !FuncPhanquyen.KiemTraQuyen(nguoiDung, DoiTuong.DangKy, thaoTac))
+            {
+                ThongBaoKhongQuyen();
+                return false;
+            }
+            return true;
+        }
+
+        // Cho phép các hộp thoại con kiểm tra lại quyền ngay trước khi ghi CSDL.
+        internal bool XacNhanQuyen(ThaoTac thaoTac)
+        {
+            return KiemTraQuyen(thaoTac);
         }
 
         private bool CoMaNhanVienDangNhap()
@@ -307,6 +326,9 @@ namespace BTL_NET.form.NVTS
         // =====================================================================
         private void LoadDanhSach(int maDKCanChon)
         {
+            if (!CoQuyen(ThaoTac.Xem))
+                return;
+
             try
             {
                 dangNap = true;
@@ -514,14 +536,19 @@ namespace BTL_NET.form.NVTS
             // Nếu người dùng tích nhiều dòng ở cột Chọn thì vẫn cho bấm Duyệt
             bool coDongTich = LayDanhSachMaDKDuocTich().Count > 0;
 
-            DatNut(btnDangKyMoi, true, MauXanhDuong);
-            DatNut(btnDuyet, choDuyet || coDongTich, MauXanhLa);
-            DatNut(btnTuChoi, choDuyet, MauCam);
-            DatNut(btnChuyenLop, daDuyetHoacDongPhi, MauXanhDam);
-            DatNut(btnHuyDangKy, daDuyetHoacDongPhi, MauDo);
+            bool coQuyenThem = CoQuyen(ThaoTac.Them);
+            bool coQuyenXem = CoQuyen(ThaoTac.Xem);
+            bool coQuyenSua = CoQuyen(ThaoTac.Sua);
+            bool coQuyenXoa = CoQuyen(ThaoTac.Xoa);
 
-            txtLyDoTuChoi.ReadOnly = !choDuyet;
-            txtLyDoTuChoi.BackColor = choDuyet ? Color.White : Color.FromArgb(243, 244, 246);
+            DatNut(btnDangKyMoi, coQuyenThem, MauXanhDuong);
+            DatNut(btnDuyet, coQuyenSua && (choDuyet || coDongTich), MauXanhLa);
+            DatNut(btnTuChoi, coQuyenXoa && choDuyet, MauCam);
+            DatNut(btnChuyenLop, coQuyenSua && daDuyetHoacDongPhi, MauXanhDam);
+            DatNut(btnHuyDangKy, coQuyenXoa && daDuyetHoacDongPhi, MauDo);
+
+            txtLyDoTuChoi.ReadOnly = !(coQuyenXoa && choDuyet);
+            txtLyDoTuChoi.BackColor = (coQuyenXoa && choDuyet) ? Color.White : Color.FromArgb(243, 244, 246);
         }
 
         private void DatNut(Button nut, bool bat, Color mauBat)
@@ -550,7 +577,7 @@ namespace BTL_NET.form.NVTS
         // =====================================================================
         private void btnDangKyMoi_Click(object sender, EventArgs e)
         {
-            if (!CoQuyen()) { ThongBaoKhongQuyen(); return; }
+            if (!KiemTraQuyen(ThaoTac.Them)) return;
 
             using (DlgDangKyMoi dlg = new DlgDangKyMoi(this))
             {
@@ -566,7 +593,7 @@ namespace BTL_NET.form.NVTS
         // =====================================================================
         private void btnDuyet_Click(object sender, EventArgs e)
         {
-            if (!CoQuyen()) { ThongBaoKhongQuyen(); return; }
+            if (!KiemTraQuyen(ThaoTac.Sua)) return;
             if (!CoMaNhanVienDangNhap()) return;
 
             List<int> dsMaDK = LayDanhSachMaDKDuocTich();
@@ -676,7 +703,7 @@ namespace BTL_NET.form.NVTS
         // =====================================================================
         private void btnTuChoi_Click(object sender, EventArgs e)
         {
-            if (!CoQuyen()) { ThongBaoKhongQuyen(); return; }
+            if (!KiemTraQuyen(ThaoTac.Xoa)) return;
             if (!CoMaNhanVienDangNhap()) return;
 
             DataRowView dong = DongDangChon();
@@ -732,7 +759,7 @@ namespace BTL_NET.form.NVTS
         // =====================================================================
         private void btnChuyenLop_Click(object sender, EventArgs e)
         {
-            if (!CoQuyen()) { ThongBaoKhongQuyen(); return; }
+            if (!KiemTraQuyen(ThaoTac.Sua)) return;
 
             DataRowView dong = DongDangChon();
             if (dong == null) return;
@@ -759,7 +786,7 @@ namespace BTL_NET.form.NVTS
         // =====================================================================
         private void btnHuyDangKy_Click(object sender, EventArgs e)
         {
-            if (!CoQuyen()) { ThongBaoKhongQuyen(); return; }
+            if (!KiemTraQuyen(ThaoTac.Xoa)) return;
             if (!CoMaNhanVienDangNhap()) return;
 
             DataRowView dong = DongDangChon();
@@ -969,6 +996,7 @@ namespace BTL_NET.form.NVTS
 
         private void btnLuu_Click(object sender, EventArgs e)
         {
+            if (!parent.XacNhanQuyen(ThaoTac.Them)) return;
             if (cboHocVien.SelectedValue == null)
             {
                 MessageBox.Show("Vui lòng chọn học viên!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -1002,12 +1030,14 @@ namespace BTL_NET.form.NVTS
                 object moi = parent.LayMotGiaTri(
                     "INSERT INTO PHIEU_DANG_KY (MaHV, MaLop, MaNV, MaTrangThai, NgayDangKy, HocPhiPhaiDong) " +
                     "OUTPUT INSERTED.MaDK " +
-                    "SELECT @MaHV, l.MaLop, NULL, 0, CAST(GETDATE() AS DATE), @HocPhi " +
+                    "SELECT @MaHV, l.MaLop, @MaNV, 0, CAST(GETDATE() AS DATE), @HocPhi " +
                     "FROM LOP_HOC l WITH (UPDLOCK, HOLDLOCK) " +
                     "WHERE l.MaLop = @MaLop AND l.TinhTrang = N'Đang tuyển sinh' AND l.SiSoHienTai < l.SiSoToiDa " +
                     "AND NOT EXISTS (SELECT 1 FROM PHIEU_DANG_KY WITH (UPDLOCK, HOLDLOCK) " +
                     "WHERE MaHV = @MaHV AND MaLop = @MaLop AND MaTrangThai IN (0, 1, 2));",
-                    "@MaHV", maHV, "@MaLop", maLop, "@HocPhi", hocPhiHienTai);
+                    "@MaHV", maHV, "@MaLop", maLop,
+                    "@MaNV", parent.MaNVDangNhap > 0 ? (object)parent.MaNVDangNhap : DBNull.Value,
+                    "@HocPhi", hocPhiHienTai);
                 if (moi == null || moi == DBNull.Value)
                 {
                     MessageBox.Show("Lớp đã đầy, đã ngừng tuyển sinh hoặc học viên đã có phiếu còn hiệu lực.");
@@ -1159,6 +1189,7 @@ namespace BTL_NET.form.NVTS
 
         private void btnXacNhan_Click(object sender, EventArgs e)
         {
+            if (!parent.XacNhanQuyen(ThaoTac.Sua)) return;
             if (cboLopMoi.SelectedValue == null) return;
             int maLopMoi = Convert.ToInt32(cboLopMoi.SelectedValue);
             int buoiCuoi = (int)numBuoiCuoi.Value;
@@ -1374,6 +1405,7 @@ namespace BTL_NET.form.NVTS
 
         private void btnXacNhan_Click(object sender, EventArgs e)
         {
+            if (!parent.XacNhanQuyen(ThaoTac.Xoa)) return;
             string lyDo = txtLyDo.Text.Trim();
             if (lyDo == "")
             {
