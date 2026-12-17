@@ -17,6 +17,7 @@ namespace BTL_NET.form
     public partial class FrmMain : Form
     {
         private Users Nguoidung;
+        internal Users TaiKhoanHienTai => Nguoidung;
         private FrmDangnhap frmDangnhap;
         private Form currentForm;
         private void OpenChildForm(Form childForm)
@@ -43,6 +44,7 @@ namespace BTL_NET.form
         public FrmMain()
         {
             InitializeComponent();
+            btnChuyenlopHuy.Click += btnDangKyDuyet_Click;
 
         }
         public FrmMain(Users user, FrmDangnhap loginForm) : this()
@@ -101,7 +103,10 @@ namespace BTL_NET.form
 
         private void btnDangKyDuyet_Click(object sender, EventArgs e)
         {
-            //OpenChildForm(new BTL_NET.form.frmDangKy());
+            if (Nguoidung == null || !(PermissionManager.IsAdmin(Nguoidung) || PermissionManager.IsNhanvienTS(Nguoidung)))
+                return;
+
+            OpenChildForm(new BTL_NET.form.NVTS.FrmQuanlytuyensinh(Nguoidung));
         }
 
         private void button5_Click(object sender, EventArgs e)
@@ -136,7 +141,7 @@ namespace BTL_NET.form
 
         private void btnLopHocLichHoc_Click(object sender, EventArgs e)
         {
-            OpenChildForm(new BTL_NET.form.FrmLichhoc());
+            OpenChildForm(new BTL_NET.form.FrmLophoc());
         }
 
         private void btnThuHocPhi_Click(object sender, EventArgs e)
@@ -148,7 +153,7 @@ namespace BTL_NET.form
         {
             if (MessageBox.Show("Bạn có chắc chắn muốn đăng xuất không?", "Xác nhận đăng xuất", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
             {
-                if(frmDangnhap == null || !frmDangnhap.IsDisposed)
+                if (frmDangnhap != null && !frmDangnhap.IsDisposed)
                 {
                     // Hiển thị lại Form đăng nhập
                     frmDangnhap.Show();

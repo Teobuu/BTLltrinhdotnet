@@ -52,7 +52,7 @@ namespace BTL_NET.form
             rdoKhac.Checked = false;
             rdoNam.Checked = false;
             rdoNu.Checked = false;
-            picAnh.Image = null;
+            picAnh.Image = KimThiLan.LayAnhHocVien("");
             anh = "";
             txtEmail.Text = "";
         }
@@ -66,6 +66,7 @@ namespace BTL_NET.form
             btnBoqua.Enabled = false;
             load_data();
             picAnh.SizeMode = PictureBoxSizeMode.StretchImage;
+            picAnh.Image = KimThiLan.LayAnhHocVien("");
         }
 
         private void dgridHocvien_CellContentClick(object sender, DataGridViewCellEventArgs e)
@@ -97,11 +98,8 @@ namespace BTL_NET.form
             mskSDT.Text = dgridHocvien.CurrentRow.Cells["SDT"].Value.ToString();
             txtEmail.Text = dgridHocvien.CurrentRow.Cells["Email"].Value.ToString();
             anh = KimThiLan.GetFielValues("select AnhCaNhan from Hoc_Vien where MaHV=N'" + txtMaHV.Text + "'");
-            if(anh != "" && System.IO.File.Exists(anh))
-            {
-                picAnh.Image = Image.FromFile(anh);
-            }
-            else picAnh.Image = null;
+            picAnh.Image = KimThiLan.LayAnhHocVien(anh);
+            btnBoqua.Enabled = true;
             btnBoqua.Enabled = true;
         }
 
