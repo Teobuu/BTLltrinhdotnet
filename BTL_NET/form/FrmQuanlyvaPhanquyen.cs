@@ -1,13 +1,14 @@
-﻿using System;
+﻿using BTL_NET.Functions;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
+using System.Data.SqlClient;
 using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using System.Data.SqlClient;
 
 
 namespace BTL_NET.form
@@ -60,8 +61,7 @@ namespace BTL_NET.form
             QLTaiKhoan = Function.GetDataToTable(sql);
             DataGridView.DataSource = QLTaiKhoan;
 
-            //do dl tu bang vao datagridview
-
+            // Đổ dữ liệu từ bảng vào DataGridView
             DataGridView.Columns["MaTK"].HeaderText = "Mã tài khoản";
             DataGridView.Columns["TenDangNhap"].HeaderText = "Tên đăng nhập";
             DataGridView.Columns["HoTen"].HeaderText = "Nhân viên";
@@ -90,7 +90,7 @@ namespace BTL_NET.form
             DatBoLoc();
         }
 
-        // Lọc theo vai trò (cboVaitroloc) và tìm theo tên/mã nhân viên (txtTimkiem)
+        // Lọc theo vai trò (cboVaitroloc) và tìm theo tên/mã nhân viên
         private void DatBoLoc()
         {
             string dk = "";
@@ -104,6 +104,14 @@ namespace BTL_NET.form
                 dk = dk + "(HoTen like '%" + k + "%' or Convert(MaNV, 'System.String') like '%" + k + "%')";
             }
             QLTaiKhoan.DefaultView.RowFilter = dk;
+        }
+
+        // Lấy trạng thái tài khoản đang chọn trên giao diện
+        private string LayTrangThai()
+        {
+            if (rdoHoatdong.Checked) return "Hoạt động";
+            if (rdoKhonghoatdong.Checked) return "Không hoạt động";
+            return "Bị khóa";
         }
 
         private void cboVaitroloc_SelectedIndexChanged(object sender, EventArgs e)  // Lọc theo vai trò
@@ -196,40 +204,79 @@ namespace BTL_NET.form
                 MessageBox.Show("Bạn phải chọn trạng thái", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
-            string sql;
-
-            // Kiểm tra trùng tên đăng nhập
-            sql = "select TenDangNhap from TAI_KHOAN where TenDangNhap = N'" + txtTendangnhap.Text.Trim() + "'";
-            if (Function.checkey(sql))
+            int maNV;
+            if (!int.TryParse(txtMaNV.Text.Trim(), out maNV))
             {
-                MessageBox.Show("Tên đăng nhập đã tồn tại!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                txtTendangnhap.Focus();
-                return;
-            }
-
-            // Kiểm tra nhân viên có tồn tại và chưa có tài khoản
-            sql = "select MaNV from NHAN_VIEN where MaNV = N'" + txtMaNV.Text.Trim() + "' and MaTK is null";
-            if (!Function.checkey(sql))
-            {
-                MessageBox.Show("Mã nhân viên không tồn tại hoặc đã có tài khoản!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show("Mã nhân viên phải là số!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 txtMaNV.Focus();
                 return;
             }
 
-            sql = "insert into TAI_KHOAN(TenDangNhap, Matkhau, MaVaiTro, NgayTao, TrangThai) values (N'" + txtTendangnhap.Text.Trim() + "', N'" +
-            txtMatkhau.Text.Trim() + "', N'" +
-            cboVaitro1.SelectedValue.ToString() + "', '" +
-            DateTime.Now.ToString("yyyy-MM-dd") + "', N'" +
-            (rdoHoatdong.Checked ? "Hoạt động" :
-            rdoKhonghoatdong.Checked ? "Không hoạt động" : "Bị khóa") + "')";
-            Function.Runsql(sql);
+            string tenDN = txtTendangnhap.Text.Trim();
+            string matKhauHash = new FuncDangnhap().HashPassword(txtMatkhau.Text.Trim()); // băm SHA-256 như lúc đăng nhập
+            string trangThai = LayTrangThai();
 
-            // Lấy mã tài khoản vừa tạo để gắn cho nhân viên
-            string maTK = Function.GetFieldValues("select MaTK from TAI_KHOAN whereTenDangNhap = N'" + txtTendangnhap.Text.Trim() + "'");
-            if (maTK == "")
-                return;
-            sql = "update NHAN_VIEN set MaTK = " + maTK + " where MaNV = N'" + txtMaNV.Text.Trim() + "'";
-            Function.Runsql(sql);
+            using (SqlTransaction tran = Function.Conn.BeginTransaction())
+            {
+                try
+                {
+                    // Kiểm tra trùng tên đăng nhập
+                    using (SqlCommand cmd = new SqlCommand("select count(*) from TAI_KHOAN where TenDangNhap = @u", Function.Conn, tran))
+                    {
+                        cmd.Parameters.Add("@u", SqlDbType.VarChar, 50).Value = tenDN;
+                        if ((int)cmd.ExecuteScalar() > 0)
+                        {
+                            tran.Rollback();
+                            MessageBox.Show("Tên đăng nhập đã tồn tại!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                            txtTendangnhap.Focus();
+                            return;
+                        }
+                    }
+
+                    // Kiểm tra nhân viên tồn tại và chưa có tài khoản
+                    using (SqlCommand cmd = new SqlCommand("select count(*) from NHAN_VIEN where MaNV = @nv and MaTK is null", Function.Conn, tran))
+                    {
+                        cmd.Parameters.Add("@nv", SqlDbType.Int).Value = maNV;
+                        if ((int)cmd.ExecuteScalar() == 0)
+                        {
+                            tran.Rollback();
+                            MessageBox.Show("Mã nhân viên không tồn tại hoặc đã có tài khoản!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                            txtMaNV.Focus();
+                            return;
+                        }
+                    }
+
+                    // Thêm tài khoản và lấy luôn mã vừa tạo (không cần truy vấn lại)
+                    int maTK;
+                    using (SqlCommand cmd = new SqlCommand(
+                        "insert into TAI_KHOAN(TenDangNhap, MatKhau, MaVaiTro, NgayTao, TrangThai) " +
+                        "values (@u, @mk, @vt, @nt, @tt); select cast(scope_identity() as int);", Function.Conn, tran))
+                    {
+                        cmd.Parameters.Add("@u", SqlDbType.VarChar, 50).Value = tenDN;
+                        cmd.Parameters.Add("@mk", SqlDbType.NVarChar, 255).Value = matKhauHash;
+                        cmd.Parameters.Add("@vt", SqlDbType.Int).Value = Convert.ToInt32(cboVaitro1.SelectedValue);
+                        cmd.Parameters.Add("@nt", SqlDbType.Date).Value = DateTime.Now.Date;
+                        cmd.Parameters.Add("@tt", SqlDbType.NVarChar, 20).Value = trangThai;
+                        maTK = (int)cmd.ExecuteScalar();
+                    }
+
+                    // Gắn tài khoản cho nhân viên
+                    using (SqlCommand cmd = new SqlCommand("update NHAN_VIEN set MaTK = @tk where MaNV = @nv", Function.Conn, tran))
+                    {
+                        cmd.Parameters.Add("@tk", SqlDbType.Int).Value = maTK;
+                        cmd.Parameters.Add("@nv", SqlDbType.Int).Value = maNV;
+                        cmd.ExecuteNonQuery();
+                    }
+
+                    tran.Commit(); // cả hai bước thành công mới ghi vào CSDL
+                }
+                catch (Exception ex)
+                {
+                    tran.Rollback();
+                    MessageBox.Show("Không lưu được tài khoản: " + ex.Message, "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
+                }
+            }
 
             Load_DataGridView();
             ResetValues();
@@ -239,7 +286,6 @@ namespace BTL_NET.form
 
         private void btnCapnhat_Click(object sender, EventArgs e)
         {
-            string sql;
             if (QLTaiKhoan.Rows.Count == 0 || DataGridView.CurrentRow == null)
             {
                 MessageBox.Show("Không còn dữ liệu!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -268,10 +314,12 @@ namespace BTL_NET.form
                 MessageBox.Show("Bạn phải chọn trạng thái", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
+
             string maTK = DataGridView.CurrentRow.Cells["MaTK"].Value.ToString();
+            string trangThai = LayTrangThai();
 
             // Kiểm tra trùng tên đăng nhập với tài khoản khác
-            sql = "select TenDangNhap from TAI_KHOAN where TenDangNhap = N'" + txtTendangnhap.Text.Trim() + "' and MaTK <> " + maTK;
+            string sql = "select TenDangNhap from TAI_KHOAN where TenDangNhap = N'" + txtTendangnhap.Text.Trim().Replace("'", "''") + "' and MaTK <> " + maTK;
             if (Function.checkey(sql))
             {
                 MessageBox.Show("Tên đăng nhập đã tồn tại!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -279,29 +327,24 @@ namespace BTL_NET.form
                 return;
             }
 
-            string trangThai;
-            if (rdoHoatdong.Checked)
-                trangThai = "Hoạt động";
-            else if (rdoKhonghoatdong.Checked)
-                trangThai = "Không hoạt động";
-            else
-                trangThai = "Bị khóa";
+            // Cập nhật (dùng tham số, mật khẩu được băm SHA-256)
+            bool doiMatKhau = txtMatkhau.Text != "**********";
+            sql = "update TAI_KHOAN set TenDangNhap = @u, MaVaiTro = @vt, TrangThai = @tt"
+                + (doiMatKhau ? ", MatKhau = @mk" : "")
+                + " where MaTK = @tk";
 
-            sql = "update TAI_KHOAN set " +
-                  "MaVaiTro = N'" + cboVaitro1.SelectedValue.ToString() + "', " +
-                  "TrangThai = N'" + trangThai + "', ";
-            // Chỉ đổi mật khẩu khi người dùng nhập mật khẩu mới
-            if (txtMatkhau.Text != "**********")
-                sql = sql + "Matkhau = N'" + txtMatkhau.Text.Trim() + "', ";
-            sql = sql + "TenDangNhap = N'" + txtTendangnhap.Text.Trim() + "' " +  "where MaTK = " + maTK;
-            Function.Runsql(sql);
+            using (SqlCommand cmd = new SqlCommand(sql, Function.Conn))
+            {
+                cmd.Parameters.Add("@u", SqlDbType.VarChar, 50).Value = txtTendangnhap.Text.Trim();
+                cmd.Parameters.Add("@vt", SqlDbType.Int).Value = Convert.ToInt32(cboVaitro1.SelectedValue);
+                cmd.Parameters.Add("@tt", SqlDbType.NVarChar, 20).Value = trangThai;
+                if (doiMatKhau)
+                    cmd.Parameters.Add("@mk", SqlDbType.NVarChar, 255).Value =
+                        new FuncDangnhap().HashPassword(txtMatkhau.Text.Trim());
+                cmd.Parameters.Add("@tk", SqlDbType.Int).Value = Convert.ToInt32(maTK);
+                cmd.ExecuteNonQuery();
+            }
 
-            // Kiểm tra đã cập nhật được chưa (Runsql không báo kết quả)
-            sql = "select MaTK from TAI_KHOAN where MaTK = " + maTK +
-                  " and TenDangNhap = N'" + txtTendangnhap.Text.Trim() + "'" +
-                  " and TrangThai = N'" + trangThai + "'";
-            if (!Function.checkey(sql))
-                return;
             Load_DataGridView();
             ResetValues();
             btnThem.Enabled = true;
@@ -354,12 +397,21 @@ namespace BTL_NET.form
                 return;
             }
 
-            DataTable dt = Function.GetDataToTable("select HoTen, MaTK from NHAN_VIEN where MaNV = N'" + maNV + "'");
+            // Mã nhân viên phải là số, tránh lỗi chuyển kiểu khi truy vấn
+            int soNV;
+            if (!int.TryParse(maNV, out soNV))
+            {
+                txtTennhanvien.Clear();
+                MessageBox.Show("Mã nhân viên phải là số!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            DataTable dt = Function.GetDataToTable("select HoTen, MaTK from NHAN_VIEN where MaNV = " + soNV);
 
             if (dt.Rows.Count == 0)
             {
-                txtTennhanvien.Text = ""; 
-                MessageBox.Show("Mã nhân viên không tồn tại!","Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtTennhanvien.Text = "";
+                MessageBox.Show("Mã nhân viên không tồn tại!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
