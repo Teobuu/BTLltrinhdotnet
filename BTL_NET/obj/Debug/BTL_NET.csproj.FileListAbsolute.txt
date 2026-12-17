@@ -1,3 +1,4 @@
+<<<<<<< Updated upstream
 D:\Học tập tại HVNH\Studying\Lập trình .Net\Pr.Net\BTL_NET\BTL_NET\obj\Debug\BTL_NET.csproj.AssemblyReference.cache
 D:\Học tập tại HVNH\Studying\Lập trình .Net\Pr.Net\BTL_NET\BTL_NET\obj\Debug\BTL_NET.form.FrmDangnhap.resources
 D:\Học tập tại HVNH\Studying\Lập trình .Net\Pr.Net\BTL_NET\BTL_NET\obj\Debug\BTL_NET.form.FrmMain.resources
@@ -93,3 +94,30 @@ D:\Học tập tại HVNH\Studying\Lập trình .Net\Teobuu\BTLltrinhdotnet\BTL_
 D:\Học tập tại HVNH\Studying\Lập trình .Net\Teobuu\BTLltrinhdotnet\BTL_NET\obj\Debug\BTL_NET.exe
 D:\Học tập tại HVNH\Studying\Lập trình .Net\Teobuu\BTLltrinhdotnet\BTL_NET\obj\Debug\BTL_NET.pdb
 D:\Học tập tại HVNH\Studying\Lập trình .Net\Teobuu\BTLltrinhdotnet\BTL_NET\obj\Debug\BTL_NET.form.NVTS.FrmQuanlytuyensinh.resources
+=======
+F:\BTL\BTLltrinhdotnet\BTL_NET\bin\Debug\image\user.jpg
+F:\BTL\BTLltrinhdotnet\BTL_NET\bin\Debug\BTL_NET.exe.config
+F:\BTL\BTLltrinhdotnet\BTL_NET\bin\Debug\BTL_NET.exe
+F:\BTL\BTLltrinhdotnet\BTL_NET\bin\Debug\BTL_NET.pdb
+F:\BTL\BTLltrinhdotnet\BTL_NET\obj\Debug\BTL_NET.csproj.AssemblyReference.cache
+F:\BTL\BTLltrinhdotnet\BTL_NET\obj\Debug\BTL_NET.form.FrmHocvien.resources
+F:\BTL\BTLltrinhdotnet\BTL_NET\obj\Debug\BTL_NET.form.FrmKhoahoc.resources
+F:\BTL\BTLltrinhdotnet\BTL_NET\obj\Debug\BTL_NET.form.FrmLichhoc.resources
+F:\BTL\BTLltrinhdotnet\BTL_NET\obj\Debug\BTL_NET.form.Danh_muc.FrmNhanvien.resources
+F:\BTL\BTLltrinhdotnet\BTL_NET\obj\Debug\BTL_NET.form.FrmDangnhap.resources
+F:\BTL\BTLltrinhdotnet\BTL_NET\obj\Debug\BTL_NET.form.FrmMain.resources
+F:\BTL\BTLltrinhdotnet\BTL_NET\obj\Debug\BTL_NET.form.FrmQuanlyvaPhanquyen.resources
+F:\BTL\BTLltrinhdotnet\BTL_NET\obj\Debug\BTL_NET.form.FrmThongkebaocao.resources
+F:\BTL\BTLltrinhdotnet\BTL_NET\obj\Debug\BTL_NET.form.FrmTrangchu.resources
+F:\BTL\BTLltrinhdotnet\BTL_NET\obj\Debug\BTL_NET.form.Tuyen_sinh.FrmTuyensinh.resources
+F:\BTL\BTLltrinhdotnet\BTL_NET\obj\Debug\BTL_NET.form.Giang_vien.FrmDiemdanhvabaocao.resources
+F:\BTL\BTLltrinhdotnet\BTL_NET\obj\Debug\BTL_NET.form.Ke_toan.FrmMuchocphi.resources
+F:\BTL\BTLltrinhdotnet\BTL_NET\obj\Debug\BTL_NET.form.Ke_toan.FrmThuhocphi.resources
+F:\BTL\BTLltrinhdotnet\BTL_NET\obj\Debug\BTL_NET.form.NVTS.FrmQuanlytuyensinh.resources
+F:\BTL\BTLltrinhdotnet\BTL_NET\obj\Debug\BTL_NET.Properties.Resources.resources
+F:\BTL\BTLltrinhdotnet\BTL_NET\obj\Debug\BTL_NET.FrmTracuulichsudiemdanh.resources
+F:\BTL\BTLltrinhdotnet\BTL_NET\obj\Debug\BTL_NET.csproj.GenerateResource.cache
+F:\BTL\BTLltrinhdotnet\BTL_NET\obj\Debug\BTL_NET.csproj.CoreCompileInputs.cache
+F:\BTL\BTLltrinhdotnet\BTL_NET\obj\Debug\BTL_NET.exe
+F:\BTL\BTLltrinhdotnet\BTL_NET\obj\Debug\BTL_NET.pdb
+>>>>>>> Stashed changes

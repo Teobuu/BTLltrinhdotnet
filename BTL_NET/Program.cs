@@ -17,7 +17,8 @@ namespace BTL_NET
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new BTL_NET.form.FrmQuanlyvaPhanquyen());
+            Application.Run(new BTL_NET.form.FrmDangnhap());
+
         }
     }
 }

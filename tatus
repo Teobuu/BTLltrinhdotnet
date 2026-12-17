@@ -1,0 +1,36 @@
+
+                   SSUUMMMMAARRYY OOFF LLEESSSS CCOOMMMMAANNDDSS
+
+      Commands marked with * may be preceded by a number, _N.
+      Notes in parentheses indicate the behavior if _N is given.
+      A key preceded by a caret indicates the Ctrl key; thus ^K is ctrl-K.
+
+  h  H                 Display this help.
+  q  :q  Q  :Q  ZZ     Exit.
+ ---------------------------------------------------------------------------
+
+                           MMOOVVIINNGG
+
+[33mf80bac6[m[33m ([m[1;32mbackup-MaiHuong[m[33m, [m[1;32mKimThiLan[m[33m)[m Update project - MaiHuong
+ BTL_NET/BTL_NET.csproj                             |  29 [32m+[m[31m-[m
+ BTL_NET/Function.cs                                |   2 [32m+[m[31m-[m
+ BTL_NET/MaiHuong.cs                                | 138 [32m+++++[m
+ BTL_NET/Program.cs                                 |   3 [32m+[m[31m-[m
+ BTL_NET/form/Danh_muc/FrmKhoahoc.Designer.cs       |  11 [32m+[m[31m-[m
+ BTL_NET/form/Danh_muc/FrmKhoahoc.resx              | 120 [32m+++++[m
+ BTL_NET/form/Danh_muc/FrmLichhoc.Designer.cs       | 544 [32m+++++++++++++++++++[m[31m-[m
+ BTL_NET/form/Danh_muc/FrmLichhoc.cs                | 377 [32m+++++++++++++[m[31m-[m
+ BTL_NET/form/Danh_muc/FrmLichhoc.resx              | 120 [32m+++++[m
+ BTL_NET/form/FrmTuyensinh.Designer.cs              |  10 [32m+[m[31m-[m
+ BTL_NET/form/FrmTuyensinh.cs                       |   5 [32m+[m
+ BTL_NET/form/FrmTuyensinh.resx                     | 120 [32m+++++[m
+ .../Giang_vien/FrmDiemdanhvabaocao.Designer.cs     |   1 [32m+[m
+ BTL_NET/form/Giang_vien/FrmDiemdanhvabaocao.cs     |   5 [32m+[m
+ BTL_NET/form/Ke_toan/FrmMuchocphi.Designer.cs      | 387 [32m++++++++++++++[m
+ BTL_NET/form/Ke_toan/FrmMuchocphi.cs               | 426 [32m++++++++++++++++[m
+ BTL_NET/form/Ke_toan/FrmMuchocphi.resx             | 120 [32m+++++[m
+ BTL_NET/form/Ke_toan/FrmThuhocphi.Designer.cs      | 556 [32m+++++++++++++++++++++[m
+ BTL_NET/form/Ke_toan/FrmThuhocphi.cs               | 465 [32m+++++++++++++++++[m
+ BTL_NET/form/Ke_toan/FrmThuhocphi.resx             | 120 [32m+++++[m
+ CSDL_BTL.sql                                       |   3 [32m+[m[31m-[m
+ 21 files changed, 3547 insertions(+), 15 deletions(-)

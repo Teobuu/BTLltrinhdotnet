@@ -11,11 +11,12 @@ namespace BTL_NET.form.Ke_toan
 {
     public partial class FrmThuhocphi : Form
     {
+        // 1. BIẾN TRẠNG THÁI & THÔNG TIN PHIẾU ĐANG CHỌN       
         bool daNap = false;
-        int maTrangThaiDK = 0; // 1: Đã duyệt, 2: Đã đóng học phí, 3: Đã hủy đăng ký
+        int maTrangThaiDK = 0;          // 1: Đã duyệt, 2: Đã đóng học phí, 3: Đã hủy đăng ký
         decimal hocPhiPhaiDong = 0;
-        decimal soTienGiaoDich = 0;
-        int tyLeHoan = 0;
+        decimal soTienGiaoDich = 0;     // Dương: Thu học phí | Âm: Hoàn học phí
+        int tyLeHoan = 0;               // Tỷ lệ hoàn phí: 100%, 50% hoặc 0%
         DateTime ngayDangKy;
         DateTime ngayBatDau;
         DateTime? ngayHuy = null;
@@ -23,6 +24,7 @@ namespace BTL_NET.form.Ke_toan
         PrintDocument printDoc = new PrintDocument();
         PrintPreviewDialog printPreview = new PrintPreviewDialog();
 
+        // [CHỖ SỬA KHI GHÉP ĐĂNG NHẬP]: Thay bằng biến Session dùng chung của toàn dự án
         public static class Session
         {
             public static int MaNV { get; set; } = 4;
@@ -33,11 +35,14 @@ namespace BTL_NET.form.Ke_toan
         public FrmThuhocphi()
         {
             InitializeComponent();
+
+            // [CHỖ SỬA KHỔ GIẤY IN]: Đổi kích thước hoặc hướng giấy (Landscape) tại đây
             printDoc.DefaultPageSettings.PaperSize = new PaperSize("A5", 583, 827);
             printDoc.DefaultPageSettings.Landscape = true;
             printDoc.PrintPage += PrintDoc_PrintPage;
         }
 
+        // 2. KHỞI TẠO FORM & PHÂN QUYỀN
         private void FrmThuhocphi_Load(object sender, EventArgs e)
         {
             Function.Connect();
@@ -52,15 +57,15 @@ namespace BTL_NET.form.Ke_toan
             cboHinhthuc.Items.AddRange(new object[] { "Tiền mặt", "Chuyển khoản" });
             cboHinhthuc.SelectedIndex = 0;
 
+            // Khóa toàn bộ các ô chỉ xem (Enabled = false -> không cho click chuột đặt con trỏ)
             TextBox[] readOnlyBoxes = {
                 txtMadangky, txtHocvien, txtLophoc, txtKhaigiang,
                 txtHocphi, txtNgayhuy, txtLoaiphieu, txtTylehoan, txtSotien, txtNhanvien
             };
             foreach (TextBox txt in readOnlyBoxes)
             {
-                txt.ReadOnly = true;
+                txt.Enabled = false;
                 txt.TabStop = false;
-                txt.BackColor = Color.FromArgb(245, 246, 248);
             }
 
             txtNhanvien.Text = Session.HoTen;
@@ -70,10 +75,13 @@ namespace BTL_NET.form.Ke_toan
             LoadDanhSachDangKy();
         }
 
-        private bool CoQuyenKeToan() => Session.TenVaiTro == "Kế toán" || Session.TenVaiTro == "Admin";
-
-        // ================= TẢI DỮ LIỆU & HIỂN THỊ =================
-
+        // [CHỖ SỬA PHÂN QUYỀN]: Thêm/bớt vai trò được phép lập phiếu thu/hoàn tại đây
+        private bool CoQuyenKeToan()
+        {
+            return Session.TenVaiTro == "Kế toán" || Session.TenVaiTro == "Admin";
+        }
+       
+        // 3. TẢI DỮ LIỆU & HIỂN THỊ BẢNG
         private void LoadDanhSachDangKy(int maDKCanChon = 0)
         {
             string sql = @"
@@ -121,11 +129,12 @@ namespace BTL_NET.form.Ke_toan
             dgridDangky.AllowUserToAddRows = false;
             dgridDangky.ReadOnly = true;
 
+            // Tô màu phân biệt trạng thái: Đã đóng (Xanh lá) | Đã hủy (Đỏ)
             foreach (DataGridViewRow r in dgridDangky.Rows)
             {
                 int maTT = Convert.ToInt32(r.Cells["MaTrangThai"].Value);
-                if (maTT == 3) r.DefaultCellStyle.ForeColor = Color.Crimson; //đã hủy đỏ
-                else if (maTT == 2) r.DefaultCellStyle.ForeColor = Color.SeaGreen; //Đã đóng xanh lá
+                if (maTT == 3) r.DefaultCellStyle.ForeColor = Color.Crimson;
+                else if (maTT == 2) r.DefaultCellStyle.ForeColor = Color.SeaGreen;
             }
 
             grpDanhsach.Text = $"Danh sách phiếu đăng ký ({tbl.Rows.Count})";
@@ -226,6 +235,7 @@ namespace BTL_NET.form.Ke_toan
             return tbl;
         }
 
+        // 4. NGHIỆP VỤ TÍNH TIỀN THU / HOÀN HỌC PHÍ
         private void ThietLapPhieuThanhToan(DataTable tblLichSu)
         {
             mskNgaylap.Text = DateTime.Today.ToString("dd/MM/yyyy");
@@ -248,7 +258,7 @@ namespace BTL_NET.form.Ke_toan
                 }
             }
 
-            // 1. Đã duyệt -> Lập phiếu THU (QT2)
+            // TRƯỜNG HỢP 1: Đã duyệt và chưa đóng tiền -> Cho lập phiếu THU
             if (maTrangThaiDK == 1 && !daThu)
             {
                 txtLoaiphieu.Text = "Thu học phí";
@@ -258,13 +268,17 @@ namespace BTL_NET.form.Ke_toan
                 txtSotien.Text = soTienGiaoDich.ToString("N0");
                 KhoaNhapPhieu(CoQuyenKeToan(), "Lưu phiếu thu");
             }
-            // 2. Đã hủy & đã đóng phí & chưa hoàn -> Lập phiếu HOÀN (QT4)
+            // TRƯỜNG HỢP 2: Đã hủy đăng ký, đã từng đóng tiền và chưa hoàn -> Cho lập phiếu HOÀN
             else if (maTrangThaiDK == 3 && daThu && !daHoan)
             {
                 txtLoaiphieu.Text = "Hoàn học phí";
                 DateTime mocHuy = ngayHuy ?? DateTime.Today;
                 int soNgaySauKG = (mocHuy.Date - ngayBatDau.Date).Days;
 
+                // [CHỖ SỬA CHÍNH SÁCH HOÀN TIỀN]:
+                // - Trước ngày khai giảng: 100%
+                // - Trong 14 ngày đầu (0 đến 13 ngày sau khai giảng): 50%
+                // - Sau 14 ngày: 0%
                 tyLeHoan = (mocHuy.Date < ngayBatDau.Date) ? 100 : (soNgaySauKG <= 13 ? 50 : 0);
                 txtTylehoan.Text = tyLeHoan + "%";
 
@@ -281,7 +295,7 @@ namespace BTL_NET.form.Ke_toan
                     KhoaNhapPhieu(false, "Không hoàn phí");
                 }
             }
-            // 3. Các trường hợp đã xử lý xong -> Khóa và hiển thị lại giao dịch gần nhất
+            // TRƯỜNG HỢP 3: Đã hoàn tất giao dịch -> Chỉ cho xem lại và in biên lai
             else
             {
                 soTienGiaoDich = 0;
@@ -308,7 +322,7 @@ namespace BTL_NET.form.Ke_toan
 
         private void HienThiDongLichSu(DataGridViewRow r)
         {
-            if (r == null) return;
+            if (r == null || !dgridLichsu.Columns.Contains("LoaiPhieu")) return;
             string loai = r.Cells["LoaiPhieu"].Value.ToString();
             txtLoaiphieu.Text = (loai == "Thu") ? "Thu học phí (Đã lưu)" : "Hoàn học phí (Đã lưu)";
             mskNgaylap.Text = Convert.ToDateTime(r.Cells["NgayThanhToan"].Value).ToString("dd/MM/yyyy");
@@ -326,15 +340,27 @@ namespace BTL_NET.form.Ke_toan
             btnLuuphieu.Enabled = btnInphieu.Enabled = false;
         }
 
-        // ================= SỰ KIỆN LỌC & LÀM MỚI =================
-
-        private void dgridDangky_SelectionChanged(object sender, EventArgs e) { if (daNap) HienThiChiTietDangKy(); }
-        private void txtTimkiem_TextChanged(object sender, EventArgs e) { if (daNap) LoadDanhSachDangKy(); }
-        private void cboTrangthai_SelectedIndexChanged_1(object sender, EventArgs e) { if (daNap) LoadDanhSachDangKy(); }
+              // 5. SỰ KIỆN LỌC, CHỌN DÒNG & LÀM MỚI
+        
+        private void dgridDangky_SelectionChanged(object sender, EventArgs e)
+        {
+            if (daNap) HienThiChiTietDangKy();
+        }
 
         private void dgridLichsu_SelectionChanged(object sender, EventArgs e)
         {
+            if (daNap && !btnLuuphieu.Enabled && dgridLichsu.CurrentRow != null)
+                HienThiDongLichSu(dgridLichsu.CurrentRow);
+        }
 
+        private void txtTimkiem_TextChanged(object sender, EventArgs e)
+        {
+            if (daNap) LoadDanhSachDangKy();
+        }
+
+        private void cboTrangthai_SelectedIndexChanged_1(object sender, EventArgs e)
+        {
+            if (daNap) LoadDanhSachDangKy();
         }
 
         private void btnLamMoi_Click(object sender, EventArgs e)
@@ -346,8 +372,8 @@ namespace BTL_NET.form.Ke_toan
             LoadDanhSachDangKy();
         }
 
-        // ================= LƯU PHIẾU (GỌN & AN TOÀN TRANSACTION) =================
-
+        // 6. LƯU PHIẾU THANH TOÁN (DÙNG TRANSACTION ĐẢM BẢO TOÀN VẸN)
+      
         private void btnLuuphieu_Click(object sender, EventArgs e)
         {
             if (!CoQuyenKeToan())
@@ -364,14 +390,21 @@ namespace BTL_NET.form.Ke_toan
                 return;
             }
 
+            // [CHỖ SỬA RÀNG BUỘC NGÀY]: Ngày lập không được trước ngày đăng ký / ngày hủy
             if (ngayLap.Date < ngayDangKy.Date)
             {
                 MessageBox.Show("Ngày lập phiếu không được trước ngày đăng ký!", "Lỗi dữ liệu", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
-            int maDK = int.Parse(txtMadangky.Text);
             bool laPhieuThu = (txtLoaiphieu.Text == "Thu học phí");
+            if (!laPhieuThu && ngayHuy.HasValue && ngayLap.Date < ngayHuy.Value.Date)
+            {
+                MessageBox.Show("Ngày lập phiếu hoàn không được trước ngày hủy đăng ký!", "Lỗi dữ liệu", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            int maDK = int.Parse(txtMadangky.Text);
             string loaiDB = laPhieuThu ? "Thu" : "Hoàn";
             string hinhThuc = cboHinhthuc.Text.Replace("'", "''");
             string ngaySQL = ngayLap.ToString("yyyy-MM-dd");
@@ -383,7 +416,6 @@ namespace BTL_NET.form.Ke_toan
             if (MessageBox.Show(hoi, "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.No)
                 return;
 
-            // Gộp chung Transaction: thêm phiếu thanh toán + cập nhật trạng thái nếu là phiếu Thu
             string sqlUpdateDK = laPhieuThu ? $"UPDATE dbo.PHIEU_DANG_KY SET MaTrangThai = 2 WHERE MaDK = {maDK};" : "";
             string sqlTran = $@"
                 BEGIN TRY
@@ -411,8 +443,7 @@ namespace BTL_NET.form.Ke_toan
             }
         }
 
-        // ================= IN BIÊN LAI (GỌN) =================
-
+        // 7. IN BIÊN LAI / PHIẾU CHI HOÀN HỌC PHÍ (A5 NGANG)
         private void btnInphieu_Click(object sender, EventArgs e)
         {
             if (dgridLichsu.CurrentRow == null) return;
@@ -441,8 +472,10 @@ namespace BTL_NET.form.Ke_toan
             Font fItalic = new Font("Segoe UI", 9, FontStyle.Italic);
 
             int x = 60, y = 45;
-            g.DrawString("TRUNG TÂM ĐÀO TẠO TIN HỌC & NGOẠI NGỮ", fBold, Brushes.DarkBlue, x, y); y += 20;
-            g.DrawString("Địa chỉ: Khương Đình, Thanh Xuân, Hà Nội", fItalic, Brushes.DimGray, x, y); y += 35;
+
+            // [CHỖ SỬA THÔNG TIN TRUNG TÂM]: Đổi tên/địa chỉ hiển thị trên phiếu in tại đây
+            g.DrawString("TRUNG TÂM ĐÀO TẠO NGẮN HẠN EDUCARE ", fBold, Brushes.DarkBlue, x, y); y += 20;
+            g.DrawString("Địa chỉ: 12 Chùa Bộc, Kim Liên, Hà Nội", fItalic, Brushes.DimGray, x, y); y += 35;
 
             string tieuDe = (loai == "Thu") ? "BIÊN LAI THU HỌC PHÍ" : "PHIẾU CHI HOÀN HỌC PHÍ";
             g.DrawString(tieuDe, fTitle, Brushes.Black, x + 190, y); y += 28;
@@ -460,16 +493,6 @@ namespace BTL_NET.form.Ke_toan
             g.DrawString("Người lập phiếu", fBold, Brushes.Black, x + 450, y); y += 75;
             g.DrawString(txtHocvien.Text, fReg, Brushes.Black, x + 65, y);
             g.DrawString(nvLap, fBold, Brushes.Black, x + 455, y);
-        }
-
-        private void panel1_Paint(object sender, PaintEventArgs e)
-        {
-
-        }
-
-        private void btnLammoi_Click(object sender, EventArgs e)
-        {
-
         }
     }
 }
