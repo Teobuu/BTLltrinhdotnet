@@ -163,6 +163,14 @@
     <Compile Include="form\Giang_vien\FrmTracuulichsudiemdanh.Designer.cs">
       <DependentUpon>FrmTracuulichsudiemdanh.cs</DependentUpon>
     </Compile>
+    <Compile Include="Functions\FuncKhoahoc.cs" />
+    <Compile Include="Functions\FuncLophoc.cs" />
+    <Compile Include="form\Danh_muc\FrmLophoc.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="form\Danh_muc\FrmLophoc.Designer.cs">
+      <DependentUpon>FrmLophoc.cs</DependentUpon>
+    </Compile>
   </ItemGroup>
   <ItemGroup>
     <!-- Danh_muc -->
@@ -219,6 +227,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="form\Giang_vien\FrmTracuulichsudiemdanh.resx">
       <DependentUpon>FrmTracuulichsudiemdanh.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="form\Danh_muc\FrmLophoc.resx">
+      <DependentUpon>FrmLophoc.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>

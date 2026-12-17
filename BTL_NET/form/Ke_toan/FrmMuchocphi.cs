@@ -4,7 +4,7 @@ using System.Drawing;
 using System.Globalization;
 using System.Windows.Forms;
 
-namespace BTL_NET.form
+namespace BTL_NET.form.Ke_toan
 {
     public partial class FrmMuchocphi : Form
     {
