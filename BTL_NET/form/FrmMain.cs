@@ -48,7 +48,31 @@ namespace BTL_NET.form
             childForm.StartPosition = FormStartPosition.Manual;
 
             pnlContent.Controls.Add(childForm);
-            childForm.Show();
+
+            if (childForm.IsDisposed)
+            {
+                currentForm = null;
+                return;
+            }
+
+            try
+            {
+                childForm.Show();
+            }
+            catch (ObjectDisposedException)
+            {
+                pnlContent.Controls.Remove(childForm);
+                currentForm = null;
+                return;
+            }
+
+            if (childForm.IsDisposed)
+            {
+                pnlContent.Controls.Remove(childForm);
+                currentForm = null;
+                return;
+            }
+
             childForm.BringToFront();
         }
         public FrmMain()
@@ -164,7 +188,7 @@ namespace BTL_NET.form
 
         private void btnThuHocPhi_Click(object sender, EventArgs e)
         {
-            OpenChildForm(new BTL_NET.form.Ke_toan.FrmThuhocphi());
+            OpenChildForm(new BTL_NET.form.Ke_toan.FrmThuhocphi(Nguoidung));
             ActiveMenu(btnThuhocphi);
         }
 
@@ -224,13 +248,13 @@ namespace BTL_NET.form
 
         private void button6_Click(object sender, EventArgs e)
         {
-            OpenChildForm(new BTL_NET.form.Ke_toan.FrmMuchocphi());
+            OpenChildForm(new BTL_NET.form.Ke_toan.FrmMuchocphi(Nguoidung));
             ActiveMenu(btnHocphi);
         }
 
         private void button8_Click(object sender, EventArgs e)
         {
-            OpenChildForm(new BTL_NET.form.Danh_muc.FrmNhanvien());
+            OpenChildForm(new BTL_NET.form.Danh_muc.FrmNhanvien(Nguoidung));
             ActiveMenu(btnNhanvien);
 
         }
@@ -260,14 +284,14 @@ namespace BTL_NET.form
 
         private void btnDiemdanh_Click(object sender, EventArgs e)
         {
-            OpenChildForm(new BTL_NET.form.Giang_vien.FrmDiemdanhvabaocao());
+            OpenChildForm(new BTL_NET.form.Giang_vien.FrmDiemdanhvabaocao(Nguoidung));
             ActiveMenu(btnDiemdanh);
 
         }
 
         private void button1_Click_1(object sender, EventArgs e)
         {
-            OpenChildForm(new BTL_NET.form.Giang_vien.FrmDiemdanhvabaocao());
+            OpenChildForm(new BTL_NET.form.Giang_vien.FrmDiemdanhvabaocao(Nguoidung));
             ActiveMenu(btnDiemdanh);
         }
 
@@ -280,6 +304,16 @@ namespace BTL_NET.form
         {
             OpenChildForm(new FrmLophoc(Nguoidung));
             ActiveMenu(btnLophoc);
+        }
+
+        private void lblTenvaitro_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void picAnh_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

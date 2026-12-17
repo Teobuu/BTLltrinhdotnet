@@ -28,7 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
             this.pnlContent = new System.Windows.Forms.Panel();
             this.panel3 = new System.Windows.Forms.Panel();
             this.button3 = new System.Windows.Forms.Button();
@@ -84,6 +84,7 @@
             this.lbltenlop = new System.Windows.Forms.Label();
             this.cbochonlop = new System.Windows.Forms.ComboBox();
             this.lblBangLopTitle = new System.Windows.Forms.Label();
+            this.flowLayoutPanel1 = new System.Windows.Forms.FlowLayoutPanel();
             this.pnlContent.SuspendLayout();
             this.panel3.SuspendLayout();
             this.panel4.SuspendLayout();
@@ -101,28 +102,22 @@
             this.pnlBangLop.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvSiSoLopvaChuyencan)).BeginInit();
             this.panel5.SuspendLayout();
+            this.flowLayoutPanel1.SuspendLayout();
             this.SuspendLayout();
             // 
             // pnlContent
             // 
             this.pnlContent.AutoScroll = true;
             this.pnlContent.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(243)))), ((int)(((byte)(246)))), ((int)(((byte)(251)))));
+            this.pnlContent.Controls.Add(this.flowLayoutPanel1);
             this.pnlContent.Controls.Add(this.panel3);
             this.pnlContent.Controls.Add(this.pnlSidebar);
             this.pnlContent.Controls.Add(this.lbltitle);
-            this.pnlContent.Controls.Add(this.pnlFilters);
-            this.pnlContent.Controls.Add(this.pnlKpiHocPhi);
-            this.pnlContent.Controls.Add(this.pnlKpiSiSo);
-            this.pnlContent.Controls.Add(this.pnlKpiHocVien);
-            this.pnlContent.Controls.Add(this.pnlKpiChuyenCan);
-            this.pnlContent.Controls.Add(this.pnlTrangThai);
-            this.pnlContent.Controls.Add(this.pnlChuyenCanLop);
-            this.pnlContent.Controls.Add(this.pnlBangLop);
             this.pnlContent.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pnlContent.Location = new System.Drawing.Point(0, 0);
             this.pnlContent.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.pnlContent.Name = "pnlContent";
-            this.pnlContent.Size = new System.Drawing.Size(1631, 607);
+            this.pnlContent.Size = new System.Drawing.Size(1631, 903);
             this.pnlContent.TabIndex = 2;
             // 
             // panel3
@@ -137,9 +132,9 @@
             this.panel3.Controls.Add(this.panel4);
             this.panel3.Dock = System.Windows.Forms.DockStyle.Left;
             this.panel3.Location = new System.Drawing.Point(0, 0);
-            this.panel3.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.panel3.Margin = new System.Windows.Forms.Padding(4);
             this.panel3.Name = "panel3";
-            this.panel3.Size = new System.Drawing.Size(0, 838);
+            this.panel3.Size = new System.Drawing.Size(0, 903);
             this.panel3.TabIndex = 10;
             // 
             // button3
@@ -149,8 +144,8 @@
             this.button3.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.button3.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
             this.button3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(226)))), ((int)(((byte)(232)))), ((int)(((byte)(240)))));
-            this.button3.Location = new System.Drawing.Point(0, 779);
-            this.button3.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.button3.Location = new System.Drawing.Point(0, 844);
+            this.button3.Margin = new System.Windows.Forms.Padding(4);
             this.button3.Name = "button3";
             this.button3.Padding = new System.Windows.Forms.Padding(24, 0, 0, 0);
             this.button3.Size = new System.Drawing.Size(0, 59);
@@ -166,7 +161,7 @@
             this.button5.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.button5.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(203)))), ((int)(((byte)(213)))), ((int)(((byte)(225)))));
             this.button5.Location = new System.Drawing.Point(13, 386);
-            this.button5.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.button5.Margin = new System.Windows.Forms.Padding(4);
             this.button5.Name = "button5";
             this.button5.Padding = new System.Windows.Forms.Padding(16, 0, 0, 0);
             this.button5.Size = new System.Drawing.Size(267, 52);
@@ -182,7 +177,7 @@
             this.button9.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.button9.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(203)))), ((int)(((byte)(213)))), ((int)(((byte)(225)))));
             this.button9.Location = new System.Drawing.Point(13, 327);
-            this.button9.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.button9.Margin = new System.Windows.Forms.Padding(4);
             this.button9.Name = "button9";
             this.button9.Padding = new System.Windows.Forms.Padding(16, 0, 0, 0);
             this.button9.Size = new System.Drawing.Size(267, 52);
@@ -198,7 +193,7 @@
             this.button10.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.button10.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(203)))), ((int)(((byte)(213)))), ((int)(((byte)(225)))));
             this.button10.Location = new System.Drawing.Point(13, 268);
-            this.button10.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.button10.Margin = new System.Windows.Forms.Padding(4);
             this.button10.Name = "button10";
             this.button10.Padding = new System.Windows.Forms.Padding(16, 0, 0, 0);
             this.button10.Size = new System.Drawing.Size(267, 52);
@@ -214,7 +209,7 @@
             this.button11.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.button11.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(203)))), ((int)(((byte)(213)))), ((int)(((byte)(225)))));
             this.button11.Location = new System.Drawing.Point(13, 209);
-            this.button11.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.button11.Margin = new System.Windows.Forms.Padding(4);
             this.button11.Name = "button11";
             this.button11.Padding = new System.Windows.Forms.Padding(16, 0, 0, 0);
             this.button11.Size = new System.Drawing.Size(267, 52);
@@ -231,7 +226,7 @@
             this.button12.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
             this.button12.ForeColor = System.Drawing.Color.White;
             this.button12.Location = new System.Drawing.Point(13, 150);
-            this.button12.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.button12.Margin = new System.Windows.Forms.Padding(4);
             this.button12.Name = "button12";
             this.button12.Padding = new System.Windows.Forms.Padding(16, 0, 0, 0);
             this.button12.Size = new System.Drawing.Size(267, 52);
@@ -246,7 +241,7 @@
             this.panel4.Controls.Add(this.label2);
             this.panel4.Dock = System.Windows.Forms.DockStyle.Top;
             this.panel4.Location = new System.Drawing.Point(0, 0);
-            this.panel4.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.panel4.Margin = new System.Windows.Forms.Padding(4);
             this.panel4.Name = "panel4";
             this.panel4.Size = new System.Drawing.Size(0, 138);
             this.panel4.TabIndex = 0;
@@ -287,9 +282,9 @@
             this.pnlSidebar.Controls.Add(this.pnlLogoSidebar);
             this.pnlSidebar.Dock = System.Windows.Forms.DockStyle.Left;
             this.pnlSidebar.Location = new System.Drawing.Point(0, 0);
-            this.pnlSidebar.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.pnlSidebar.Margin = new System.Windows.Forms.Padding(4);
             this.pnlSidebar.Name = "pnlSidebar";
-            this.pnlSidebar.Size = new System.Drawing.Size(0, 838);
+            this.pnlSidebar.Size = new System.Drawing.Size(0, 903);
             this.pnlSidebar.TabIndex = 9;
             // 
             // btnDangXuat
@@ -299,8 +294,8 @@
             this.btnDangXuat.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnDangXuat.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
             this.btnDangXuat.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(226)))), ((int)(((byte)(232)))), ((int)(((byte)(240)))));
-            this.btnDangXuat.Location = new System.Drawing.Point(0, 779);
-            this.btnDangXuat.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnDangXuat.Location = new System.Drawing.Point(0, 844);
+            this.btnDangXuat.Margin = new System.Windows.Forms.Padding(4);
             this.btnDangXuat.Name = "btnDangXuat";
             this.btnDangXuat.Padding = new System.Windows.Forms.Padding(24, 0, 0, 0);
             this.btnDangXuat.Size = new System.Drawing.Size(0, 59);
@@ -316,7 +311,7 @@
             this.btnThongTinCaNhan.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.btnThongTinCaNhan.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(203)))), ((int)(((byte)(213)))), ((int)(((byte)(225)))));
             this.btnThongTinCaNhan.Location = new System.Drawing.Point(13, 386);
-            this.btnThongTinCaNhan.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnThongTinCaNhan.Margin = new System.Windows.Forms.Padding(4);
             this.btnThongTinCaNhan.Name = "btnThongTinCaNhan";
             this.btnThongTinCaNhan.Padding = new System.Windows.Forms.Padding(16, 0, 0, 0);
             this.btnThongTinCaNhan.Size = new System.Drawing.Size(267, 52);
@@ -332,7 +327,7 @@
             this.btnKetQuaHocTap.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.btnKetQuaHocTap.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(203)))), ((int)(((byte)(213)))), ((int)(((byte)(225)))));
             this.btnKetQuaHocTap.Location = new System.Drawing.Point(13, 327);
-            this.btnKetQuaHocTap.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnKetQuaHocTap.Margin = new System.Windows.Forms.Padding(4);
             this.btnKetQuaHocTap.Name = "btnKetQuaHocTap";
             this.btnKetQuaHocTap.Padding = new System.Windows.Forms.Padding(16, 0, 0, 0);
             this.btnKetQuaHocTap.Size = new System.Drawing.Size(267, 52);
@@ -348,7 +343,7 @@
             this.btnLichHoc.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.btnLichHoc.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(203)))), ((int)(((byte)(213)))), ((int)(((byte)(225)))));
             this.btnLichHoc.Location = new System.Drawing.Point(13, 268);
-            this.btnLichHoc.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnLichHoc.Margin = new System.Windows.Forms.Padding(4);
             this.btnLichHoc.Name = "btnLichHoc";
             this.btnLichHoc.Padding = new System.Windows.Forms.Padding(16, 0, 0, 0);
             this.btnLichHoc.Size = new System.Drawing.Size(267, 52);
@@ -364,7 +359,7 @@
             this.btnDangKyLopHoc.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.btnDangKyLopHoc.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(203)))), ((int)(((byte)(213)))), ((int)(((byte)(225)))));
             this.btnDangKyLopHoc.Location = new System.Drawing.Point(13, 209);
-            this.btnDangKyLopHoc.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnDangKyLopHoc.Margin = new System.Windows.Forms.Padding(4);
             this.btnDangKyLopHoc.Name = "btnDangKyLopHoc";
             this.btnDangKyLopHoc.Padding = new System.Windows.Forms.Padding(16, 0, 0, 0);
             this.btnDangKyLopHoc.Size = new System.Drawing.Size(267, 52);
@@ -381,7 +376,7 @@
             this.btnTrangChu.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
             this.btnTrangChu.ForeColor = System.Drawing.Color.White;
             this.btnTrangChu.Location = new System.Drawing.Point(13, 150);
-            this.btnTrangChu.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnTrangChu.Margin = new System.Windows.Forms.Padding(4);
             this.btnTrangChu.Name = "btnTrangChu";
             this.btnTrangChu.Padding = new System.Windows.Forms.Padding(16, 0, 0, 0);
             this.btnTrangChu.Size = new System.Drawing.Size(267, 52);
@@ -396,7 +391,7 @@
             this.pnlLogoSidebar.Controls.Add(this.lblSidebarLogo);
             this.pnlLogoSidebar.Dock = System.Windows.Forms.DockStyle.Top;
             this.pnlLogoSidebar.Location = new System.Drawing.Point(0, 0);
-            this.pnlLogoSidebar.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.pnlLogoSidebar.Margin = new System.Windows.Forms.Padding(4);
             this.pnlLogoSidebar.Name = "pnlLogoSidebar";
             this.pnlLogoSidebar.Size = new System.Drawing.Size(0, 138);
             this.pnlLogoSidebar.TabIndex = 0;
@@ -437,6 +432,8 @@
             // 
             // pnlFilters
             // 
+            this.pnlFilters.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.pnlFilters.BackColor = System.Drawing.Color.White;
             this.pnlFilters.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.pnlFilters.Controls.Add(this.lblKyBaoCao);
@@ -447,10 +444,10 @@
             this.pnlFilters.Controls.Add(this.dtpDenNgay);
             this.pnlFilters.Controls.Add(this.btnApDung);
             this.pnlFilters.Controls.Add(this.btnXuatBaoCao);
-            this.pnlFilters.Location = new System.Drawing.Point(23, 58);
-            this.pnlFilters.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.pnlFilters.Location = new System.Drawing.Point(4, 4);
+            this.pnlFilters.Margin = new System.Windows.Forms.Padding(4);
             this.pnlFilters.Name = "pnlFilters";
-            this.pnlFilters.Size = new System.Drawing.Size(1314, 68);
+            this.pnlFilters.Size = new System.Drawing.Size(1072, 68);
             this.pnlFilters.TabIndex = 0;
             // 
             // lblKyBaoCao
@@ -548,12 +545,14 @@
             // 
             // pnlKpiHocPhi
             // 
+            this.pnlKpiHocPhi.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.pnlKpiHocPhi.BackColor = System.Drawing.Color.White;
             this.pnlKpiHocPhi.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.pnlKpiHocPhi.Controls.Add(this.lblKpiHocPhi);
             this.pnlKpiHocPhi.Controls.Add(this.txtGiaTriHocPhi);
-            this.pnlKpiHocPhi.Location = new System.Drawing.Point(23, 142);
-            this.pnlKpiHocPhi.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.pnlKpiHocPhi.Location = new System.Drawing.Point(242, 80);
+            this.pnlKpiHocPhi.Margin = new System.Windows.Forms.Padding(4);
             this.pnlKpiHocPhi.Name = "pnlKpiHocPhi";
             this.pnlKpiHocPhi.Size = new System.Drawing.Size(220, 98);
             this.pnlKpiHocPhi.TabIndex = 1;
@@ -579,11 +578,13 @@
             // 
             // pnlKpiSiSo
             // 
+            this.pnlKpiSiSo.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.pnlKpiSiSo.BackColor = System.Drawing.Color.White;
             this.pnlKpiSiSo.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.pnlKpiSiSo.Controls.Add(this.lblKpiSiSo);
             this.pnlKpiSiSo.Controls.Add(this.txtSiSoGioiHan);
-            this.pnlKpiSiSo.Location = new System.Drawing.Point(322, 142);
+            this.pnlKpiSiSo.Location = new System.Drawing.Point(469, 78);
             this.pnlKpiSiSo.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.pnlKpiSiSo.Name = "pnlKpiSiSo";
             this.pnlKpiSiSo.Size = new System.Drawing.Size(233, 98);
@@ -610,12 +611,14 @@
             // 
             // pnlKpiHocVien
             // 
+            this.pnlKpiHocVien.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.pnlKpiHocVien.BackColor = System.Drawing.Color.White;
             this.pnlKpiHocVien.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.pnlKpiHocVien.Controls.Add(this.lblKpiHocVien);
             this.pnlKpiHocVien.Controls.Add(this.txtSoLuongDangHoc);
-            this.pnlKpiHocVien.Location = new System.Drawing.Point(780, 142);
-            this.pnlKpiHocVien.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.pnlKpiHocVien.Location = new System.Drawing.Point(709, 80);
+            this.pnlKpiHocVien.Margin = new System.Windows.Forms.Padding(4);
             this.pnlKpiHocVien.Name = "pnlKpiHocVien";
             this.pnlKpiHocVien.Size = new System.Drawing.Size(240, 98);
             this.pnlKpiHocVien.TabIndex = 3;
@@ -641,12 +644,14 @@
             // 
             // pnlKpiChuyenCan
             // 
+            this.pnlKpiChuyenCan.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.pnlKpiChuyenCan.BackColor = System.Drawing.Color.White;
             this.pnlKpiChuyenCan.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.pnlKpiChuyenCan.Controls.Add(this.lblKpiChuyenCan);
             this.pnlKpiChuyenCan.Controls.Add(this.txtChuyenCan);
-            this.pnlKpiChuyenCan.Location = new System.Drawing.Point(1107, 142);
-            this.pnlKpiChuyenCan.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.pnlKpiChuyenCan.Location = new System.Drawing.Point(4, 80);
+            this.pnlKpiChuyenCan.Margin = new System.Windows.Forms.Padding(4);
             this.pnlKpiChuyenCan.Name = "pnlKpiChuyenCan";
             this.pnlKpiChuyenCan.Size = new System.Drawing.Size(230, 98);
             this.pnlKpiChuyenCan.TabIndex = 4;
@@ -672,12 +677,14 @@
             // 
             // pnlTrangThai
             // 
+            this.pnlTrangThai.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.pnlTrangThai.BackColor = System.Drawing.Color.White;
             this.pnlTrangThai.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.pnlTrangThai.Controls.Add(this.dgvTrangthai);
             this.pnlTrangThai.Controls.Add(this.lblTrangThaiTitle);
-            this.pnlTrangThai.Location = new System.Drawing.Point(23, 245);
-            this.pnlTrangThai.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.pnlTrangThai.Location = new System.Drawing.Point(4, 186);
+            this.pnlTrangThai.Margin = new System.Windows.Forms.Padding(4);
             this.pnlTrangThai.Name = "pnlTrangThai";
             this.pnlTrangThai.Size = new System.Drawing.Size(532, 188);
             this.pnlTrangThai.TabIndex = 5;
@@ -705,14 +712,16 @@
             // 
             // pnlChuyenCanLop
             // 
+            this.pnlChuyenCanLop.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.pnlChuyenCanLop.BackColor = System.Drawing.Color.White;
             this.pnlChuyenCanLop.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.pnlChuyenCanLop.Controls.Add(this.dgvChuyencan);
             this.pnlChuyenCanLop.Controls.Add(this.lblChuyenCanTitle);
-            this.pnlChuyenCanLop.Location = new System.Drawing.Point(780, 245);
-            this.pnlChuyenCanLop.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.pnlChuyenCanLop.Location = new System.Drawing.Point(544, 186);
+            this.pnlChuyenCanLop.Margin = new System.Windows.Forms.Padding(4);
             this.pnlChuyenCanLop.Name = "pnlChuyenCanLop";
-            this.pnlChuyenCanLop.Size = new System.Drawing.Size(557, 188);
+            this.pnlChuyenCanLop.Size = new System.Drawing.Size(532, 188);
             this.pnlChuyenCanLop.TabIndex = 6;
             // 
             // dgvChuyencan
@@ -723,7 +732,7 @@
             this.dgvChuyencan.Name = "dgvChuyencan";
             this.dgvChuyencan.RowHeadersWidth = 62;
             this.dgvChuyencan.RowTemplate.Height = 28;
-            this.dgvChuyencan.Size = new System.Drawing.Size(516, 120);
+            this.dgvChuyencan.Size = new System.Drawing.Size(475, 120);
             this.dgvChuyencan.TabIndex = 2;
             // 
             // lblChuyenCanTitle
@@ -743,10 +752,10 @@
             this.pnlBangLop.Controls.Add(this.dgvSiSoLopvaChuyencan);
             this.pnlBangLop.Controls.Add(this.panel5);
             this.pnlBangLop.Controls.Add(this.lblBangLopTitle);
-            this.pnlBangLop.Location = new System.Drawing.Point(23, 444);
-            this.pnlBangLop.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.pnlBangLop.Location = new System.Drawing.Point(4, 382);
+            this.pnlBangLop.Margin = new System.Windows.Forms.Padding(4);
             this.pnlBangLop.Name = "pnlBangLop";
-            this.pnlBangLop.Size = new System.Drawing.Size(1314, 394);
+            this.pnlBangLop.Size = new System.Drawing.Size(1073, 462);
             this.pnlBangLop.TabIndex = 7;
             // 
             // dgvSiSoLopvaChuyencan
@@ -756,14 +765,14 @@
             this.dgvSiSoLopvaChuyencan.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvSiSoLopvaChuyencan.BackgroundColor = System.Drawing.Color.White;
             this.dgvSiSoLopvaChuyencan.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(246)))), ((int)(((byte)(248)))), ((int)(((byte)(252)))));
-            dataGridViewCellStyle1.Font = new System.Drawing.Font("Segoe UI", 9F);
-            dataGridViewCellStyle1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(83)))), ((int)(((byte)(101)))), ((int)(((byte)(128)))));
-            dataGridViewCellStyle1.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle1.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgvSiSoLopvaChuyencan.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
+            dataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle4.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(246)))), ((int)(((byte)(248)))), ((int)(((byte)(252)))));
+            dataGridViewCellStyle4.Font = new System.Drawing.Font("Segoe UI", 9F);
+            dataGridViewCellStyle4.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(83)))), ((int)(((byte)(101)))), ((int)(((byte)(128)))));
+            dataGridViewCellStyle4.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle4.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle4.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvSiSoLopvaChuyencan.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle4;
             this.dgvSiSoLopvaChuyencan.ColumnHeadersHeight = 34;
             this.dgvSiSoLopvaChuyencan.EnableHeadersVisualStyles = false;
             this.dgvSiSoLopvaChuyencan.Location = new System.Drawing.Point(21, 98);
@@ -779,7 +788,7 @@
             // 
             this.panel5.Controls.Add(this.lbltenlop);
             this.panel5.Controls.Add(this.cbochonlop);
-            this.panel5.Location = new System.Drawing.Point(14, 33);
+            this.panel5.Location = new System.Drawing.Point(14, 42);
             this.panel5.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.panel5.Name = "panel5";
             this.panel5.Size = new System.Drawing.Size(1032, 61);
@@ -814,11 +823,30 @@
             this.lblBangLopTitle.TabIndex = 0;
             this.lblBangLopTitle.Text = "Sĩ số và tỷ lệ chuyên cần chi tiết";
             // 
+            // flowLayoutPanel1
+            // 
+            this.flowLayoutPanel1.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.flowLayoutPanel1.AutoSize = true;
+            this.flowLayoutPanel1.Controls.Add(this.pnlFilters);
+            this.flowLayoutPanel1.Controls.Add(this.pnlKpiChuyenCan);
+            this.flowLayoutPanel1.Controls.Add(this.pnlKpiHocPhi);
+            this.flowLayoutPanel1.Controls.Add(this.pnlKpiSiSo);
+            this.flowLayoutPanel1.Controls.Add(this.pnlKpiHocVien);
+            this.flowLayoutPanel1.Controls.Add(this.pnlTrangThai);
+            this.flowLayoutPanel1.Controls.Add(this.pnlChuyenCanLop);
+            this.flowLayoutPanel1.Controls.Add(this.pnlBangLop);
+            this.flowLayoutPanel1.Location = new System.Drawing.Point(3, 62);
+            this.flowLayoutPanel1.Name = "flowLayoutPanel1";
+            this.flowLayoutPanel1.Size = new System.Drawing.Size(1105, 848);
+            this.flowLayoutPanel1.TabIndex = 11;
+            // 
             // FrmThongkebaocao
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1631, 607);
+            this.ClientSize = new System.Drawing.Size(1631, 903);
             this.Controls.Add(this.pnlContent);
             this.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.Name = "FrmThongkebaocao";
@@ -843,6 +871,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.dgvSiSoLopvaChuyencan)).EndInit();
             this.panel5.ResumeLayout(false);
             this.panel5.PerformLayout();
+            this.flowLayoutPanel1.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }
@@ -904,5 +933,6 @@
         private System.Windows.Forms.Label lbltenlop;
         private System.Windows.Forms.DataGridView dgvTrangthai;
         private System.Windows.Forms.DataGridView dgvChuyencan;
+        private System.Windows.Forms.FlowLayoutPanel flowLayoutPanel1;
     }
 }

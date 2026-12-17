@@ -346,14 +346,15 @@ namespace BTL_NET.form.Danh_muc
             }
             //Kiểm tra tuổi của nhân viên
             DateTime ns = Convert.ToDateTime(KimThiLan.ConvertDateTime(mskNgaysinh.Text));
-            if (DateTime.Now.Year - ns.Year < 18)
+            int tuoi = DateTime.Today.Year - ns.Year;
+            if (ns.Date > DateTime.Today.AddYears(-tuoi)) tuoi--;
+            if (tuoi < 18)
             {
                 MessageBox.Show("Nhân viên phải đủ 18 tuổi! Nhập lại ngày sinh", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 mskNgaysinh.Text = "";
                 mskNgaysinh.Focus();
                 return;
             }
-
             if (!mskSDT.MaskCompleted)
             {
                 MessageBox.Show("Bạn phải nhập đầy đủ số điện thoại của nhân viên", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);

@@ -106,7 +106,7 @@ namespace BTL_NET.form
 
         private void btnThuHocPhi_Click(object sender, EventArgs e)
         {
-            OpenForm?.Invoke(new BTL_NET.form.Ke_toan.FrmThuhocphi());
+            OpenForm?.Invoke(new BTL_NET.form.Ke_toan.FrmThuhocphi(Nguoidung));
         }
 
         private void btnQLTuyenSinh_Click(object sender, EventArgs e)
@@ -121,7 +121,7 @@ namespace BTL_NET.form
 
         private void btnMucHocPhi_Click(object sender, EventArgs e)
         {
-            OpenForm?.Invoke(new BTL_NET.form.Ke_toan.FrmMuchocphi());
+            OpenForm?.Invoke(new BTL_NET.form.Ke_toan.FrmMuchocphi(Nguoidung));
         }
 
         private void btnQLTaiKhoan_Click(object sender, EventArgs e)

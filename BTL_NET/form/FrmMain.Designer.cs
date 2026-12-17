@@ -81,12 +81,13 @@
             this.lblTenvaitro.AutoSize = true;
             this.lblTenvaitro.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblTenvaitro.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(44)))), ((int)(((byte)(74)))));
-            this.lblTenvaitro.Location = new System.Drawing.Point(1308, 23);
+            this.lblTenvaitro.Location = new System.Drawing.Point(1256, 23);
             this.lblTenvaitro.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblTenvaitro.Name = "lblTenvaitro";
             this.lblTenvaitro.Size = new System.Drawing.Size(74, 28);
             this.lblTenvaitro.TabIndex = 4;
             this.lblTenvaitro.Text = "Admin";
+            this.lblTenvaitro.Click += new System.EventHandler(this.lblTenvaitro_Click);
             // 
             // lblWelcome
             // 
@@ -104,12 +105,13 @@
             this.picAnh.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.picAnh.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(192)))), ((int)(((byte)(255)))));
             this.picAnh.Image = ((System.Drawing.Image)(resources.GetObject("picAnh.Image")));
-            this.picAnh.Location = new System.Drawing.Point(1240, 12);
+            this.picAnh.Location = new System.Drawing.Point(1188, 12);
             this.picAnh.Name = "picAnh";
             this.picAnh.Size = new System.Drawing.Size(61, 58);
             this.picAnh.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.picAnh.TabIndex = 3;
             this.picAnh.TabStop = false;
+            this.picAnh.Click += new System.EventHandler(this.picAnh_Click);
             // 
             // lblTennguoidung
             // 
