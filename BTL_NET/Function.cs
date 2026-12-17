@@ -1,5 +1,6 @@
-using System;
+﻿using System;
 using System.Data;
+using System.Configuration;
 using System.Data.Common;
 using System.Data.SqlClient;
 using System.Windows.Forms;
@@ -13,22 +14,37 @@ namespace BTL_NET
 
         public static void Connect()
         {
+            if (Conn != null && Conn.State == ConnectionState.Open)
+            {
+                return;
+            }
+
             //Thiết lập giá trị cho chuỗi kết nối
-            connString = "Data Source=Sooly;Initial Catalog=Quan_ly_Khoa_Hoc;Integrated Security=True;Encrypt=False";
-            Conn = new SqlConnection();        //Cấp phát đối tượng
-            Conn.ConnectionString = connString; 		//Kết nối
+            connString = "Data Source = MYSELF\\KIMTHILAN; Initial Catalog = Quan_ly_Khoa_Hoc; Integrated Security = True; Encrypt = False";
+            //connString = "Data Source=OIDOIOI\\SQLEXPRESS;Initial Catalog=Quan_ly_Khoa_Hoc;Integrated Security=True;Encrypt=True;TrustServerCertificate=True";
+            if (Conn != null)
+            {
+                Conn.Dispose();
+            }
+
+            Conn = new SqlConnection(connString);
             Conn.Open();
-            //MessageBox.Show("Kết nối thành công", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
         public static void Disconnect()
         {
+            if (Conn == null)
+            {
+                return;
+            }
+
             if (Conn.State == ConnectionState.Open)
             {
                 Conn.Close();
-                Conn.Dispose();
-                Conn = null;
             }
+
+            Conn.Dispose();
+            Conn = null;
         }
         //public static SqlConnection Conn;
         public static DataTable GetDataToTable(string sql)

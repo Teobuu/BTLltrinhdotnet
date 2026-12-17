@@ -1,10 +1,10 @@
-﻿using System;
+using System;
 using System.Data;
 using System.Drawing;
 using System.Globalization;
 using System.Windows.Forms;
 
-namespace BTL_NET.form
+namespace BTL_NET.form.Ke_toan
 {
     public partial class FrmMuchocphi : Form
     {
@@ -423,9 +423,6 @@ namespace BTL_NET.form
             BatTatNhap(false);
         }
 
-        private void FrmMuchocphi_Load(object sender, EventArgs e)
-        {
-
-        }
     }
 }
+
