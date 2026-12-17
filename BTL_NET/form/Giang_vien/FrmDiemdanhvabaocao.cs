@@ -137,9 +137,8 @@ namespace BTL_NET.form.Giang_vien
             if (SoHV == "0")
             {
                 MessageBox.Show("Lớp này chưa có học viên!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                return;
             }
-            KimThiLan.FillCombo("select MaLichHoc, N'Buổi ' + cast(BuoiSo as nvarchar) as TenBuoi from Lich_Hoc where MaLop = " + MaLop + " and NgayHoc <= cast(getdate() as date) order by BuoiSo", cboBuoihoc, "MaLichHoc", "TenBuoi");
+            KimThiLan.FillCombo("select MaLichHoc, N'Buổi ' + cast(BuoiSo as nvarchar) as TenBuoi from Lich_Hoc where MaLop = " + MaLop + " order by BuoiSo", cboBuoihoc, "MaLichHoc", "TenBuoi");
             cboBuoihoc.SelectedIndex = -1;
             cboBuoihoc.Enabled = true;
         }
