@@ -74,6 +74,8 @@ namespace BTL_NET.form
             //Phân quyền CRUD cho các nút trên Form
             if (!FuncPhanquyen.KiemTraQuyen(Nguoidung, DoiTuong.HocVien, ThaoTac.Xem))
             {
+                MessageBox.Show("Bạn không có quyền truy cập chức năng quản lý học viên!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                Close();
                 return;
             }
 
@@ -167,9 +169,9 @@ namespace BTL_NET.form
                 return;
             }
             DateTime ns = Convert.ToDateTime(KimThiLan.ConvertDateTime(mskNgaysinh.Text));
-            if (ns > DateTime.Now)
+            if (ns.Date >= DateTime.Today)
             {
-                MessageBox.Show("Ngày sinh không được lớn hơn ngày hiện tại!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show("Ngày sinh phải nhỏ hơn ngày hiện tại!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 mskNgaysinh.Text = "";
                 mskNgaysinh.Focus();
                 return;
@@ -238,13 +240,14 @@ namespace BTL_NET.form
                 return;
             }
             DateTime ns = Convert.ToDateTime(KimThiLan.ConvertDateTime(mskNgaysinh.Text));
-            if (ns > DateTime.Now)
+            if (ns.Date >= DateTime.Today)
             {
-                MessageBox.Show("Ngày sinh không được lớn hơn ngày hiện tại!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show("Ngày sinh phải nhỏ hơn ngày hiện tại!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 mskNgaysinh.Text = "";
                 mskNgaysinh.Focus();
                 return;
             }
+
             if (!mskSDT.MaskCompleted)
             {
                 MessageBox.Show("Bạn phải nhập đầy đủ số điện thoại của học viên", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -275,9 +278,9 @@ namespace BTL_NET.form
                 return;
 
             // 2. Kiểm tra dữ liệu
-            if (tblHocvien.Rows.Count == 0)
+            if (dgridHocvien.Rows.Count == 0 || dgridHocvien.CurrentRow == null)
             {
-                MessageBox.Show("Không còn dữ liệu!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show("Không có dữ liệu!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
 
