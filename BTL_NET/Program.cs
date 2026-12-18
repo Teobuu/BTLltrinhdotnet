@@ -1,4 +1,4 @@
-﻿using BTL_NET.form;
+using BTL_NET.form;
 using System;
 using System.Collections.Generic;
 using System.Linq;

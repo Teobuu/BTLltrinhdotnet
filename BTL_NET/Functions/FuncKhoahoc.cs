@@ -7,8 +7,6 @@ namespace BTL_NET.Functions
 {
     internal class FuncKhoahoc
     {
-        // Biến dùng khi chạy test lẻ từ Program.cs (khi ghép vào FrmMain thì tự đọc từ lblTenvaitro)
-
         // Sự kiện đồng bộ dữ liệu khi danh mục Khóa học thay đổi (để FrmLophoc tự làm mới ComboBox)
         public static event Action DuLieuKhoaHocThayDoi;
 
@@ -18,9 +16,21 @@ namespace BTL_NET.Functions
             if (handler != null) handler();
         }
 
-        // Tự động lấy vai trò: ưu tiên VaiTroTest (lúc test lẻ), nếu trống thì đọc từ FrmMain đang mở
-        private static BTL_NET.Models.Users TaiKhoanHienTai =>
-            (Application.OpenForms["FrmMain"] as BTL_NET.form.FrmMain)?.TaiKhoanHienTai;
+        // Tự động lấy thông tin tài khoản hiện đang đăng nhập từ FrmMain
+        private static BTL_NET.Models.Users TaiKhoanHienTai
+        {
+            get
+            {
+                BTL_NET.form.FrmMain main = Application.OpenForms["FrmMain"] as BTL_NET.form.FrmMain;
+                if (main != null) return main.TaiKhoanHienTai;
+                foreach (Form f in Application.OpenForms)
+                {
+                    main = f as BTL_NET.form.FrmMain;
+                    if (main != null) return main.TaiKhoanHienTai;
+                }
+                return null;
+            }
+        }
 
         public static string LayVaiTroHienTai()
         {

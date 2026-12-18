@@ -13,7 +13,7 @@ namespace BTL_NET.form
         // Quản lý chế độ hoạt động
         private enum CheDo
         {
-            Xem, Them,Sua
+            Xem, Them, Sua
         }
 
         // Các biến trạng thái
@@ -36,11 +36,25 @@ namespace BTL_NET.form
             InitializeComponent();
             Nguoidung = user;
             DongBoCoChuGiaoDien();
+
+            // Gắn đầy đủ sự kiện thao tác cho toàn bộ điều khiển trên form
+            this.btnTim.Click += new EventHandler(this.btnTim_Click);
+            this.btnLamMoi.Click += new EventHandler(this.btnLamMoi_Click);
+            this.btnXemLop.Click += new EventHandler(this.btnXemLop_Click);
+            this.txtTim.KeyDown += new KeyEventHandler(this.txtTim_KeyDown);
+            this.dgvKhoaHoc.SelectionChanged += new EventHandler(this.dgvKhoaHoc_SelectionChanged);
+            this.dgvKhoaHoc.CellClick += new DataGridViewCellEventHandler(this.dgvKhoaHoc_CellClick);
+            this.btnThem.Click += new EventHandler(this.btnThem_Click);
+            this.btnSua.Click += new EventHandler(this.btnSua_Click);
+            this.btnXoa.Click += new EventHandler(this.btnXoa_Click);
+            this.btnLuu.Click += new EventHandler(this.btnLuu_Click);
+            this.btnHuy.Click += new EventHandler(this.btnHuy_Click);
+            this.FormClosed += new FormClosedEventHandler(this.FrmKhoahoc_FormClosed);
         }
 
         private void ApDungPhanQuyen()
         {
-            FuncPhanquyen.ApDungQuyenCRUD(Nguoidung,DoiTuong.KhoaHoc, btnThem,btnSua,btnXoa);
+            FuncPhanquyen.ApDungQuyenCRUD(Nguoidung, DoiTuong.KhoaHoc, btnThem, btnSua, btnXoa);
         }
         // Đồng bộ cỡ chữ giống FrmLophoc: nhãn 10pt, ô nhập liệu 11pt
         private void DongBoCoChuGiaoDien()
@@ -219,11 +233,15 @@ namespace BTL_NET.form
 
         private void btnTim_Click(object sender, EventArgs e)
         {
+            if (!FuncPhanquyen.KiemTraQuyen(Nguoidung, DoiTuong.KhoaHoc, ThaoTac.Xem))
+                return;
             LoadDanhSach(0);
         }
 
         private void btnLamMoi_Click(object sender, EventArgs e)
         {
+            if (!FuncPhanquyen.KiemTraQuyen(Nguoidung, DoiTuong.KhoaHoc, ThaoTac.Xem))
+                return;
             txtTim.Clear();
             LoadDanhSach(0);
         }
@@ -258,7 +276,7 @@ namespace BTL_NET.form
                 LoadDanhSach(0);
             }
         }
-        
+
 
         // =====================================================================
         // 3. CHI TIẾT DÒNG ĐANG CHỌN & TRẠNG THÁI GIAO DIỆN
@@ -266,6 +284,13 @@ namespace BTL_NET.form
         private void dgvKhoaHoc_SelectionChanged(object sender, EventArgs e)
         {
             if (dangNap || cheDo != CheDo.Xem) return;
+            HienThiChiTiet();
+            CapNhatGiaoDien();
+        }
+
+        private void dgvKhoaHoc_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0 || dangNap || cheDo != CheDo.Xem) return;
             HienThiChiTiet();
             CapNhatGiaoDien();
         }
@@ -539,19 +564,19 @@ namespace BTL_NET.form
 
             switch (Convert.ToString(nut.Tag))
             {
-                case "outline":
-                    nut.BackColor = Color.White;
-                    nut.ForeColor = Color.FromArgb(17, 44, 74);
-                    nut.FlatAppearance.BorderSize = 1;
+                case "blue":
+                    nut.BackColor = Color.RoyalBlue;
+                    nut.ForeColor = Color.White;
+                    nut.FlatAppearance.BorderSize = 0;
+                    break;
+                case "orange":
+                    nut.BackColor = Color.DarkOrange;
+                    nut.ForeColor = Color.White;
+                    nut.FlatAppearance.BorderSize = 0;
                     break;
                 case "danger":
-                    nut.BackColor = Color.White;
-                    nut.ForeColor = Color.FromArgb(200, 40, 40);
-                    nut.FlatAppearance.BorderSize = 1;
-                    break;
-                case "accent":
-                    nut.BackColor = Color.FromArgb(40, 120, 184);
-                    nut.ForeColor = Color.White;
+                    nut.BackColor = Color.MistyRose;
+                    nut.ForeColor = Color.Black;
                     nut.FlatAppearance.BorderSize = 0;
                     break;
                 default:
@@ -573,24 +598,8 @@ namespace BTL_NET.form
             MessageBox.Show("Có lỗi xảy ra: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
 
-        private void btnTim_Click_1(object sender, EventArgs e)
-        {
-            if (!FuncPhanquyen.KiemTraQuyen(Nguoidung, DoiTuong.KhoaHoc, ThaoTac.Xem))
-                return;
 
-            LoadDanhSach(0);
-        }
 
-        private void btnLamMoi_Click_1(object sender, EventArgs e)
-        {
-        
-            if (!FuncPhanquyen.KiemTraQuyen(Nguoidung, DoiTuong.KhoaHoc, ThaoTac.Xem))
-                return;
-
-            txtTim.Clear();
-            LoadDanhSach(0);
-        }
-    
     }
 }
 
