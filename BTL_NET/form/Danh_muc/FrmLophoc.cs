@@ -34,7 +34,7 @@ namespace BTL_NET.form
         private Users Nguoidung;
         private void ApDungPhanQuyen()
         {
-            FuncPhanquyen.ApDungQuyenCRUD(Nguoidung, DoiTuong.LopHoc, btnThem, btnSua, null);
+            FuncPhanquyen.ApDungQuyenCRUD( Nguoidung,DoiTuong.LopHoc, btnThem, btnSua,null);
         }
 
         public FrmLophoc()
@@ -58,7 +58,6 @@ namespace BTL_NET.form
             this.mskNgayBatDau.TextChanged += new EventHandler(this.NgayHoc_TextChanged);
             this.mskNgayKetThuc.TextChanged += new EventHandler(this.NgayHoc_TextChanged);
             this.dgvLopHoc.SelectionChanged += new EventHandler(this.dgvLopHoc_SelectionChanged);
-            this.dgvLopHoc.CellClick += new DataGridViewCellEventHandler(this.dgvLopHoc_CellClick);
             this.FormClosed += new FormClosedEventHandler(this.FrmLophoc_FormClosed);
         }
 
@@ -121,9 +120,7 @@ namespace BTL_NET.form
         // =====================================================================
         private void FrmLophoc_Load(object sender, EventArgs e)
         {
-            Function.Connect();
-
-            if (!FuncPhanquyen.KiemTraQuyen(Nguoidung, DoiTuong.LopHoc, ThaoTac.Xem))
+            if (!FuncPhanquyen.KiemTraQuyen( Nguoidung,DoiTuong.LopHoc,ThaoTac.Xem))
             {
                 this.Close();
                 return;
@@ -307,7 +304,7 @@ namespace BTL_NET.form
             CapNhatTrangThaiTuDongTheoNgay();
         }
 
-        // Tự động gợi ý RadioButton Trạng thái theo NgayBatDau & NgayKetThuc (Admin vẫn được chọn lại thủ công)
+        // Tự động chọn RadioButton Trạng thái theo NgayBatDau & NgayKetThuc (người dùng không sửa tay)
         private void CapNhatTrangThaiTuDongTheoNgay()
         {
             DateTime khaiGiang, ketThuc;
@@ -325,14 +322,6 @@ namespace BTL_NET.form
             rdoDangTuyenSinh.Checked = (tinhTrang == FuncLophoc.TT_TUYEN_SINH);
             rdoDangDienRa.Checked = (tinhTrang == FuncLophoc.TT_DIEN_RA);
             rdoDaKetThuc.Checked = (tinhTrang == FuncLophoc.TT_KET_THUC);
-        }
-
-        private string LayTrangThaiDangChon()
-        {
-            if (rdoDangTuyenSinh.Checked) return FuncLophoc.TT_TUYEN_SINH;
-            if (rdoDangDienRa.Checked) return FuncLophoc.TT_DIEN_RA;
-            if (rdoDaKetThuc.Checked) return FuncLophoc.TT_KET_THUC;
-            return "";
         }
 
         // =====================================================================
@@ -378,7 +367,7 @@ namespace BTL_NET.form
                     "@MaKhoa", maKhoaLoc,
                     "@MaNV", maGVLoc,
                     "@LaGiangVien", laGiangVien ? 1 : 0,
-                    "@MaTK", Nguoidung != null ? Nguoidung.MaTK : 0);
+                    "@MaTK", Nguoidung.MaTK);
                 dgvLopHoc.RowTemplate.Height = 36;
                 dgvLopHoc.DataSource = bangLop;
                 CauHinhLuoi();
@@ -408,6 +397,7 @@ namespace BTL_NET.form
             // Tăng cỡ chữ bảng dữ liệu lên 10pt và chiều cao dòng thoáng hơn
             dgvLopHoc.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             dgvLopHoc.ColumnHeadersDefaultCellStyle.WrapMode = DataGridViewTriState.False;
+            dgvLopHoc.Columns["MaLopHT"].MinimumWidth = 75;
             dgvLopHoc.DefaultCellStyle.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
             dgvLopHoc.ColumnHeadersHeight = 40;
             dgvLopHoc.RowTemplate.Height = 36;
@@ -420,26 +410,17 @@ namespace BTL_NET.form
             dgvLopHoc.Columns["NgayBatDau"].HeaderText = "Khai giảng";
             dgvLopHoc.Columns["TinhTrang"].HeaderText = "Trạng thái";
 
-            dgvLopHoc.Columns["MaLopHT"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
             dgvLopHoc.Columns["NgayBatDau"].DefaultCellStyle.Format = "dd/MM/yyyy";
             dgvLopHoc.Columns["SiSo"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
             dgvLopHoc.Columns["NgayBatDau"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
 
-            dgvLopHoc.Columns["MaLopHT"].MinimumWidth = 68;
-            dgvLopHoc.Columns["TenLop"].MinimumWidth = 135;
-            dgvLopHoc.Columns["TenKhoaHoc"].MinimumWidth = 140;
-            dgvLopHoc.Columns["GiangVien"].MinimumWidth = 120;
-            dgvLopHoc.Columns["SiSo"].MinimumWidth = 65;
-            dgvLopHoc.Columns["NgayBatDau"].MinimumWidth = 96;
-            dgvLopHoc.Columns["TinhTrang"].MinimumWidth = 122;
-
-            dgvLopHoc.Columns["MaLopHT"].FillWeight = 68;
-            dgvLopHoc.Columns["TenLop"].FillWeight = 140;
-            dgvLopHoc.Columns["TenKhoaHoc"].FillWeight = 145;
-            dgvLopHoc.Columns["GiangVien"].FillWeight = 125;
-            dgvLopHoc.Columns["SiSo"].FillWeight = 68;
-            dgvLopHoc.Columns["NgayBatDau"].FillWeight = 96;
-            dgvLopHoc.Columns["TinhTrang"].FillWeight = 125;
+            dgvLopHoc.Columns["MaLopHT"].FillWeight = 62;
+            dgvLopHoc.Columns["TenLop"].FillWeight = 148;
+            dgvLopHoc.Columns["TenKhoaHoc"].FillWeight = 152;
+            dgvLopHoc.Columns["GiangVien"].FillWeight = 122;
+            dgvLopHoc.Columns["SiSo"].FillWeight = 62;
+            dgvLopHoc.Columns["NgayBatDau"].FillWeight = 94;
+            dgvLopHoc.Columns["TinhTrang"].FillWeight = 115;
 
             foreach (string ten in new string[] { "MaLop", "MaKhoa", "MaNV", "SiSoHienTai", "SiSoToiDa", "NgayKetThuc" })
             {
@@ -475,14 +456,14 @@ namespace BTL_NET.form
 
         private void btnLoc_Click(object sender, EventArgs e)
         {
-            if (!FuncPhanquyen.KiemTraQuyen(Nguoidung, DoiTuong.LopHoc, ThaoTac.Xem))
+            if (!FuncPhanquyen.KiemTraQuyen( Nguoidung, DoiTuong.LopHoc, ThaoTac.Xem))
                 return;
             LoadDanhSach(0);
         }
 
         private void btnLamMoi_Click(object sender, EventArgs e)
         {
-            if (!FuncPhanquyen.KiemTraQuyen(Nguoidung, DoiTuong.LopHoc, ThaoTac.Xem))
+            if (!FuncPhanquyen.KiemTraQuyen( Nguoidung, DoiTuong.LopHoc, ThaoTac.Xem))
                 return;
 
             try
@@ -534,13 +515,6 @@ namespace BTL_NET.form
         private void dgvLopHoc_SelectionChanged(object sender, EventArgs e)
         {
             if (dangNap || cheDo != CheDo.Xem) return;
-            HienThiChiTiet();
-            CapNhatGiaoDien();
-        }
-
-        private void dgvLopHoc_CellClick(object sender, DataGridViewCellEventArgs e)
-        {
-            if (e.RowIndex < 0 || dangNap || cheDo != CheDo.Xem) return;
             HienThiChiTiet();
             CapNhatGiaoDien();
         }
@@ -629,8 +603,7 @@ namespace BTL_NET.form
             txtSiSoHienTai.ReadOnly = true;
             txtSiSoHienTai.BackColor = Color.FromArgb(240, 244, 248);
 
-            // Cho Admin chọn trạng thái lớp khi Thêm/Sửa
-            grpTrangThai.Enabled = dangNhap;
+            grpTrangThai.Enabled = false;
 
             // Các trường được phép chỉnh sửa
             txtTenLop.ReadOnly = !dangNhap;
@@ -767,6 +740,7 @@ namespace BTL_NET.form
                 return;
             }
             cheDo = CheDo.Sua;
+            CapNhatTrangThaiTuDongTheoNgay();
             CapNhatGiaoDien();
             txtTenLop.Focus();
         }
@@ -787,7 +761,7 @@ namespace BTL_NET.form
             }
             else if (cheDo == CheDo.Sua)
             {
-                if (!FuncPhanquyen.KiemTraQuyen(Nguoidung, DoiTuong.LopHoc, ThaoTac.Sua))
+                if (!FuncPhanquyen.KiemTraQuyen( Nguoidung, DoiTuong.LopHoc, ThaoTac.Sua))
                     return;
             }
             else
@@ -823,13 +797,9 @@ namespace BTL_NET.form
                 return;
             }
 
-            // Lấy đúng trạng thái Admin đang chọn (không tự động ghi đè)
-            string tinhTrang = LayTrangThaiDangChon();
-            if (tinhTrang == "")
-            {
-                Canh("Bạn phải chọn trạng thái lớp học!", grpTrangThai);
-                return;
-            }
+            // Trạng thái luôn được tính tự động từ NgayBatDau & NgayKetThuc (không cho sửa tay)
+            string tinhTrang = FuncLophoc.TinhTrangThaiLop(khaiGiang, ketThuc);
+            HienThiRadioTrangThai(tinhTrang);
 
             int maKhoa = Convert.ToInt32(cboKhoaHoc.SelectedValue);
             int maGV = Convert.ToInt32(cboGiangVien.SelectedValue);
@@ -905,9 +875,9 @@ namespace BTL_NET.form
                 {
                     int soDong = FuncLophoc.ChayLenh(
                         "UPDATE LOP_HOC SET TenLop = @TenLop, SiSoToiDa = @SiSoToiDa, NgayBatDau = @NgayBatDau, " +
-                        "NgayKetThuc = @NgayKetThuc, TinhTrang = @TinhTrang, MaKhoa = @MaKhoa, MaNV = @MaNV WHERE MaLop = @MaLop",
+                        "NgayKetThuc = @NgayKetThuc, MaKhoa = @MaKhoa, MaNV = @MaNV WHERE MaLop = @MaLop",
                         "@TenLop", tenLop, "@SiSoToiDa", soToiDa, "@NgayBatDau", khaiGiang, "@NgayKetThuc", ketThuc,
-                        "@TinhTrang", tinhTrang, "@MaKhoa", maKhoa, "@MaNV", maGV, "@MaLop", maLop);
+                        "@MaKhoa", maKhoa, "@MaNV", maGV, "@MaLop", maLop);
                     if (soDong == 0)
                     {
                         MessageBox.Show("Không tìm thấy lớp cần sửa!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -1013,19 +983,19 @@ namespace BTL_NET.form
 
             switch (Convert.ToString(nut.Tag))
             {
-                case "blue":
-                    nut.BackColor = Color.RoyalBlue;
-                    nut.ForeColor = Color.White;
-                    nut.FlatAppearance.BorderSize = 0;
-                    break;
-                case "orange":
-                    nut.BackColor = Color.DarkOrange;
-                    nut.ForeColor = Color.White;
-                    nut.FlatAppearance.BorderSize = 0;
+                case "outline":
+                    nut.BackColor = Color.White;
+                    nut.ForeColor = Color.FromArgb(17, 44, 74);
+                    nut.FlatAppearance.BorderSize = 1;
                     break;
                 case "danger":
-                    nut.BackColor = Color.MistyRose;
-                    nut.ForeColor = Color.Black;
+                    nut.BackColor = Color.White;
+                    nut.ForeColor = Color.FromArgb(200, 40, 40);
+                    nut.FlatAppearance.BorderSize = 1;
+                    break;
+                case "accent":
+                    nut.BackColor = Color.FromArgb(40, 120, 184);
+                    nut.ForeColor = Color.White;
                     nut.FlatAppearance.BorderSize = 0;
                     break;
                 default:
@@ -1047,7 +1017,7 @@ namespace BTL_NET.form
             MessageBox.Show("Có lỗi xảy ra: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
 
-
+       
     }
 }
 

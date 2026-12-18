@@ -78,7 +78,7 @@ namespace BTL_NET.form
             // 
             // pnlChucnang
             // 
-            this.pnlChucnang.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
+            this.pnlChucnang.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.pnlChucnang.BackColor = System.Drawing.Color.White;
             this.pnlChucnang.Controls.Add(this.lblTim);
@@ -119,11 +119,8 @@ namespace BTL_NET.form
             this.btnTim.Size = new System.Drawing.Size(112, 42);
             this.btnTim.TabIndex = 2;
             this.btnTim.Text = "Tìm kiếm";
-            this.btnTim.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnTim.FlatAppearance.BorderSize = 0;
-            this.btnTim.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnTim.Tag = "navy";
             this.btnTim.UseVisualStyleBackColor = false;
+            this.btnTim.Click += new System.EventHandler(this.btnTim_Click_1);
             // 
             // btnLamMoi
             // 
@@ -135,16 +132,13 @@ namespace BTL_NET.form
             this.btnLamMoi.Size = new System.Drawing.Size(101, 42);
             this.btnLamMoi.TabIndex = 3;
             this.btnLamMoi.Text = "Làm mới";
-            this.btnLamMoi.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnLamMoi.FlatAppearance.BorderSize = 0;
-            this.btnLamMoi.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnLamMoi.Tag = "orange";
             this.btnLamMoi.UseVisualStyleBackColor = false;
+            this.btnLamMoi.Click += new System.EventHandler(this.btnLamMoi_Click_1);
             // 
             // grpDanhSach
             // 
-            this.grpDanhSach.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
-            | System.Windows.Forms.AnchorStyles.Left)
+            this.grpDanhSach.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.grpDanhSach.BackColor = System.Drawing.Color.White;
             this.grpDanhSach.Controls.Add(this.lblTongSo);
@@ -180,10 +174,6 @@ namespace BTL_NET.form
             this.btnXemLop.TabIndex = 1;
             this.btnXemLop.Text = "Lớp học";
             this.toolTip1.SetToolTip(this.btnXemLop, "Mở danh sách lớp học lọc theo khóa học đang chọn");
-            this.btnXemLop.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnXemLop.FlatAppearance.BorderSize = 0;
-            this.btnXemLop.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnXemLop.Tag = "navy";
             this.btnXemLop.UseVisualStyleBackColor = false;
             // 
             // dgvKhoaHoc
@@ -191,8 +181,8 @@ namespace BTL_NET.form
             this.dgvKhoaHoc.AllowUserToAddRows = false;
             this.dgvKhoaHoc.AllowUserToDeleteRows = false;
             this.dgvKhoaHoc.AllowUserToResizeRows = false;
-            this.dgvKhoaHoc.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
-            | System.Windows.Forms.AnchorStyles.Left)
+            this.dgvKhoaHoc.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.dgvKhoaHoc.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvKhoaHoc.BackgroundColor = System.Drawing.SystemColors.ButtonFace;
@@ -228,7 +218,7 @@ namespace BTL_NET.form
             // 
             // grpThongTin
             // 
-            this.grpThongTin.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            this.grpThongTin.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.grpThongTin.BackColor = System.Drawing.Color.White;
             this.grpThongTin.Controls.Add(this.lblMaKhoa);
@@ -397,8 +387,8 @@ namespace BTL_NET.form
             // 
             // txtMoTa
             // 
-            this.txtMoTa.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
-            | System.Windows.Forms.AnchorStyles.Left)
+            this.txtMoTa.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.txtMoTa.BackColor = System.Drawing.Color.White;
             this.txtMoTa.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -420,10 +410,6 @@ namespace BTL_NET.form
             this.btnThem.Size = new System.Drawing.Size(100, 43);
             this.btnThem.TabIndex = 6;
             this.btnThem.Text = "Thêm";
-            this.btnThem.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnThem.FlatAppearance.BorderSize = 0;
-            this.btnThem.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnThem.Tag = "blue";
             this.btnThem.UseVisualStyleBackColor = false;
             // 
             // btnSua
@@ -437,10 +423,6 @@ namespace BTL_NET.form
             this.btnSua.Size = new System.Drawing.Size(100, 43);
             this.btnSua.TabIndex = 7;
             this.btnSua.Text = "Sửa";
-            this.btnSua.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnSua.FlatAppearance.BorderSize = 0;
-            this.btnSua.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnSua.Tag = "blue";
             this.btnSua.UseVisualStyleBackColor = false;
             // 
             // btnXoa
@@ -454,10 +436,6 @@ namespace BTL_NET.form
             this.btnXoa.Size = new System.Drawing.Size(100, 43);
             this.btnXoa.TabIndex = 8;
             this.btnXoa.Text = "Xóa";
-            this.btnXoa.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnXoa.FlatAppearance.BorderSize = 0;
-            this.btnXoa.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnXoa.Tag = "danger";
             this.btnXoa.UseVisualStyleBackColor = false;
             // 
             // btnLuu
@@ -471,10 +449,6 @@ namespace BTL_NET.form
             this.btnLuu.Size = new System.Drawing.Size(100, 43);
             this.btnLuu.TabIndex = 9;
             this.btnLuu.Text = "Lưu";
-            this.btnLuu.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnLuu.FlatAppearance.BorderSize = 0;
-            this.btnLuu.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnLuu.Tag = "orange";
             this.btnLuu.UseVisualStyleBackColor = false;
             // 
             // btnHuy
@@ -488,10 +462,6 @@ namespace BTL_NET.form
             this.btnHuy.Size = new System.Drawing.Size(100, 43);
             this.btnHuy.TabIndex = 10;
             this.btnHuy.Text = "Bỏ qua";
-            this.btnHuy.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnHuy.FlatAppearance.BorderSize = 0;
-            this.btnHuy.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnHuy.Tag = "orange";
             this.btnHuy.UseVisualStyleBackColor = false;
             // 
             // FrmKhoahoc
