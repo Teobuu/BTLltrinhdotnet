@@ -28,6 +28,8 @@ namespace BTL_NET.form.NVTS
         int maNVDangNhap;
         DataTable bangDangKy;
         private readonly Users nguoiDung;
+        private readonly Dictionary<Button, Tuple<Color, Color>> mauNutDesigner =
+            new Dictionary<Button, Tuple<Color, Color>>();
 
         // ===== Màu nút =====
         static readonly Color MauXanhDuong = Color.FromArgb(59, 130, 246);
@@ -46,6 +48,8 @@ namespace BTL_NET.form.NVTS
         public FrmQuanlytuyensinh(Users user)
         {
             InitializeComponent();
+            foreach (Button nut in new[] { btnDangKyMoi, btnDuyet, btnTuChoi, btnChuyenLop, btnHuyDangKy })
+                mauNutDesigner[nut] = Tuple.Create(nut.BackColor, nut.ForeColor);
             nguoiDung = user;
             GanSuKien();
             CanGiuaKhung();
@@ -63,14 +67,15 @@ namespace BTL_NET.form.NVTS
             btnChuyenLop.Click += btnChuyenLop_Click;
             btnHuyDangKy.Click += btnHuyDangKy_Click;
 
-            cboLocLop.SelectedValueChanged += BoLoc_Changed;
-            cboLocTrangThai.SelectedValueChanged += BoLoc_Changed;
+            cboLocLop.SelectionChangeCommitted += BoLoc_Changed;
+            cboLocTrangThai.SelectionChangeCommitted += BoLoc_Changed;
             dtpTuNgay.ValueChanged += BoLoc_Changed;
             dtpDenNgay.ValueChanged += BoLoc_Changed;
             txtTim.KeyDown += txtTim_KeyDown;
 
             dgvDangKy.CurrentCellDirtyStateChanged += dgvDangKy_CurrentCellDirtyStateChanged;
             dgvDangKy.SelectionChanged += dgvDangKy_SelectionChanged;
+            dgvDangKy.CurrentCellChanged += dgvDangKy_SelectionChanged;
             dgvDangKy.CellValueChanged += dgvDangKy_CellValueChanged;
         }
 
@@ -268,7 +273,13 @@ namespace BTL_NET.form.NVTS
 
         private bool KiemTraQuyen(ThaoTac thaoTac)
         {
-            return FuncPhanquyen.KiemTraQuyen(nguoiDung,DoiTuong.DangKy,thaoTac);
+            if (nguoiDung == null ||
+                !FuncPhanquyen.KiemTraQuyen(nguoiDung, DoiTuong.DangKy, thaoTac))
+            {
+                ThongBaoKhongQuyen();
+                return false;
+            }
+            return true;
         }
 
         // Cho phép các hộp thoại con kiểm tra lại quyền ngay trước khi ghi CSDL.
@@ -298,20 +309,103 @@ namespace BTL_NET.form.NVTS
                             "Không có quyền", MessageBoxButtons.OK, MessageBoxIcon.Stop);
         }
 
+        internal static void GanTimKiemCombo(ComboBox combo, DataTable bang, string cotTen, string cotMa,
+            Action capNhat = null, bool batDauTrong = false, Action apDung = null)
+        {
+            var tatCa = bang.DefaultView.Cast<DataRowView>().ToArray();
+            combo.DropDownStyle = ComboBoxStyle.DropDown;
+            combo.AutoCompleteMode = AutoCompleteMode.None;
+            combo.IntegralHeight = false;
+            combo.MaxDropDownItems = 5;
+            combo.DropDownHeight = combo.ItemHeight * 5 + 2;
+            combo.DisplayMember = cotTen;
+            combo.ValueMember = cotMa;
+
+            if (!batDauTrong)
+            {
+                combo.Items.AddRange(tatCa);
+                if (combo.Items.Count > 0) combo.SelectedIndex = 0;
+            }
+
+            bool dangLoc = false;
+            combo.TextUpdate += (sender, args) =>
+            {
+                if (dangLoc) return;
+                dangLoc = true;
+                try
+                {
+                    if (combo.SelectedIndex >= combo.Items.Count) combo.SelectedIndex = -1;
+                    string tuKhoa = combo.Text;
+                    int conTro = combo.SelectionStart;
+                    string mau = tuKhoa.Trim();
+                    var ketQua = mau.Length == 0 && batDauTrong
+                        ? new DataRowView[0]
+                        : tatCa.Where(dong => Convert.ToString(dong[cotTen])
+                            .IndexOf(mau, StringComparison.CurrentCultureIgnoreCase) >= 0).ToArray();
+
+                    combo.BeginUpdate();
+                    try
+                    {
+                        combo.SelectedIndex = -1;
+                        combo.Items.Clear();
+                        combo.Items.AddRange(ketQua);
+                        combo.Text = tuKhoa;
+                    }
+                    finally { combo.EndUpdate(); }
+
+                    if (combo.DroppedDown != (ketQua.Length > 0))
+                        combo.DroppedDown = ketQua.Length > 0;
+                    combo.SelectionStart = Math.Min(conTro, tuKhoa.Length);
+                    combo.SelectionLength = 0;
+                    capNhat?.Invoke();
+                }
+                finally { dangLoc = false; }
+            };
+            combo.KeyDown += (sender, args) =>
+            {
+                if (args.KeyCode != Keys.Enter) return;
+                args.SuppressKeyPress = true;
+                if (combo.Items.Count == 0) return;
+                if (LayMaCombo(combo) == null && combo.SelectedIndex < 0)
+                    combo.SelectedIndex = 0;
+                combo.DroppedDown = false;
+                capNhat?.Invoke();
+                if (LayMaCombo(combo) != null) apDung?.Invoke();
+            };
+        }
+
+        internal static DataRowView LayDongCombo(ComboBox combo)
+        {
+            int index = combo.SelectedIndex;
+            return index >= 0 && index < combo.Items.Count ? combo.Items[index] as DataRowView : null;
+        }
+
+        internal static object LayMaCombo(ComboBox combo)
+        {
+            int index = combo.SelectedIndex;
+            if (index < 0 || index >= combo.Items.Count) return null;
+            var dong = combo.Items[index] as DataRowView;
+            if (dong == null || !string.Equals(combo.Text.Trim(), combo.GetItemText(dong).Trim(),
+                StringComparison.CurrentCultureIgnoreCase))
+                return null;
+            return dong[combo.ValueMember];
+        }
+
+        internal static bool DaChonMuc(ComboBox combo)
+        {
+            return LayMaCombo(combo) != null;
+        }
+
         private void NapBoLoc()
         {
             // ComboBox lọc Lớp
             DataTable dtLop = LayBang("SELECT 0 AS MaLop, N'Tất cả lớp' AS TenLop UNION ALL SELECT MaLop, TenLop FROM LOP_HOC ORDER BY MaLop");
-            cboLocLop.DataSource = dtLop;
-            cboLocLop.DisplayMember = "TenLop";
-            cboLocLop.ValueMember = "MaLop";
+            GanTimKiemCombo(cboLocLop, dtLop, "TenLop", "MaLop", apDung: () => LoadDanhSach(0));
             cboLocLop.SelectedIndex = 0;
 
             // ComboBox lọc Trạng thái
             DataTable dtTT = LayBang("SELECT -1 AS MaTrangThai, N'Tất cả trạng thái' AS TenTrangThai UNION ALL SELECT MaTrangThai, TenTrangThai FROM TRANG_THAI_DANG_KY ORDER BY MaTrangThai");
-            cboLocTrangThai.DataSource = dtTT;
-            cboLocTrangThai.DisplayMember = "TenTrangThai";
-            cboLocTrangThai.ValueMember = "MaTrangThai";
+            GanTimKiemCombo(cboLocTrangThai, dtTT, "TenTrangThai", "MaTrangThai", apDung: () => LoadDanhSach(0));
             cboLocTrangThai.SelectedIndex = 0;
         }
 
@@ -327,8 +421,8 @@ namespace BTL_NET.form.NVTS
             {
                 dangNap = true;
 
-                int maLop = (cboLocLop.SelectedValue != null) ? Convert.ToInt32(cboLocLop.SelectedValue) : 0;
-                int maTT = (cboLocTrangThai.SelectedValue != null) ? Convert.ToInt32(cboLocTrangThai.SelectedValue) : -1;
+                int maLop = DaChonMuc(cboLocLop) ? Convert.ToInt32(FrmQuanlytuyensinh.LayMaCombo(cboLocLop)) : 0;
+                int maTT = DaChonMuc(cboLocTrangThai) ? Convert.ToInt32(FrmQuanlytuyensinh.LayMaCombo(cboLocTrangThai)) : -1;
                 object tuNgay = dtpTuNgay.Checked ? (object)dtpTuNgay.Value.Date : DBNull.Value;
                 object denNgay = dtpDenNgay.Checked ? (object)dtpDenNgay.Value.Date : DBNull.Value;
                 string tuKhoa = txtTim.Text.Trim();
@@ -445,6 +539,12 @@ namespace BTL_NET.form.NVTS
 
         private void btnLoc_Click(object sender, EventArgs e)
         {
+            if ((!DaChonMuc(cboLocLop) && !string.IsNullOrWhiteSpace(cboLocLop.Text))
+                || (!DaChonMuc(cboLocTrangThai) && !string.IsNullOrWhiteSpace(cboLocTrangThai.Text)))
+            {
+                MessageBox.Show(this, "Chọn một mục gợi ý hoặc xóa từ khóa để bỏ lọc.", "Bộ lọc");
+                return;
+            }
             LoadDanhSach(0);
         }
 
@@ -535,23 +635,23 @@ namespace BTL_NET.form.NVTS
             bool coQuyenSua = CoQuyen(ThaoTac.Sua);
             bool coQuyenXoa = CoQuyen(ThaoTac.Xoa);
 
-            // Chỉ căn cứ vào điều kiện nghiệp vụ, không căn cứ vào quyền để khóa nút
-            DatNut(btnDangKyMoi, true, MauXanhDuong);
-            DatNut(btnDuyet, choDuyet || coDongTich, MauXanhLa);
-            DatNut(btnTuChoi, choDuyet, MauCam);
-            DatNut(btnChuyenLop, daDuyetHoacDongPhi, MauXanhDam);
-            DatNut(btnHuyDangKy, daDuyetHoacDongPhi, MauDo);
+            DatNut(btnDangKyMoi, coQuyenThem, MauXanhDuong);
+            DatNut(btnDuyet, coQuyenSua && (choDuyet || coDongTich), MauXanhLa);
+            DatNut(btnTuChoi, coQuyenXoa && choDuyet, MauCam);
+            DatNut(btnChuyenLop, coQuyenSua && daDuyetHoacDongPhi, MauXanhDam);
+            DatNut(btnHuyDangKy, coQuyenXoa && daDuyetHoacDongPhi, MauDo);
 
-            // Ô nhập lý do vẫn chỉ cho phép chỉnh sửa khi có quyền từ chối
             txtLyDoTuChoi.ReadOnly = !(coQuyenXoa && choDuyet);
-            txtLyDoTuChoi.BackColor = (coQuyenXoa && choDuyet) ? Color.White: Color.FromArgb(243, 244, 246);
+            txtLyDoTuChoi.BackColor = (coQuyenXoa && choDuyet) ? Color.White : Color.FromArgb(243, 244, 246);
         }
 
         private void DatNut(Button nut, bool bat, Color mauBat)
         {
             nut.Enabled = bat;
-            nut.BackColor = bat ? mauBat : MauTat;
-            nut.ForeColor = bat ? Color.White : MauChuTat;
+            Tuple<Color, Color> mau;
+            bool coMau = mauNutDesigner.TryGetValue(nut, out mau);
+            nut.BackColor = bat ? (coMau ? mau.Item1 : mauBat) : MauTat;
+            nut.ForeColor = bat ? (coMau ? mau.Item2 : Color.White) : MauChuTat;
         }
 
         private List<int> LayDanhSachMaDKDuocTich()
@@ -952,9 +1052,7 @@ namespace BTL_NET.form.NVTS
             DataTable dtHV = parent.LayBang(
                 "SELECT MaHV, CAST(MaHV AS nvarchar(10)) + N' - ' + HoTen + N' (' + SDT + N')' AS HienThi " +
                 "FROM HOC_VIEN ORDER BY HoTen");
-            cboHocVien.DataSource = dtHV;
-            cboHocVien.DisplayMember = "HienThi";
-            cboHocVien.ValueMember = "MaHV";
+            FrmQuanlytuyensinh.GanTimKiemCombo(cboHocVien, dtHV, "HienThi", "MaHV", batDauTrong: true);
 
             dtLop = parent.LayBang(
                 "SELECT l.MaLop, l.TenLop + N' (' + CAST(l.SiSoHienTai AS varchar(10)) + '/' + CAST(l.SiSoToiDa AS varchar(10)) + N')' AS HienThi, " +
@@ -964,9 +1062,7 @@ namespace BTL_NET.form.NVTS
                 "FROM LOP_HOC l " +
                 "WHERE l.TinhTrang = N'Đang tuyển sinh' " +
                 "ORDER BY l.TenLop");
-            cboLopHoc.DataSource = dtLop;
-            cboLopHoc.DisplayMember = "HienThi";
-            cboLopHoc.ValueMember = "MaLop";
+            FrmQuanlytuyensinh.GanTimKiemCombo(cboLopHoc, dtLop, "HienThi", "MaLop", CapNhatThongTinLop, batDauTrong: true);
 
             if (dtLop.Rows.Count > 0) CapNhatThongTinLop();
         }
@@ -978,8 +1074,14 @@ namespace BTL_NET.form.NVTS
 
         private void CapNhatThongTinLop()
         {
-            DataRowView r = cboLopHoc.SelectedItem as DataRowView;
-            if (r == null) return;
+            DataRowView r = FrmQuanlytuyensinh.LayDongCombo(cboLopHoc);
+            if (r == null)
+            {
+                hocPhiHienTai = 0;
+                lblSiSo.Text = "—";
+                lblHocPhi.Text = "—";
+                return;
+            }
 
             int hienTai = Convert.ToInt32(r["SiSoHienTai"]);
             int toiDa = Convert.ToInt32(r["SiSoToiDa"]);
@@ -993,20 +1095,20 @@ namespace BTL_NET.form.NVTS
         private void btnLuu_Click(object sender, EventArgs e)
         {
             if (!parent.XacNhanQuyen(ThaoTac.Them)) return;
-            if (cboHocVien.SelectedValue == null)
+            if (!FrmQuanlytuyensinh.DaChonMuc(cboHocVien))
             {
                 MessageBox.Show("Vui lòng chọn học viên!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
-            if (cboLopHoc.SelectedValue == null)
+            if (!FrmQuanlytuyensinh.DaChonMuc(cboLopHoc))
             {
                 MessageBox.Show("Không có lớp đang tuyển sinh để đăng ký!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
-            DataRowView rLop = cboLopHoc.SelectedItem as DataRowView;
-            int maHV = Convert.ToInt32(cboHocVien.SelectedValue);
-            int maLop = Convert.ToInt32(cboLopHoc.SelectedValue);
+            DataRowView rLop = FrmQuanlytuyensinh.LayDongCombo(cboLopHoc);
+            int maHV = Convert.ToInt32(FrmQuanlytuyensinh.LayMaCombo(cboHocVien));
+            int maLop = Convert.ToInt32(FrmQuanlytuyensinh.LayMaCombo(cboLopHoc));
             int hienTai = Convert.ToInt32(rLop["SiSoHienTai"]);
             int toiDa = Convert.ToInt32(rLop["SiSoToiDa"]);
 
@@ -1142,9 +1244,7 @@ namespace BTL_NET.form.NVTS
                 "ORDER BY TenLop",
                 "@MaKhoa", maKhoa, "@MaLopCu", maLopCu);
 
-            cboLopMoi.DataSource = dt;
-            cboLopMoi.DisplayMember = "HienThi";
-            cboLopMoi.ValueMember = "MaLop";
+            FrmQuanlytuyensinh.GanTimKiemCombo(cboLopMoi, dt, "HienThi", "MaLop", CapNhatTrangThaiLopMoi);
 
             // Tự gợi ý BuoiCuoiCung dựa vào buổi lớn nhất học viên đã điểm danh ở lớp cũ
             object buoiMax = parent.LayMotGiaTri(
@@ -1159,7 +1259,7 @@ namespace BTL_NET.form.NVTS
 
         private void CapNhatTrangThaiLopMoi()
         {
-            DataRowView r = cboLopMoi.SelectedItem as DataRowView;
+            DataRowView r = FrmQuanlytuyensinh.LayDongCombo(cboLopMoi);
             if (r == null)
             {
                 lblTrangThaiLopMoi.Text = "Không có lớp khác cùng khóa học để chuyển!";
@@ -1186,8 +1286,8 @@ namespace BTL_NET.form.NVTS
         private void btnXacNhan_Click(object sender, EventArgs e)
         {
             if (!parent.XacNhanQuyen(ThaoTac.Sua)) return;
-            if (cboLopMoi.SelectedValue == null) return;
-            int maLopMoi = Convert.ToInt32(cboLopMoi.SelectedValue);
+            if (!FrmQuanlytuyensinh.DaChonMuc(cboLopMoi)) return;
+            int maLopMoi = Convert.ToInt32(FrmQuanlytuyensinh.LayMaCombo(cboLopMoi));
             int buoiCuoi = (int)numBuoiCuoi.Value;
             string lyDo = txtLyDo.Text.Trim();
 
@@ -1494,4 +1594,7 @@ namespace BTL_NET.form.NVTS
         }
     }
 }
+
+
+
 
