@@ -16,9 +16,21 @@ namespace BTL_NET.Functions
             if (handler != null) handler();
         }
 
-        // Tự động lấy vai trò từ tài khoản đang đăng nhập trên FrmMain
-        private static BTL_NET.Models.Users TaiKhoanHienTai =>
-            (Application.OpenForms["FrmMain"] as BTL_NET.form.FrmMain)?.TaiKhoanHienTai;
+        // Tự động lấy thông tin tài khoản hiện đang đăng nhập từ FrmMain
+        private static BTL_NET.Models.Users TaiKhoanHienTai
+        {
+            get
+            {
+                BTL_NET.form.FrmMain main = Application.OpenForms["FrmMain"] as BTL_NET.form.FrmMain;
+                if (main != null) return main.TaiKhoanHienTai;
+                foreach (Form f in Application.OpenForms)
+                {
+                    main = f as BTL_NET.form.FrmMain;
+                    if (main != null) return main.TaiKhoanHienTai;
+                }
+                return null;
+            }
+        }
 
         public static string LayVaiTroHienTai()
         {
@@ -37,7 +49,6 @@ namespace BTL_NET.Functions
                 || BTL_NET.Models.Phanquyen.PermissionManager.IsNhanvienTS(user)
                 || BTL_NET.Models.Phanquyen.PermissionManager.IsGiangvien(user);
         }
-
         public static bool CoQuyenChinhSua()
         {
             return LaAdmin();
@@ -207,3 +218,5 @@ namespace BTL_NET.Functions
         }
     }
 }
+
+
