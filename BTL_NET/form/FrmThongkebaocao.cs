@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Data;
 using System.Data.SqlClient;
 using System.Drawing;
@@ -33,6 +33,7 @@ namespace BTL_NET.form
         public FrmThongkebaocao(Users user)
         {
             InitializeComponent();
+            lblKpiHocPhi.Text = "THỰC THU HỌC PHÍ";
             Nguoidung = user;
             CauHinhGridDashboard(dgvTrangthai, 160);
             CauHinhGridDashboard(dgvChuyencan, 185);
@@ -232,7 +233,7 @@ namespace BTL_NET.form
             ORDER BY LH.NgayHoc, LH.BuoiSo, LH.MaLichHoc;
             SELECT CAST(NgayThanhToan AS date) Ngay, SUM(SoTien) SoTien
             FROM dbo.PHIEU_THANH_TOAN
-            WHERE LoaiPhieu = N'Thu' AND NgayThanhToan >= @Tu AND NgayThanhToan < @Den
+            WHERE NgayThanhToan >= @Tu AND NgayThanhToan < @Den
             GROUP BY CAST(NgayThanhToan AS date) ORDER BY Ngay;
             SELECT COUNT(DISTINCT DK.MaHV) DangHoc FROM dbo.PHIEU_DANG_KY DK
             JOIN dbo.LOP_HOC L ON L.MaLop = DK.MaLop
@@ -362,7 +363,7 @@ namespace BTL_NET.form
             panel5.Visible = !doanhThu;
 
             lblBangLopTitle.Text = doanhThu
-                ? "Doanh thu theo thời gian"
+                ? "Thực thu theo thời gian"
                 : "Sĩ số và tỷ lệ chuyên cần chi tiết";
 
             btnChuyenCan.BackColor = doanhThu
@@ -395,6 +396,7 @@ namespace BTL_NET.form
             lblGiaTri.Text = "";
             if (baoCao == null) return;
             var truc = bieuDo.ChartAreas[0];
+            truc.AxisY.Minimum = xemDoanhThu ? double.NaN : 0;
             truc.AxisY.Maximum = xemDoanhThu ? double.NaN : 100;
             truc.AxisY.LabelStyle.Format = xemDoanhThu ? "N0" : "0'%'";
             truc.AxisY.Title = xemDoanhThu ? "₫" : "";
@@ -579,8 +581,8 @@ namespace BTL_NET.form
                     if (xemDoanhThu)
                     {
                         var ngay = DoanhThuTheoNgay();
-                        dong.Add(new object[] { "Tổng học phí đã thu", ngay.Sum(r => r.SoTien) });
-                        dong.Add(new object[] { "Ngày", "Học phí đã thu (VND)" });
+                        dong.Add(new object[] { "Tổng thực thu học phí", ngay.Sum(r => r.SoTien) });
+                        dong.Add(new object[] { "Ngày", "Thực thu học phí (VND)" });
                         dong.AddRange(ngay.Select(r => new object[] { r.Ngay, r.SoTien }));
                     }
                     else
