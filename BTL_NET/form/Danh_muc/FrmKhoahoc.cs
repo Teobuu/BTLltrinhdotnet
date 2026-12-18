@@ -166,9 +166,11 @@ namespace BTL_NET.form
             if (dgvKhoaHoc.Columns.Count == 0) return;
 
 
-            dgvKhoaHoc.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            dgvKhoaHoc.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
             dgvKhoaHoc.ColumnHeadersDefaultCellStyle.WrapMode = DataGridViewTriState.False;
             dgvKhoaHoc.DefaultCellStyle.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
+            dgvKhoaHoc.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dgvKhoaHoc.ColumnHeadersDefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
             dgvKhoaHoc.ColumnHeadersHeight = 40;
             dgvKhoaHoc.RowTemplate.Height = 36;
 
@@ -182,7 +184,7 @@ namespace BTL_NET.form
             dgvKhoaHoc.Columns["MaKhoaHT"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
             dgvKhoaHoc.Columns["SoBuoiHoc"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
             dgvKhoaHoc.Columns["SoLop"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            dgvKhoaHoc.Columns["HocPhiHienHanh"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
+            dgvKhoaHoc.Columns["HocPhiHienHanh"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
             dgvKhoaHoc.Columns["HocPhiHienHanh"].DefaultCellStyle.Format = "#,##0";
             dgvKhoaHoc.Columns["HocPhiHienHanh"].DefaultCellStyle.NullValue = "Chưa thiết lập";
 

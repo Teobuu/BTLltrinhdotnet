@@ -406,9 +406,11 @@ namespace BTL_NET.form
 
 
             // Tăng cỡ chữ bảng dữ liệu lên 10pt và chiều cao dòng thoáng hơn
-            dgvLopHoc.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            dgvLopHoc.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
             dgvLopHoc.ColumnHeadersDefaultCellStyle.WrapMode = DataGridViewTriState.False;
             dgvLopHoc.DefaultCellStyle.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
+            dgvLopHoc.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dgvLopHoc.ColumnHeadersDefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
             dgvLopHoc.ColumnHeadersHeight = 40;
             dgvLopHoc.RowTemplate.Height = 36;
 
