@@ -1,16 +1,19 @@
-﻿using System;
+﻿using BTL_NET;
+using BTL_NET.form;
+using BTL_NET.Models;
+using System;
 using System.Data;
 using System.Drawing;
 using System.Drawing.Printing;
 using System.Globalization;
 using System.Windows.Forms;
-using BTL_NET;
-using BTL_NET.form;
 
 namespace BTL_NET.form.Ke_toan
 {
     public partial class FrmThuhocphi : Form
     {
+        private Users Nguoidung;   // người dùng đang đăng nhập, dùng để kiểm tra quyền
+
         // 1. BIẾN TRẠNG THÁI & THÔNG TIN PHIẾU ĐANG CHỌN       
         bool daNap = false;
         int maTrangThaiDK = 0;          // 1: Đã duyệt, 2: Đã đóng học phí, 3: Đã hủy đăng ký
@@ -41,8 +44,12 @@ namespace BTL_NET.form.Ke_toan
             printDoc.DefaultPageSettings.Landscape = true;
             printDoc.PrintPage += PrintDoc_PrintPage;
         }
+        public FrmThuhocphi(Users user) : this()
+        {
+            Nguoidung = user;
+        }
 
-        // 2. KHỞI TẠO FORM & PHÂN QUYỀN
+        // 2. KHỞI TẠO FORM
         private void FrmThuhocphi_Load(object sender, EventArgs e)
         {
             Function.Connect();
@@ -71,8 +78,45 @@ namespace BTL_NET.form.Ke_toan
             txtNhanvien.Text = Session.HoTen;
             btnLuuphieu.Enabled = CoQuyenKeToan();
 
+            StyleDataGridView(dgridDangky);
+            StyleDataGridView(dgridLichsu);
+
             daNap = true;
             LoadDanhSachDangKy();
+        }
+
+        private void StyleDataGridView(DataGridView dgv)
+        {
+            dgv.EnableHeadersVisualStyles = false;
+
+            // Tiêu đề cột xanh navy đậm, giữ nguyên màu khi chọn dòng
+            dgv.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(17, 44, 74);
+            dgv.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
+            dgv.ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(17, 44, 74);
+            dgv.ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.White;
+            dgv.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
+            dgv.ColumnHeadersDefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dgv.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            dgv.ColumnHeadersHeight = 48;
+
+            // Dòng dữ liệu & màu chọn xanh nhạt
+            dgv.DefaultCellStyle.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
+            dgv.DefaultCellStyle.ForeColor = Color.Black;
+            dgv.DefaultCellStyle.BackColor = Color.White;
+            dgv.DefaultCellStyle.SelectionBackColor = Color.FromArgb(220, 238, 255);
+            dgv.DefaultCellStyle.SelectionForeColor = Color.Black;
+            dgv.RowTemplate.Height = 32;
+
+            // Viền & nền
+            dgv.RowHeadersVisible = false;
+            dgv.BackgroundColor = Color.White;
+            dgv.BorderStyle = BorderStyle.FixedSingle;
+            dgv.GridColor = Color.FromArgb(180, 180, 180);
+            dgv.CellBorderStyle = DataGridViewCellBorderStyle.Single;
+            dgv.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single;
+            dgv.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgv.AllowUserToAddRows = false;
+            dgv.ReadOnly = true;
         }
 
         // [CHỖ SỬA PHÂN QUYỀN]: Thêm/bớt vai trò được phép lập phiếu thu/hoàn tại đây
@@ -80,7 +124,7 @@ namespace BTL_NET.form.Ke_toan
         {
             return Session.TenVaiTro == "Kế toán" || Session.TenVaiTro == "Admin";
         }
-       
+
         // 3. TẢI DỮ LIỆU & HIỂN THỊ BẢNG
         private void LoadDanhSachDangKy(int maDKCanChon = 0)
         {
@@ -137,7 +181,7 @@ namespace BTL_NET.form.Ke_toan
                 else if (maTT == 2) r.DefaultCellStyle.ForeColor = Color.SeaGreen;
             }
 
-            grpDanhsach.Text = $"Danh sách phiếu đăng ký ({tbl.Rows.Count})";
+            grpDanhsach.Text = $"DANH SÁCH PHIẾU ĐĂNG KÝ ({tbl.Rows.Count})";
 
             int dongChon = 0;
             for (int i = 0; i < dgridDangky.Rows.Count; i++)
@@ -299,13 +343,13 @@ namespace BTL_NET.form.Ke_toan
             else
             {
                 soTienGiaoDich = 0;
-                txtTylehoan.Text = "";
                 KhoaNhapPhieu(false, "Lưu phiếu");
 
                 if (tblLichSu.Rows.Count > 0)
                     HienThiDongLichSu(dgridLichsu.CurrentRow);
                 else
                 {
+                    txtTylehoan.Text = "";
                     txtLoaiphieu.Text = "Chưa đóng phí";
                     txtSotien.Text = "0";
                 }
@@ -328,6 +372,20 @@ namespace BTL_NET.form.Ke_toan
             mskNgaylap.Text = Convert.ToDateTime(r.Cells["NgayThanhToan"].Value).ToString("dd/MM/yyyy");
             cboHinhthuc.Text = r.Cells["HinhThuc"].Value.ToString();
             txtSotien.Text = Convert.ToDecimal(r.Cells["SoTien"].Value).ToString("N0");
+
+            // Hiện lại tỷ lệ hoàn khi xem dòng phiếu "Hoàn"
+            if (loai == "Hoàn")
+            {
+                DateTime mocHuy = ngayHuy ?? Convert.ToDateTime(r.Cells["NgayThanhToan"].Value);
+                int soNgaySauKG = (mocHuy.Date - ngayBatDau.Date).Days;
+                int tyLe = (mocHuy.Date < ngayBatDau.Date) ? 100 : (soNgaySauKG <= 13 ? 50 : 0);
+                txtTylehoan.Text = tyLe + "%";
+            }
+            else
+            {
+                txtTylehoan.Text = "";
+            }
+
             if (r.Cells["TenNV"].Value != DBNull.Value)
                 txtNhanvien.Text = r.Cells["TenNV"].Value.ToString();
         }
@@ -340,8 +398,7 @@ namespace BTL_NET.form.Ke_toan
             btnLuuphieu.Enabled = btnInphieu.Enabled = false;
         }
 
-              // 5. SỰ KIỆN LỌC, CHỌN DÒNG & LÀM MỚI
-        
+        // 5. SỰ KIỆN LỌC, CHỌN DÒNG & LÀM MỚI
         private void dgridDangky_SelectionChanged(object sender, EventArgs e)
         {
             if (daNap) HienThiChiTietDangKy();
@@ -373,7 +430,6 @@ namespace BTL_NET.form.Ke_toan
         }
 
         // 6. LƯU PHIẾU THANH TOÁN (DÙNG TRANSACTION ĐẢM BẢO TOÀN VẸN)
-      
         private void btnLuuphieu_Click(object sender, EventArgs e)
         {
             if (!CoQuyenKeToan())
@@ -485,6 +541,10 @@ namespace BTL_NET.form.Ke_toan
             g.DrawString($"Mã đăng ký:   {txtMadangky.Text}", fReg, Brushes.Black, x, y); y += 26;
             g.DrawString($"Học viên:       {txtHocvien.Text}", fBold, Brushes.Black, x, y); y += 26;
             g.DrawString($"Lớp học:        {txtLophoc.Text} (Khai giảng: {txtKhaigiang.Text})", fReg, Brushes.Black, x, y); y += 26;
+            if (loai == "Hoàn" && !string.IsNullOrEmpty(txtTylehoan.Text))
+            {
+                g.DrawString($"Tỷ lệ hoàn:     {txtTylehoan.Text}", fReg, Brushes.Black, x, y); y += 26;
+            }
             g.DrawString($"Hình thức:      {hinhThuc}", fReg, Brushes.Black, x, y); y += 26;
             g.DrawString($"Số tiền:          {soTien:N0} VNĐ", fBold, Brushes.DarkRed, x, y); y += 30;
             g.DrawLine(Pens.Gray, x, y, x + 680, y); y += 25;

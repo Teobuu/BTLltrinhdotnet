@@ -1,4 +1,5 @@
-﻿using System;
+﻿using BTL_NET.Models;
+using System;
 using System.Data;
 using System.Drawing;
 using System.Windows.Forms;
@@ -7,6 +8,7 @@ namespace BTL_NET.form
 {
     public partial class FrmLichhoc : Form
     {
+        private Users Nguoidung;
         string cheDo = "";      // "them" hoặc "sua"
         bool daNap = false;     // tránh lọc khi form chưa nạp xong
 
@@ -20,7 +22,10 @@ namespace BTL_NET.form
         {
             InitializeComponent();
         }
-
+        public FrmLichhoc(Users user) : this()
+        {
+            Nguoidung = user;
+        }
         private void FrmLichhoc_Load(object sender, EventArgs e)
         {
             Function.Connect();
@@ -73,12 +78,48 @@ namespace BTL_NET.form
             txtThoigian.Enabled = false;
             txtThoigian.TabStop = false;
 
+            StyleDataGridView(dgridLichhoc);
+
             daNap = true;
             Loaddanhsach();
             BatTatNhap(false);
         }
 
         //  HÀM CỦA FORM 
+
+        private void StyleDataGridView(DataGridView dgv)
+        {
+            dgv.EnableHeadersVisualStyles = false;
+
+            // Tiêu đề cột xanh navy đậm, giữ nguyên màu khi chọn dòng
+            dgv.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(17, 44, 74);
+            dgv.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
+            dgv.ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(17, 44, 74);
+            dgv.ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.White;
+            dgv.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
+            dgv.ColumnHeadersDefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dgv.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            dgv.ColumnHeadersHeight = 36;
+
+            // Dòng dữ liệu & màu chọn xanh nhạt
+            dgv.DefaultCellStyle.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
+            dgv.DefaultCellStyle.ForeColor = Color.Black;
+            dgv.DefaultCellStyle.BackColor = Color.White;
+            dgv.DefaultCellStyle.SelectionBackColor = Color.FromArgb(220, 238, 255);
+            dgv.DefaultCellStyle.SelectionForeColor = Color.Black;
+            dgv.RowTemplate.Height = 32;
+
+            // Viền & nền
+            dgv.RowHeadersVisible = false;
+            dgv.BackgroundColor = Color.White;
+            dgv.BorderStyle = BorderStyle.FixedSingle;
+            dgv.GridColor = Color.FromArgb(180, 180, 180);
+            dgv.CellBorderStyle = DataGridViewCellBorderStyle.Single;
+            dgv.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single;
+            dgv.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgv.AllowUserToAddRows = false;
+            dgv.ReadOnly = true;
+        }
 
         private void ThietLapPlaceholder()
         {
@@ -102,6 +143,7 @@ namespace BTL_NET.form
                 }
             };
         }
+
         private void HienThiChiTiet()
         {
             if (dgridLichhoc.CurrentRow == null || !dgridLichhoc.Columns.Contains("DiemDanh")) return;
@@ -206,7 +248,7 @@ namespace BTL_NET.form
             dgridLichhoc.AutoGenerateColumns = true;
             dgridLichhoc.DataSource = tbl;
 
-            // Ẩn cột tiêu đề dòng (cột trắng có hình tam giác ở đầu)
+            // Ẩn cột tiêu đề dòng
             dgridLichhoc.RowHeadersVisible = false;
 
             // Đặt tên tiêu đề tiếng Việt
@@ -220,7 +262,7 @@ namespace BTL_NET.form
             dgridLichhoc.Columns["GiangVien"].HeaderText = "Giảng viên";
             dgridLichhoc.Columns["DiemDanh"].HeaderText = "Điểm danh";
 
-            // Định dạng ngày và căn chỉnh độ rộng cột 
+            // Định dạng ngày và căn chỉnh độ rộng cột
             dgridLichhoc.Columns["NgayHoc"].DefaultCellStyle.Format = "dd/MM/yyyy";
             dgridLichhoc.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgridLichhoc.Columns["MaLichHoc"].FillWeight = 55;
@@ -231,20 +273,19 @@ namespace BTL_NET.form
             dgridLichhoc.Columns["PhongHoc"].FillWeight = 55;
             dgridLichhoc.Columns["GiangVien"].FillWeight = 115;
             dgridLichhoc.Columns["DiemDanh"].FillWeight = 85;
-                     
-           
-            dgridLichhoc.SelectionMode = DataGridViewSelectionMode.FullRowSelect; //bấm vào 1 ô chọn cả dòng
-            dgridLichhoc.AllowUserToAddRows = false; // không hiện dòng trắng thừa ở cuối bảng
-            dgridLichhoc.ReadOnly = true; //không cho người dùng sửa trực tiếp trên bảng
+
+            dgridLichhoc.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgridLichhoc.AllowUserToAddRows = false;
+            dgridLichhoc.ReadOnly = true;
 
             foreach (DataGridViewRow r in dgridLichhoc.Rows)
-                if (r.Cells["DiemDanh"].Value.ToString() == "Đã điểm danh") 
-                    r.DefaultCellStyle.ForeColor = Color.Gray; //chữ xám cho cột đã điểm danh
+                if (r.Cells["DiemDanh"].Value.ToString() == "Đã điểm danh")
+                    r.DefaultCellStyle.ForeColor = Color.Gray;
 
             dgridLichhoc.SelectionChanged += dgridLichhoc_SelectionChanged;
 
             // Hiển thị tổng số buổi trên tiêu đề GroupBox
-            grpDanhsach.Text = "Danh sách lịch học (" + tbl.Rows.Count + " buổi)";
+            grpDanhsach.Text = "DANH SÁCH LỊCH HỌC (" + tbl.Rows.Count + " buổi)";
 
             if (tbl.Rows.Count > 0)
             {
@@ -435,9 +476,11 @@ namespace BTL_NET.form
                 txtThoigian.Text = "";
                 return;
             }
-            DataTable tbl = MaiHuong.GetDataToTable("select nv.HoTen, l.NgayBatDau, l.NgayKetThuc, k.SoBuoiHoc, " +
-                "(select count(*) from Lich_Hoc where MaLop = l.MaLop) as SoBuoiDaXep " +
-                "from Lop_Hoc l join Khoa_Hoc k on l.MaKhoa = k.MaKhoa join Nhan_Vien nv on l.MaNV = nv.MaNV " +
+            DataTable tbl = MaiHuong.GetDataToTable(
+                "select nv.HoTen, l.NgayBatDau, l.NgayKetThuc, k.SoBuoiHoc, " +
+                "(select count(distinct BuoiSo) from Lich_Hoc where MaLop = l.MaLop) as SoBuoiDaXep " +
+                "from Lop_Hoc l join Khoa_Hoc k on l.MaKhoa = k.MaKhoa " +
+                "join Nhan_Vien nv on l.MaNV = nv.MaNV " +
                 "where l.MaLop = " + cboLophoc.SelectedValue);
             if (tbl.Rows.Count == 0) return;
             DataRow r = tbl.Rows[0];
@@ -449,10 +492,8 @@ namespace BTL_NET.form
             {
                 int daXep = Convert.ToInt32(r["SoBuoiDaXep"]);
                 int tongBuoi = Convert.ToInt32(r["SoBuoiHoc"]);
-                if (daXep >= tongBuoi)
-                    MessageBox.Show("Lớp này đã xếp đủ số buổi của khóa học!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                else
-                    nudBuoiso.Value = daXep + 1; // Hoặc tự gõ lại số buổi bị thiếu (ví dụ: 7)
+                if (daXep < tongBuoi)
+                    nudBuoiso.Value = daXep + 1;
             }
         }
 
@@ -470,28 +511,36 @@ namespace BTL_NET.form
 
             if (sfd.ShowDialog() == DialogResult.OK)
             {
-                using (System.IO.StreamWriter sw = new System.IO.StreamWriter(sfd.FileName, false, System.Text.Encoding.UTF8))
+                try
                 {
-                    // Ghi dòng tiêu đề
-                    sw.WriteLine("Mã lịch,Lớp học,Buổi,Ngày học,Ca học,Phòng,Giảng viên,Điểm danh");
-
-                    // Ghi từng dòng dữ liệu đang hiện trên bảng
-                    foreach (DataGridViewRow r in dgridLichhoc.Rows)
+                    using (System.IO.StreamWriter sw = new System.IO.StreamWriter(sfd.FileName, false, System.Text.Encoding.UTF8))
                     {
-                        string ngay = Convert.ToDateTime(r.Cells["NgayHoc"].Value).ToString("dd/MM/yyyy");
-                        sw.WriteLine(
-                            r.Cells["MaLichHoc"].Value + "," +
-                            "\"" + r.Cells["TenLop"].Value + "\"," +
-                            r.Cells["BuoiSo"].Value + "," +
-                            ngay + "," +
-                            r.Cells["CaHoc"].Value + "," +
-                            r.Cells["PhongHoc"].Value + "," +
-                            "\"" + r.Cells["GiangVien"].Value + "\"," +
-                            r.Cells["DiemDanh"].Value
-                        );
+                        // Ghi dòng tiêu đề
+                        sw.WriteLine("Mã lịch,Lớp học,Buổi,Ngày học,Ca học,Phòng,Giảng viên,Điểm danh");
+
+                        // Ghi từng dòng dữ liệu đang hiện trên bảng
+                        foreach (DataGridViewRow r in dgridLichhoc.Rows)
+                        {
+                            string ngay = Convert.ToDateTime(r.Cells["NgayHoc"].Value).ToString("dd/MM/yyyy");
+                            sw.WriteLine(
+                                r.Cells["MaLichHoc"].Value + "," +
+                                "\"" + r.Cells["TenLop"].Value + "\"," +
+                                r.Cells["BuoiSo"].Value + "," +
+                                ngay + "," +
+                                r.Cells["CaHoc"].Value + "," +
+                                r.Cells["PhongHoc"].Value + "," +
+                                "\"" + r.Cells["GiangVien"].Value + "\"," +
+                                r.Cells["DiemDanh"].Value
+                            );
+                        }
                     }
+                    MessageBox.Show("Xuất file thành công! Bạn có thể mở bằng Excel để xem hoặc in.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
-                MessageBox.Show("Xuất file thành công! Bạn có thể mở bằng Excel để xem hoặc in.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                catch (System.IO.IOException)
+                {
+                    MessageBox.Show("File đang được mở bởi chương trình khác (ví dụ Excel).\nVui lòng đóng file lại hoặc chọn tên file khác!",
+                                    "Không thể ghi file", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                }
             }
         }
     }

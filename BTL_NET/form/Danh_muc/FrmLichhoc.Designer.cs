@@ -28,9 +28,9 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle5 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle6 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
             this.lblHeaderTitle = new System.Windows.Forms.Label();
             this.panel1 = new System.Windows.Forms.Panel();
             this.btnXuat = new System.Windows.Forms.Button();
@@ -236,42 +236,42 @@
             | System.Windows.Forms.AnchorStyles.Left)));
             this.grpDanhsach.BackColor = System.Drawing.Color.White;
             this.grpDanhsach.Controls.Add(this.dgridLichhoc);
-            this.grpDanhsach.Font = new System.Drawing.Font("Segoe UI Semibold", 13.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.grpDanhsach.Font = new System.Drawing.Font("Segoe UI", 10.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.grpDanhsach.Location = new System.Drawing.Point(7, 109);
             this.grpDanhsach.Name = "grpDanhsach";
             this.grpDanhsach.Size = new System.Drawing.Size(988, 465);
             this.grpDanhsach.TabIndex = 54;
             this.grpDanhsach.TabStop = false;
-            this.grpDanhsach.Text = "Danh sách lịch học";
+            this.grpDanhsach.Text = "DANH SÁCH LỊCH HỌC";
             // 
             // dgridLichhoc
             // 
             this.dgridLichhoc.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.Sunken;
-            dataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle4.BackColor = System.Drawing.Color.White;
-            dataGridViewCellStyle4.Font = new System.Drawing.Font("Segoe UI Semibold", 13.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle4.ForeColor = System.Drawing.SystemColors.WindowText;
-            dataGridViewCellStyle4.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle4.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle4.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgridLichhoc.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle4;
+            dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle1.BackColor = System.Drawing.Color.White;
+            dataGridViewCellStyle1.Font = new System.Drawing.Font("Segoe UI", 10.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle1.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle1.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle1.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgridLichhoc.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             this.dgridLichhoc.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle5.BackColor = System.Drawing.SystemColors.Window;
-            dataGridViewCellStyle5.Font = new System.Drawing.Font("Segoe UI", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle5.ForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle5.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle5.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle5.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.dgridLichhoc.DefaultCellStyle = dataGridViewCellStyle5;
+            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle2.BackColor = System.Drawing.SystemColors.Window;
+            dataGridViewCellStyle2.Font = new System.Drawing.Font("Segoe UI", 10.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle2.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle2.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle2.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dgridLichhoc.DefaultCellStyle = dataGridViewCellStyle2;
             this.dgridLichhoc.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.dgridLichhoc.Location = new System.Drawing.Point(3, 33);
+            this.dgridLichhoc.Location = new System.Drawing.Point(3, 27);
             this.dgridLichhoc.Name = "dgridLichhoc";
             this.dgridLichhoc.RowHeadersWidth = 51;
-            dataGridViewCellStyle6.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            this.dgridLichhoc.RowsDefaultCellStyle = dataGridViewCellStyle6;
+            dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            this.dgridLichhoc.RowsDefaultCellStyle = dataGridViewCellStyle3;
             this.dgridLichhoc.RowTemplate.Height = 24;
-            this.dgridLichhoc.Size = new System.Drawing.Size(982, 429);
+            this.dgridLichhoc.Size = new System.Drawing.Size(982, 435);
             this.dgridLichhoc.TabIndex = 0;
             this.dgridLichhoc.SelectionChanged += new System.EventHandler(this.dgridLichhoc_SelectionChanged);
             // 
@@ -301,13 +301,13 @@
             this.cboThongtinHV.Controls.Add(this.label13);
             this.cboThongtinHV.Controls.Add(this.txtMalichhoc);
             this.cboThongtinHV.Controls.Add(this.label10);
-            this.cboThongtinHV.Font = new System.Drawing.Font("Segoe UI Semibold", 13.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.cboThongtinHV.Font = new System.Drawing.Font("Segoe UI", 10.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cboThongtinHV.Location = new System.Drawing.Point(1001, 109);
             this.cboThongtinHV.Name = "cboThongtinHV";
             this.cboThongtinHV.Size = new System.Drawing.Size(721, 465);
             this.cboThongtinHV.TabIndex = 55;
             this.cboThongtinHV.TabStop = false;
-            this.cboThongtinHV.Text = "Thông tin lịch học";
+            this.cboThongtinHV.Text = "THÔNG TIN LỊCH HỌC";
             // 
             // groupBox1
             // 

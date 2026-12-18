@@ -110,6 +110,7 @@ namespace BTL_NET
             if (maLop == "") return "Bạn chưa chọn lớp học!";
             if (ca == "") return "Bạn chưa chọn ca học!";
             if (phong.Trim() == "") return "Bạn chưa nhập phòng học!";
+            if (buoiSo < 1) return "Buổi số phải lớn hơn hoặc bằng 1!";
 
             string ngay = NgaySQL(ngayHoc);
             string p = phong.Trim().Replace("'", "''");
@@ -117,7 +118,7 @@ namespace BTL_NET
             // Khi sửa thì bỏ qua chính bản ghi đang sửa
             string boQua = "";
             string boQuaLh = "";
-            if (cheDo == "sua")
+            if (cheDo == "sua" && maLichHoc != "")
             {
                 boQua = " and MaLichHoc <> " + maLichHoc;
                 boQuaLh = " and lh.MaLichHoc <> " + maLichHoc;
@@ -126,29 +127,28 @@ namespace BTL_NET
             // 1. Ngày học nằm trong thời gian của lớp, buổi số không vượt số buổi của khóa
             DataTable lop = GetDataToTable("select l.NgayBatDau, l.NgayKetThuc, k.SoBuoiHoc " +
                 "from Lop_Hoc l join Khoa_Hoc k on l.MaKhoa = k.MaKhoa where l.MaLop = " + maLop);
-            DateTime batDau = Convert.ToDateTime(lop.Rows[0]["NgayBatDau"]);
-            DateTime ketThuc = Convert.ToDateTime(lop.Rows[0]["NgayKetThuc"]);
+            if (lop.Rows.Count == 0) return "Không tìm thấy thông tin lớp học!";
+
+            DateTime batDau = Convert.ToDateTime(lop.Rows[0]["NgayBatDau"]).Date;
+            DateTime ketThuc = Convert.ToDateTime(lop.Rows[0]["NgayKetThuc"]).Date;
             int soBuoi = Convert.ToInt32(lop.Rows[0]["SoBuoiHoc"]);
             if (ngayHoc.Date < batDau || ngayHoc.Date > ketThuc)
                 return "Ngày học phải nằm trong thời gian lớp: " + batDau.ToString("dd/MM/yyyy") + " - " + ketThuc.ToString("dd/MM/yyyy") + "!";
             if (buoiSo > soBuoi)
                 return "Khóa học chỉ có " + soBuoi + " buổi, buổi số không được lớn hơn!";
 
-            // 2. Không trùng buổi số trong cùng lớp
-            if (CheckKey("select MaLichHoc from Lich_Hoc where MaLop = " + maLop + " and BuoiSo = " + buoiSo + boQua))
-                return "Lớp này đã có buổi số " + buoiSo + "!";
-
-            // 3. Lớp không có hai lịch trùng ngày và trùng ca
+            // 2. Lớp không có hai lịch trùng ngày và trùng ca
+            // (Cho phép trùng BuoiSo để 1 buổi có thể học nhiều ca: sáng, chiều, tối)
             if (CheckKey("select MaLichHoc from Lich_Hoc where MaLop = " + maLop + " and NgayHoc = " + ngay + " and CaHoc = N'" + ca + "'" + boQua))
                 return "Lớp này đã có lịch học vào ngày và ca này!";
 
-            // 4. Phòng không xếp cho hai lớp trong cùng ngày và ca
+            // 3. Phòng không xếp cho hai lớp trong cùng ngày và ca
             string lopTrung = GetFieldValues("select l.TenLop from Lich_Hoc lh join Lop_Hoc l on lh.MaLop = l.MaLop " +
                 "where lh.PhongHoc = N'" + p + "' and lh.NgayHoc = " + ngay + " and lh.CaHoc = N'" + ca + "'" + boQuaLh);
             if (lopTrung != "")
                 return "Phòng " + phong.Trim() + " đã được lớp " + lopTrung + " dùng vào ngày và ca này!";
 
-            // 5. Giảng viên không dạy hai lớp cùng ngày và ca
+            // 4. Giảng viên không dạy hai lớp cùng ngày và ca
             string lopGV = GetFieldValues("select l2.TenLop from Lich_Hoc lh join Lop_Hoc l2 on lh.MaLop = l2.MaLop " +
                 "where l2.MaNV = (select MaNV from Lop_Hoc where MaLop = " + maLop + ") and lh.MaLop <> " + maLop +
                 " and lh.NgayHoc = " + ngay + " and lh.CaHoc = N'" + ca + "'" + boQuaLh);

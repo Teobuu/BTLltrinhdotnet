@@ -1,5 +1,7 @@
+using BTL_NET.Models;
 using System;
 using System.Data;
+using System.Drawing;
 using System.Globalization;
 using System.Windows.Forms;
 
@@ -7,6 +9,8 @@ namespace BTL_NET.form.Ke_toan
 {
     public partial class FrmMuchocphi : Form
     {
+        private Users Nguoidung;   // người dùng đang đăng nhập, dùng để kiểm tra quyền
+
         string cheDo = "";
         string trangThaiDangChon = "";
 
@@ -14,7 +18,10 @@ namespace BTL_NET.form.Ke_toan
         {
             InitializeComponent();
         }
-
+        public FrmMuchocphi(Users user) : this()
+        {
+            Nguoidung = user;
+        }
         private void FrmMuchocphi_Load(object sender, EventArgs e)
         {
             Function.Connect();
@@ -27,6 +34,8 @@ namespace BTL_NET.form.Ke_toan
                                cboKhoahoc, "MaKhoa", "TenKhoaHoc");
             cboKhoahoc.SelectedIndex = -1;
             txtMahocphi.Enabled = false;                    // [Cài đặt Design: Enabled = False]
+
+            StyleDataGridView(dgridMuchocphi);
 
             Loaddanhsach();
             BatTatNhap(false);
@@ -81,7 +90,7 @@ namespace BTL_NET.form.Ke_toan
             dgridMuchocphi.AllowUserToResizeColumns = false;                        // [Cài đặt Design: AllowUserToResizeColumns = False]
             dgridMuchocphi.EditMode = DataGridViewEditMode.EditProgrammatically;    // [Cài đặt Design: EditMode = EditProgrammatically]
 
-            grpDanhsach.Text = "Danh sách mức học phí (" + tbl.Rows.Count + ")";
+            grpDanhsach.Text = "DANH SÁCH MỨC HỌC PHÍ(" + tbl.Rows.Count + ")";
 
             dgridMuchocphi.SelectionChanged += dgridMuchocphi_SelectionChanged;
 
@@ -96,6 +105,40 @@ namespace BTL_NET.form.Ke_toan
             {
                 ResetValues();
             }
+        }
+
+        private void StyleDataGridView(DataGridView dgv)
+        {
+            dgv.EnableHeadersVisualStyles = false;
+
+            // Tiêu đề cột xanh navy đậm, giữ nguyên màu khi chọn dòng
+            dgv.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(17, 44, 74);
+            dgv.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
+            dgv.ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(17, 44, 74);
+            dgv.ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.White;
+            dgv.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
+            dgv.ColumnHeadersDefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dgv.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            dgv.ColumnHeadersHeight = 36;
+
+            // Dòng dữ liệu & màu chọn xanh nhạt
+            dgv.DefaultCellStyle.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
+            dgv.DefaultCellStyle.ForeColor = Color.Black;
+            dgv.DefaultCellStyle.BackColor = Color.White;
+            dgv.DefaultCellStyle.SelectionBackColor = Color.FromArgb(220, 238, 255);
+            dgv.DefaultCellStyle.SelectionForeColor = Color.Black;
+            dgv.RowTemplate.Height = 32;
+
+            // Viền & nền
+            dgv.RowHeadersVisible = false;
+            dgv.BackgroundColor = Color.White;
+            dgv.BorderStyle = BorderStyle.FixedSingle;
+            dgv.GridColor = Color.FromArgb(180, 180, 180);
+            dgv.CellBorderStyle = DataGridViewCellBorderStyle.Single;
+            dgv.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single;
+            dgv.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgv.AllowUserToAddRows = false;
+            dgv.ReadOnly = true;
         }
 
         private void HienThiChiTiet()
@@ -145,7 +188,7 @@ namespace BTL_NET.form.Ke_toan
         private void dgridMuchocphi_SelectionChanged(object sender, EventArgs e)
         {
             if (cheDo == "") HienThiChiTiet();
-        }     
+        }
 
         private void txtTimkiem_TextChanged(object sender, EventArgs e)
         {
