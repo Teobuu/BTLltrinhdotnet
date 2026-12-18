@@ -46,7 +46,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 8,
+          "SelectedChildIndex": 6,
           "Children": [
             {
               "$type": "Bookmark",
@@ -74,6 +74,19 @@
             },
             {
               "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "FrmDangnhap.cs [Design]",
+              "DocumentMoniker": "D:\\H\u1ECDc t\u1EADp t\u1EA1i HVNH\\Studying\\M\u00F4n chuy\u00EAn ng\u00E0nh\\4. L\u1EADp tr\u00ECnh .Net\\demo btl\\Teobuu\\BTLltrinhdotnet\\BTL_NET\\form\\FrmDangnhap.cs",
+              "RelativeDocumentMoniker": "BTL_NET\\form\\FrmDangnhap.cs",
+              "ToolTip": "D:\\H\u1ECDc t\u1EADp t\u1EA1i HVNH\\Studying\\M\u00F4n chuy\u00EAn ng\u00E0nh\\4. L\u1EADp tr\u00ECnh .Net\\demo btl\\Teobuu\\BTLltrinhdotnet\\BTL_NET\\form\\FrmDangnhap.cs [Design]",
+              "RelativeToolTip": "BTL_NET\\form\\FrmDangnhap.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-18T06:58:42.977Z",
+              "EditorCaption": " [Design]",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
               "DocumentIndex": 1,
               "Title": "FrmDangnhap.cs",
               "DocumentMoniker": "D:\\H\u1ECDc t\u1EADp t\u1EA1i HVNH\\Studying\\M\u00F4n chuy\u00EAn ng\u00E0nh\\4. L\u1EADp tr\u00ECnh .Net\\demo btl\\Teobuu\\BTLltrinhdotnet\\BTL_NET\\form\\FrmDangnhap.cs",
@@ -82,7 +95,7 @@
               "RelativeToolTip": "BTL_NET\\form\\FrmDangnhap.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-18T06:56:52.641Z",
+              "WhenOpened": "2026-12-18T06:58:41.403Z",
               "EditorCaption": "",
               "OwnerCaption": "%2"
             },
@@ -96,20 +109,7 @@
               "RelativeToolTip": "BTL_NET\\Function.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABYAAABvAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-18T06:56:52.65Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "FrmDangnhap.cs [Design]",
-              "DocumentMoniker": "D:\\H\u1ECDc t\u1EADp t\u1EA1i HVNH\\Studying\\M\u00F4n chuy\u00EAn ng\u00E0nh\\4. L\u1EADp tr\u00ECnh .Net\\demo btl\\Teobuu\\BTLltrinhdotnet\\BTL_NET\\form\\FrmDangnhap.cs",
-              "RelativeDocumentMoniker": "BTL_NET\\form\\FrmDangnhap.cs",
-              "ToolTip": "D:\\H\u1ECDc t\u1EADp t\u1EA1i HVNH\\Studying\\M\u00F4n chuy\u00EAn ng\u00E0nh\\4. L\u1EADp tr\u00ECnh .Net\\demo btl\\Teobuu\\BTLltrinhdotnet\\BTL_NET\\form\\FrmDangnhap.cs [Design]",
-              "RelativeToolTip": "BTL_NET\\form\\FrmDangnhap.cs [Design]",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-18T06:56:54.22Z",
-              "EditorCaption": " [Design]",
-              "OwnerCaption": "%2"
+              "WhenOpened": "2026-12-18T06:58:41.405Z"
             },
             {
               "$type": "Document",
@@ -121,7 +121,7 @@
               "RelativeToolTip": "BTL_NET\\Functions\\FuncDangnhap.cs",
               "ViewState": "AgIAAOoAAAAAAAAAAAAAAD4BAAAnAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-18T06:56:54.233Z"
+              "WhenOpened": "2026-12-18T06:58:42.986Z"
             },
             {
               "$type": "Document",
@@ -133,7 +133,7 @@
               "RelativeToolTip": "BTL_NET\\Functions\\FuncPhanquyen.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-18T06:56:54.233Z"
+              "WhenOpened": "2026-12-18T06:58:42.986Z"
             },
             {
               "$type": "Document",
@@ -145,7 +145,7 @@
               "RelativeToolTip": "BTL_NET\\form\\FrmThongkebaocao.cs",
               "ViewState": "AgIAANEAAAAAAAAAAAAIwN4AAAAnAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-18T06:56:54.233Z"
+              "WhenOpened": "2026-12-18T06:58:42.986Z"
             },
             {
               "$type": "Document",
@@ -157,7 +157,7 @@
               "RelativeToolTip": "BTL_NET\\form\\Danh_muc\\FrmHocvien.cs",
               "ViewState": "AgIAAF4BAAAAAAAAAAAqwHYBAAAUAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-18T06:56:54.235Z"
+              "WhenOpened": "2026-12-18T06:58:42.986Z"
             },
             {
               "$type": "Document",
@@ -169,7 +169,7 @@
               "RelativeToolTip": "BTL_NET\\Program.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-18T06:56:54.235Z"
+              "WhenOpened": "2026-12-18T06:58:42.986Z"
             },
             {
               "$type": "Document",
@@ -181,7 +181,7 @@
               "RelativeToolTip": "BTL_NET\\App.config",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAAQAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000601|",
-              "WhenOpened": "2026-12-18T06:56:54.235Z"
+              "WhenOpened": "2026-12-18T06:58:42.993Z"
             }
           ]
         }
