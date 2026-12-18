@@ -195,13 +195,12 @@ namespace BTL_NET.form.Giang_vien
         {
             if (!FuncPhanquyen.KiemTraQuyen(Nguoidung, DoiTuong.DiemDanh, ThaoTac.Xem))
             {
+                MessageBox.Show("Bạn không có quyền truy cập chức năng quản lý điểm danh!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 Close();
                 return;
             }
-
             Function.Connect();
             tbcDiemdanh.DrawItem += tbcDiemdanh_DrawItem;
-
             LoadDiemdanh();
             LoadTracuu();
             ApDungPhanQuyen();
@@ -236,10 +235,7 @@ namespace BTL_NET.form.Giang_vien
 
             txtGiangvien.Text = KimThiLan.GetFielValues("select NV.HoTen from Nhan_Vien NV join Lop_Hoc LH on NV.MaNV = LH.MaNV where LH.MaLop = " + MaLop);
 
-            // Xóa thông tin buổi học và danh sách của lớp trước.
             resetDiemdanh();
-
-            // Đếm học viên đã đóng học phí của lớp.
             string SoHV = KimThiLan.GetFielValues("select count(*) from Phieu_Dang_Ky where MaTrangThai = 2 and MaLop = " + MaLop);
 
             if (SoHV == "0")
@@ -317,22 +313,19 @@ namespace BTL_NET.form.Giang_vien
             }
 
             // Kết hợp quyền và thời gian điểm danh.
-            int trangThai = TrangThaiDiemDanh(lich);
+            int TrangThai = TrangThaiDiemDanh(lich);
+            bool Duocthem = FuncPhanquyen.CoQuyen(Nguoidung, DoiTuong.DiemDanh, ThaoTac.Them);
+            bool Duocsua = FuncPhanquyen.CoQuyen(Nguoidung, DoiTuong.DiemDanh, ThaoTac.Sua);
+            bool Duocdiemdanh = TrangThai == 1 && (Duocthem || Duocsua);
 
-            bool duocThem = FuncPhanquyen.CoQuyen(Nguoidung, DoiTuong.DiemDanh, ThaoTac.Them);
-            bool duocSua = FuncPhanquyen.CoQuyen(Nguoidung, DoiTuong.DiemDanh, ThaoTac.Sua);
-            bool duocDiemDanh = trangThai == 1 && (duocThem || duocSua);
-
-            dgriPhieudiemdanh.Columns["CoMat"].ReadOnly = !duocDiemDanh;
-            dgriPhieudiemdanh.Columns["LyDoVang"].ReadOnly = !duocDiemDanh;
-
-            btnLuuphieu.Enabled = duocDiemDanh;
-
+            dgriPhieudiemdanh.Columns["CoMat"].ReadOnly = !Duocdiemdanh;
+            dgriPhieudiemdanh.Columns["LyDoVang"].ReadOnly = !Duocdiemdanh;
+            btnLuuphieu.Enabled = Duocdiemdanh;
             Capnhatthongkesoluong();
 
-            if (trangThai == 0)
+            if (TrangThai == 0)
                 MessageBox.Show("Chưa đến giờ mở điểm danh (chỉ mở trước giờ học 30 phút)!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            else if (trangThai == 2)
+            else if (TrangThai == 2)
                 MessageBox.Show("Đã qua ngày học, chỉ được xem, không được chỉnh sửa!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
@@ -401,13 +394,11 @@ namespace BTL_NET.form.Giang_vien
                 MessageBox.Show("Bạn chưa chọn buổi học!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
-
             if (TrangThaiDiemDanh(cboBuoihoc.SelectedValue.ToString()) != 1)
             {
                 MessageBox.Show("Hiện tại không được phép lưu điểm danh!");
                 return;
             }
-
             if (dgriPhieudiemdanh.Rows.Count == 0)
             {
                 MessageBox.Show("Buổi học này chưa có học viên để điểm danh!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -532,11 +523,18 @@ namespace BTL_NET.form.Giang_vien
 
             if (LaAdmin())
             {
-                sql = "select distinct KH.MaKhoa, KH.TenKhoaHoc from Khoa_Hoc KH join Lop_Hoc LH on KH.MaKhoa = LH.MaKhoa join Phieu_Dang_Ky DK on LH.MaLop = DK.MaLop where DK.MaHV = " + MaHV + " and DK.MaTrangThai = 2";
+                sql = "select distinct KH.MaKhoa, KH.TenKhoaHoc " +
+                      "from Khoa_Hoc KH join Lop_Hoc LH on KH.MaKhoa = LH.MaKhoa " +
+                      "join Phieu_Dang_Ky DK on LH.MaLop = DK.MaLop " +
+                      "where DK.MaHV = " + MaHV + " and DK.MaTrangThai = 2";
             }
             else
             {
-                sql = "select distinct KH.MaKhoa, KH.TenKhoaHoc from Khoa_Hoc KH join Lop_Hoc LH on KH.MaKhoa = LH.MaKhoa join Phieu_Dang_Ky DK on LH.MaLop = DK.MaLop join Nhan_Vien NV on LH.MaNV = NV.MaNV where DK.MaHV = " + MaHV + " and DK.MaTrangThai = 2 and NV.MaTK = " + Convert.ToString(Nguoidung.MaTK);
+                sql = "select distinct KH.MaKhoa, KH.TenKhoaHoc " +
+                      "from Khoa_Hoc KH join Lop_Hoc LH on KH.MaKhoa = LH.MaKhoa " +
+                      "join Phieu_Dang_Ky DK on LH.MaLop = DK.MaLop " +
+                      "join Nhan_Vien NV on LH.MaNV = NV.MaNV " +
+                      "where DK.MaHV = " + MaHV + " and DK.MaTrangThai = 2 and NV.MaTK = " + Convert.ToString(Nguoidung.MaTK);
             }
 
             KimThiLan.FillCombo(sql, cboKhoahoc, "MaKhoa", "TenKhoaHoc");
@@ -559,24 +557,31 @@ namespace BTL_NET.form.Giang_vien
 
             // Giảng viên chỉ xem các lớp hiện đang được phân công.
             string dieuKienLop = "";
-
             if (!LaAdmin())
             {
                 dieuKienLop = " and exists (select 1 from Nhan_Vien NV where NV.MaNV = L.MaNV and NV.MaTK = " + Convert.ToString(Nguoidung.MaTK) + ")";
             }
 
             // 1. Các lớp học viên từng học trong khóa: lớp hiện tại + lớp cũ đã chuyển đi.
-            string lopHienTai = "select DK.MaDK, DK.MaLop from Phieu_Dang_Ky DK join Lop_Hoc L on L.MaLop = DK.MaLop where DK.MaHV = " + MaHV + " and L.MaKhoa = " + MaKhoa + " and DK.MaTrangThai = 2 " + dieuKienLop;
-
-            string lopCu = "select CL.MaDK, CL.MaLopCu as MaLop from LICH_SU_CHUYEN_LOP CL join Phieu_Dang_Ky DK on DK.MaDK = CL.MaDK join Lop_Hoc L on L.MaLop = CL.MaLopCu where DK.MaHV = " + MaHV + " and L.MaKhoa = " + MaKhoa + " and DK.MaTrangThai = 2 " + dieuKienLop;
+            string lopHienTai = "select DK.MaDK, DK.MaLop " +
+                                "from Phieu_Dang_Ky DK join Lop_Hoc L on L.MaLop = DK.MaLop " +
+                                "where DK.MaHV = " + MaHV + " and L.MaKhoa = " + MaKhoa + " and DK.MaTrangThai = 2 " + dieuKienLop;
+            string lopCu = "select CL.MaDK, CL.MaLopCu as MaLop " +
+                           "from LICH_SU_CHUYEN_LOP CL join Phieu_Dang_Ky DK on DK.MaDK = CL.MaDK join Lop_Hoc L on L.MaLop = CL.MaLopCu " +
+                           "where DK.MaHV = " + MaHV + " and L.MaKhoa = " + MaKhoa + " and DK.MaTrangThai = 2 " + dieuKienLop;
 
             // 2. Khoảng buổi học viên thực sự học ở lớp đó.
             string buoiBatDau = "isnull((select max(BuoiCuoiCung) from LICH_SU_CHUYEN_LOP where MaDK = LK.MaDK and MaLopMoi = LK.MaLop), 0)";
-
             string buoiKetThuc = "isnull((select max(BuoiCuoiCung) from LICH_SU_CHUYEN_LOP where MaDK = LK.MaDK and MaLopCu = LK.MaLop), 2147483647)";
 
             // 3. Ghép lịch sử, chỉ xét theo ngày học <= hôm nay.
-            string sql = "select LH.BuoiSo, LH.NgayHoc, L.TenLop, case when DD.TrangThaiDiemDanh = N'Có' then N'Có' else N'Vắng' end as TrangThaiDiemDanh, DD.LyDoVang from (" + lopHienTai + " union " + lopCu + ") LK join Lop_Hoc L on L.MaLop = LK.MaLop join Lich_Hoc LH on LH.MaLop = LK.MaLop left join Phieu_Diem_Danh DD on DD.MaLichHoc = LH.MaLichHoc and DD.MaDK = LK.MaDK where LH.BuoiSo > " + buoiBatDau + " and LH.BuoiSo <= " + buoiKetThuc + " and LH.NgayHoc <= cast(getdate() as date) order by LH.BuoiSo";
+            string sql = "select LH.BuoiSo, LH.NgayHoc, L.TenLop, case when DD.TrangThaiDiemDanh = N'Có' then N'Có' else N'Vắng' end as TrangThaiDiemDanh, DD.LyDoVang " +
+                         "from (" + lopHienTai + " union " + lopCu + ") LK " +
+                         "join Lop_Hoc L on L.MaLop = LK.MaLop " +
+                         "join Lich_Hoc LH on LH.MaLop = LK.MaLop " +
+                         "left join Phieu_Diem_Danh DD on DD.MaLichHoc = LH.MaLichHoc and DD.MaDK = LK.MaDK " +
+                         "where LH.BuoiSo > " + buoiBatDau + " and LH.BuoiSo <= " + buoiKetThuc + " and LH.NgayHoc <= cast(getdate() as date) " +
+                         "order by LH.BuoiSo";
 
             DataTable tbl = KimThiLan.GetDataToTable(sql);
 
