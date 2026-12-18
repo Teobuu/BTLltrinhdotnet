@@ -3,46 +3,45 @@ using System.Data;
 using System.Drawing;
 using System.Windows.Forms;
 using BTL_NET.Functions;
+using BTL_NET.Models;
+using static BTL_NET.Models.Phanquyen;
 
 namespace BTL_NET.form
 {
-    /// <summary>
-    /// FrmKhoahoc – Quản lý danh mục khóa học (Hướng A: giữ nguyên bảng KHOA_HOC 4 cột,
-    /// MaKhoa tự tăng không cho sửa, nút Xóa kiểm tra ràng buộc khóa ngoại LOP_HOC và MUC_HOC_PHI).
-    /// Tích hợp nút "Lớp học" để mở FrmLophoc lọc sẵn theo khóa học đang chọn.
-    /// Phân quyền 2 lớp (Giao diện + FuncKhoahoc):
-    ///   - Admin: Toàn quyền (Xem, Tìm kiếm, Lớp học, Thêm, Sửa, Xóa theo ràng buộc).
-    ///   - Nhân viên tuyển sinh: Chỉ Xem, Tìm kiếm và Lớp học (khóa Thêm, Sửa, Xóa).
-    ///   - Các vai trò khác (Kế toán, Giảng viên): Chặn truy cập ngay khi mở form.
-    /// </summary>
     public partial class FrmKhoahoc : Form
     {
-        enum CheDo { Xem, Them, Sua }
-        CheDo cheDo = CheDo.Xem;
-
-        bool dangNap = false;
-        int maKhoaDangChon = 0;
-        DataTable bangKhoaHoc;
-
-        public FrmKhoahoc()
+        // Quản lý chế độ hoạt động
+        private enum CheDo
         {
-            InitializeComponent();
-            DongBoCoChuGiaoDien();
-
-            // Gắn sự kiện cho các điều khiển
-            this.btnTim.Click += new EventHandler(this.btnTim_Click);
-            this.btnLamMoi.Click += new EventHandler(this.btnLamMoi_Click);
-            this.btnXemLop.Click += new EventHandler(this.btnXemLop_Click);
-            this.txtTim.KeyDown += new KeyEventHandler(this.txtTim_KeyDown);
-            this.dgvKhoaHoc.SelectionChanged += new EventHandler(this.dgvKhoaHoc_SelectionChanged);
-            this.btnThem.Click += new EventHandler(this.btnThem_Click);
-            this.btnSua.Click += new EventHandler(this.btnSua_Click);
-            this.btnXoa.Click += new EventHandler(this.btnXoa_Click);
-            this.btnLuu.Click += new EventHandler(this.btnLuu_Click);
-            this.btnHuy.Click += new EventHandler(this.btnHuy_Click);
-            this.FormClosed += new FormClosedEventHandler(this.FrmKhoahoc_FormClosed);
+            Xem, Them,Sua
         }
 
+        // Các biến trạng thái
+        private CheDo cheDo = CheDo.Xem;
+        private bool dangNap = false;
+        private int maKhoaDangChon = 0;
+
+        // Bảng dữ liệu
+        private DataTable bangKhoaHoc;
+
+        // Người dùng đăng nhập
+        private Users Nguoidung;
+
+        public FrmKhoahoc() : this(null)
+        {
+        }
+
+        public FrmKhoahoc(Users user)
+        {
+            InitializeComponent();
+            Nguoidung = user;
+            DongBoCoChuGiaoDien();
+        }
+
+        private void ApDungPhanQuyen()
+        {
+            FuncPhanquyen.ApDungQuyenCRUD(Nguoidung,DoiTuong.KhoaHoc, btnThem,btnSua,btnXoa);
+        }
         // Đồng bộ cỡ chữ giống FrmLophoc: nhãn 10pt, ô nhập liệu 11pt
         private void DongBoCoChuGiaoDien()
         {
@@ -82,17 +81,12 @@ namespace BTL_NET.form
         // =====================================================================
         private void FrmKhoahoc_Load(object sender, EventArgs e)
         {
-            if (!FuncKhoahoc.CoQuyenXem())
+            Function.Connect();
+
+            if (!FuncPhanquyen.KiemTraQuyen(Nguoidung, DoiTuong.KhoaHoc, ThaoTac.Xem))
             {
-                MessageBox.Show("Vai trò \"" + FuncKhoahoc.LayVaiTroHienTai() + "\" không có quyền truy cập Quản lý khóa học!",
-                                "Không có quyền", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 this.Close();
                 return;
-            }
-
-            if (!FuncKhoahoc.CoQuyenChinhSua())
-            {
-                lblMoTaTieuDe.Text = "Quản lý danh mục khóa học và số buổi đào tạo (Chế độ chỉ xem – " + FuncKhoahoc.LayVaiTroHienTai() + ")";
             }
 
             if (this.TopLevel)
@@ -100,7 +94,9 @@ namespace BTL_NET.form
                 Rectangle vung = Screen.FromControl(this).WorkingArea;
                 if (this.Width > vung.Width || this.Height > vung.Height)
                 {
-                    this.Size = new Size(Math.Min(this.Width, vung.Width), Math.Min(this.Height, vung.Height));
+                    this.Size = new Size(
+                        Math.Min(this.Width, vung.Width),
+                        Math.Min(this.Height, vung.Height));
                     this.CenterToScreen();
                 }
             }
@@ -109,6 +105,7 @@ namespace BTL_NET.form
             FuncLophoc.DuLieuLopHocThayDoi += XuLyDongBoSoLop;
 
             LoadDanhSach(0);
+            ApDungPhanQuyen();
         }
 
         private void FrmKhoahoc_FormClosed(object sender, FormClosedEventArgs e)
@@ -130,11 +127,7 @@ namespace BTL_NET.form
             }
         }
 
-        private void ThongBaoKhongQuyenSua()
-        {
-            MessageBox.Show("Bạn không có quyền thực hiện thao tác này!\nChỉ Admin mới được thêm, sửa hoặc xóa khóa học.",
-                            "Không có quyền", MessageBoxButtons.OK, MessageBoxIcon.Stop);
-        }
+
 
         // =====================================================================
         // 2. NẠP DANH SÁCH, TÌM KIẾM & XEM LỚP HỌC THEO KHÓA
@@ -164,6 +157,7 @@ namespace BTL_NET.form
             }
 
             HienThiChiTiet();
+            ApDungPhanQuyen();
             CapNhatGiaoDien();
         }
 
@@ -243,7 +237,7 @@ namespace BTL_NET.form
                 return;
             }
 
-            using (FrmLophoc frm = new FrmLophoc(maKhoaDangChon))
+            using (FrmLophoc frm = new FrmLophoc(Nguoidung, maKhoaDangChon))
             {
                 frm.ShowDialog(this);
             }
@@ -257,9 +251,14 @@ namespace BTL_NET.form
             if (e.KeyCode == Keys.Enter)
             {
                 e.SuppressKeyPress = true;
+
+                if (!FuncPhanquyen.KiemTraQuyen(Nguoidung, DoiTuong.KhoaHoc, ThaoTac.Xem))
+                    return;
+
                 LoadDanhSach(0);
             }
         }
+        
 
         // =====================================================================
         // 3. CHI TIẾT DÒNG ĐANG CHỌN & TRẠNG THÁI GIAO DIỆN
@@ -315,38 +314,52 @@ namespace BTL_NET.form
             txtHocPhi.Text = "";
             txtMoTa.Text = "";
         }
-
         private void CapNhatGiaoDien()
         {
-            bool duocSua = FuncKhoahoc.CoQuyenChinhSua();
-            bool dangNhap = (cheDo != CheDo.Xem) && duocSua;
+            bool duocThem = FuncPhanquyen.CoQuyen(
+                Nguoidung, DoiTuong.KhoaHoc, ThaoTac.Them);
+
+            bool duocSua = FuncPhanquyen.CoQuyen(
+                Nguoidung, DoiTuong.KhoaHoc, ThaoTac.Sua);
+
+            bool duocXoa = FuncPhanquyen.CoQuyen(
+                Nguoidung, DoiTuong.KhoaHoc, ThaoTac.Xoa);
+
+            bool dangNhap = (cheDo == CheDo.Them && duocThem)
+                         || (cheDo == CheDo.Sua && duocSua);
+
             Color nenO = dangNhap ? Color.White : Color.FromArgb(240, 244, 248);
 
-            // Mã khóa (tự tăng), Số lớp mở, Học phí hiện hành LUÔN chỉ đọc
             txtMaKhoa.ReadOnly = true;
             txtMaKhoa.BackColor = Color.FromArgb(240, 244, 248);
+
             txtSoLop.ReadOnly = true;
             txtSoLop.BackColor = Color.FromArgb(240, 244, 248);
+
             txtHocPhi.ReadOnly = true;
             txtHocPhi.BackColor = Color.FromArgb(240, 244, 248);
 
             txtTenKhoa.ReadOnly = !dangNhap;
             txtTenKhoa.BackColor = nenO;
+
             numSoBuoi.Enabled = dangNhap;
+
             txtMoTa.ReadOnly = !dangNhap;
             txtMoTa.BackColor = nenO;
 
-            // Khóa vùng tìm kiếm và danh sách khi đang Thêm/Sửa
             txtTim.Enabled = !dangNhap;
             dgvKhoaHoc.Enabled = !dangNhap;
+
             DatTrangThaiNut(btnTim, !dangNhap);
             DatTrangThaiNut(btnLamMoi, !dangNhap);
 
-            bool coDong = (maKhoaDangChon > 0);
+            bool coDong = maKhoaDangChon > 0;
+
             DatTrangThaiNut(btnXemLop, !dangNhap && coDong);
-            DatTrangThaiNut(btnThem, !dangNhap && duocSua);
-            DatTrangThaiNut(btnSua, !dangNhap && coDong && duocSua);
-            DatTrangThaiNut(btnXoa, !dangNhap && coDong && duocSua);
+            DatTrangThaiNut(btnThem, !dangNhap);
+            DatTrangThaiNut(btnSua, !dangNhap && coDong);
+            DatTrangThaiNut(btnXoa, !dangNhap && coDong);
+
             DatTrangThaiNut(btnLuu, dangNhap);
             DatTrangThaiNut(btnHuy, dangNhap);
         }
@@ -356,7 +369,8 @@ namespace BTL_NET.form
         // =====================================================================
         private void btnThem_Click(object sender, EventArgs e)
         {
-            if (!FuncKhoahoc.CoQuyenChinhSua()) { ThongBaoKhongQuyenSua(); return; }
+            if (!FuncPhanquyen.KiemTraQuyen(Nguoidung, DoiTuong.KhoaHoc, ThaoTac.Them))
+                return;
 
             cheDo = CheDo.Them;
             XoaTrangChiTiet();
@@ -368,7 +382,8 @@ namespace BTL_NET.form
 
         private void btnSua_Click(object sender, EventArgs e)
         {
-            if (!FuncKhoahoc.CoQuyenChinhSua()) { ThongBaoKhongQuyenSua(); return; }
+            if (!FuncPhanquyen.KiemTraQuyen(Nguoidung, DoiTuong.KhoaHoc, ThaoTac.Sua))
+                return;
             if (maKhoaDangChon == 0)
             {
                 MessageBox.Show("Bạn chưa chọn khóa học nào!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -389,7 +404,20 @@ namespace BTL_NET.form
 
         private void btnLuu_Click(object sender, EventArgs e)
         {
-            if (!FuncKhoahoc.CoQuyenChinhSua()) { ThongBaoKhongQuyenSua(); return; }
+            if (cheDo == CheDo.Them)
+            {
+                if (!FuncPhanquyen.KiemTraQuyen(Nguoidung, DoiTuong.KhoaHoc, ThaoTac.Them))
+                    return;
+            }
+            else if (cheDo == CheDo.Sua)
+            {
+                if (!FuncPhanquyen.KiemTraQuyen(Nguoidung, DoiTuong.KhoaHoc, ThaoTac.Sua))
+                    return;
+            }
+            else
+            {
+                return;
+            }
 
             string tenKhoa = txtTenKhoa.Text.Trim();
             int soBuoi = (int)numSoBuoi.Value;
@@ -457,7 +485,8 @@ namespace BTL_NET.form
 
         private void btnXoa_Click(object sender, EventArgs e)
         {
-            if (!FuncKhoahoc.CoQuyenChinhSua()) { ThongBaoKhongQuyenSua(); return; }
+            if (!FuncPhanquyen.KiemTraQuyen(Nguoidung, DoiTuong.KhoaHoc, ThaoTac.Xoa))
+                return;
             if (maKhoaDangChon == 0)
             {
                 MessageBox.Show("Bạn chưa chọn khóa học nào để xóa!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -543,6 +572,25 @@ namespace BTL_NET.form
         {
             MessageBox.Show("Có lỗi xảy ra: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
+
+        private void btnTim_Click_1(object sender, EventArgs e)
+        {
+            if (!FuncPhanquyen.KiemTraQuyen(Nguoidung, DoiTuong.KhoaHoc, ThaoTac.Xem))
+                return;
+
+            LoadDanhSach(0);
+        }
+
+        private void btnLamMoi_Click_1(object sender, EventArgs e)
+        {
+        
+            if (!FuncPhanquyen.KiemTraQuyen(Nguoidung, DoiTuong.KhoaHoc, ThaoTac.Xem))
+                return;
+
+            txtTim.Clear();
+            LoadDanhSach(0);
+        }
+    
     }
 }
 

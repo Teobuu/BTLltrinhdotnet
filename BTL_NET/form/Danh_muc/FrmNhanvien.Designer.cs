@@ -583,6 +583,7 @@
             this.dgridNhanvien.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dgridNhanvien.Size = new System.Drawing.Size(884, 341);
             this.dgridNhanvien.TabIndex = 0;
+            this.dgridNhanvien.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgridNhanvien_CellContentClick);
             this.dgridNhanvien.Click += new System.EventHandler(this.dgridNhanvien_Click);
             // 
             // btnTimkiem

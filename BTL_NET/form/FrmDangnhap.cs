@@ -18,7 +18,6 @@ namespace BTL_NET.form
         public FrmDangnhap()
         {
             InitializeComponent();
-            lblXoathongtin.Visible = false;
 
         }
 

@@ -9,6 +9,8 @@ using System.Linq;
 using System.Windows.Forms;
 using System.Windows.Forms.DataVisualization.Charting;
 using System.Xml.Linq;
+using BTL_NET.Models;
+using static BTL_NET.Models.Phanquyen;
 
 namespace BTL_NET.form
 {
@@ -19,13 +21,19 @@ namespace BTL_NET.form
         private readonly Button btnDoanhThu = new Button();
         private readonly Label lblGiaTri = new Label();
         private readonly CultureInfo vi = CultureInfo.GetCultureInfo("vi-VN");
+        private Users Nguoidung;
         private DataSet baoCao;
         private DateTime tuNgay, denNgay;
         private bool xemDoanhThu, dangNap, datKy;
 
-        public FrmThongkebaocao()
+        public FrmThongkebaocao() : this(null)
+        {
+        }
+
+        public FrmThongkebaocao(Users user)
         {
             InitializeComponent();
+            Nguoidung = user;
             CauHinhGridDashboard(dgvTrangthai, 160);
             CauHinhGridDashboard(dgvChuyencan, 185);
             dgvTrangthai.CellPainting += (s, e) => VeThanhProgress(dgvTrangthai, e, "TyLe");
@@ -71,7 +79,63 @@ namespace BTL_NET.form
 
 
             pnlContent.ClientSizeChanged += (s, e) => BoTriBaoCao(lamMoi);
-            Load += (s, e) => { BoTriBaoCao(lamMoi); DoiCheDo(false); DatLai(); };
+            Load += (s, e) =>
+            {
+                BoTriBaoCao(lamMoi);
+                ApDungPhanQuyen();
+
+                if (Nguoidung != null)
+                    DatLai();
+            };
+        }
+
+        // Phân quyền hiển thị các khu vực thống kê theo vai trò giống FrmTrangchu.
+        private void ApDungPhanQuyen()
+        {
+            if (Nguoidung == null)
+            {
+                MessageBox.Show(this,
+                    "Không xác định được tài khoản đăng nhập.",
+                    "Thông báo",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning
+                );
+
+                Close();
+                return;
+            }
+
+            bool laAdmin = PermissionManager.IsAdmin(Nguoidung);
+            bool laNVTS = PermissionManager.IsNhanvienTS(Nguoidung);
+            bool laGiangVien = PermissionManager.IsGiangvien(Nguoidung);
+            bool laKeToan = PermissionManager.IsKeToan(Nguoidung);
+
+            // Các thẻ KPI
+            pnlKpiHocPhi.Visible = laAdmin || laKeToan;
+            pnlKpiSiSo.Visible = laAdmin || laNVTS || laGiangVien;
+            pnlKpiHocVien.Visible = laAdmin || laNVTS;
+            pnlKpiChuyenCan.Visible = laAdmin || laGiangVien;
+
+            // Các bảng thống kê
+            pnlTrangThai.Visible = laAdmin || laNVTS;
+            pnlChuyenCanLop.Visible = laAdmin || laGiangVien;
+
+            // Khu vực biểu đồ
+            pnlBangLop.Visible = laAdmin || laGiangVien || laKeToan;
+            // Hai nút chuyển chế độ luôn hiển thị trong khu vực biểu đồ.
+            // Quyền truy cập từng chế độ sẽ được kiểm tra khi nhấn.
+            btnChuyenCan.Visible = true;
+            btnDoanhThu.Visible = true;
+
+            // Nút xuất báo cáo hiển thị để người dùng có thể nhấn
+            // và nhận thông báo nếu không có quyền.
+            btnXuatBaoCao.Visible = true;
+
+            // Kế toán mở mặc định biểu đồ doanh thu; các vai trò khác mở chuyên cần.
+            if (laKeToan && !laAdmin)
+                DoiCheDo(true);
+            else
+                DoiCheDo(false);
         }
 
         private static void ThemNut(Control parent, Button button, string text, int x, int y, EventHandler click)
@@ -154,25 +218,25 @@ namespace BTL_NET.form
         }
 
         private const string SqlBaoCao = @"
-SELECT MaLop, TenLop, SiSoHienTai, SiSoToiDa FROM dbo.LOP_HOC ORDER BY TenLop, MaLop;
-SELECT TT.TenTrangThai, COUNT(DK.MaDK) SoPhieu
-FROM dbo.TRANG_THAI_DANG_KY TT
-LEFT JOIN dbo.PHIEU_DANG_KY DK ON DK.MaTrangThai = TT.MaTrangThai
-    AND DK.NgayDangKy >= @Tu AND DK.NgayDangKy < @Den
-GROUP BY TT.MaTrangThai, TT.TenTrangThai ORDER BY TT.MaTrangThai;
-SELECT LH.MaLop, LH.NgayHoc, LH.BuoiSo, COUNT(DD.MaDD) DaCham,
-       SUM(CASE WHEN DD.TrangThaiDiemDanh = N'Có' THEN 1 ELSE 0 END) CoMat
-FROM dbo.LICH_HOC LH LEFT JOIN dbo.PHIEU_DIEM_DANH DD ON DD.MaLichHoc = LH.MaLichHoc
-WHERE LH.NgayHoc >= @Tu AND LH.NgayHoc < @Den AND LH.NgayHoc <= @HomNay
-GROUP BY LH.MaLop, LH.NgayHoc, LH.BuoiSo, LH.MaLichHoc
-ORDER BY LH.NgayHoc, LH.BuoiSo, LH.MaLichHoc;
-SELECT CAST(NgayThanhToan AS date) Ngay, SUM(SoTien) SoTien
-FROM dbo.PHIEU_THANH_TOAN
-WHERE LoaiPhieu = N'Thu' AND NgayThanhToan >= @Tu AND NgayThanhToan < @Den
-GROUP BY CAST(NgayThanhToan AS date) ORDER BY Ngay;
-SELECT COUNT(DISTINCT DK.MaHV) DangHoc FROM dbo.PHIEU_DANG_KY DK
-JOIN dbo.LOP_HOC L ON L.MaLop = DK.MaLop
-WHERE DK.MaTrangThai = 2 AND L.TinhTrang = N'Đang diễn ra';";
+            SELECT MaLop, TenLop, SiSoHienTai, SiSoToiDa FROM dbo.LOP_HOC ORDER BY TenLop, MaLop;
+            SELECT TT.TenTrangThai, COUNT(DK.MaDK) SoPhieu
+            FROM dbo.TRANG_THAI_DANG_KY TT
+            LEFT JOIN dbo.PHIEU_DANG_KY DK ON DK.MaTrangThai = TT.MaTrangThai
+                AND DK.NgayDangKy >= @Tu AND DK.NgayDangKy < @Den
+            GROUP BY TT.MaTrangThai, TT.TenTrangThai ORDER BY TT.MaTrangThai;
+            SELECT LH.MaLop, LH.NgayHoc, LH.BuoiSo, COUNT(DD.MaDD) DaCham,
+                   SUM(CASE WHEN DD.TrangThaiDiemDanh = N'Có' THEN 1 ELSE 0 END) CoMat
+            FROM dbo.LICH_HOC LH LEFT JOIN dbo.PHIEU_DIEM_DANH DD ON DD.MaLichHoc = LH.MaLichHoc
+            WHERE LH.NgayHoc >= @Tu AND LH.NgayHoc < @Den AND LH.NgayHoc <= @HomNay
+            GROUP BY LH.MaLop, LH.NgayHoc, LH.BuoiSo, LH.MaLichHoc
+            ORDER BY LH.NgayHoc, LH.BuoiSo, LH.MaLichHoc;
+            SELECT CAST(NgayThanhToan AS date) Ngay, SUM(SoTien) SoTien
+            FROM dbo.PHIEU_THANH_TOAN
+            WHERE LoaiPhieu = N'Thu' AND NgayThanhToan >= @Tu AND NgayThanhToan < @Den
+            GROUP BY CAST(NgayThanhToan AS date) ORDER BY Ngay;
+            SELECT COUNT(DISTINCT DK.MaHV) DangHoc FROM dbo.PHIEU_DANG_KY DK
+            JOIN dbo.LOP_HOC L ON L.MaLop = DK.MaLop
+            WHERE DK.MaTrangThai = 2 AND L.TinhTrang = N'Đang diễn ra';";
 
         private void NapBaoCao(DateTime tu, DateTime den)
         {
@@ -260,14 +324,57 @@ WHERE DK.MaTrangThai = 2 AND L.TinhTrang = N'Đang diễn ra';";
 
         private void DoiCheDo(bool doanhThu)
         {
+            if (Nguoidung == null)
+                return;
+
+            bool laAdmin = PermissionManager.IsAdmin(Nguoidung);
+            bool laGiangVien = PermissionManager.IsGiangvien(Nguoidung);
+            bool laKeToan = PermissionManager.IsKeToan(Nguoidung);
+
+            // Kiểm tra quyền xem chế độ doanh thu
+            if (doanhThu && !(laAdmin || laKeToan))
+            {
+                MessageBox.Show(
+                    this,
+                    "Bạn không có quyền xem báo cáo doanh thu!",
+                    "Thông báo",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning
+                );
+                return;
+            }
+
+            // Kiểm tra quyền xem chế độ chuyên cần
+            if (!doanhThu && !(laAdmin || laGiangVien))
+            {
+                MessageBox.Show(
+                    this,
+                    "Bạn không có quyền xem báo cáo chuyên cần!",
+                    "Thông báo",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning
+                );
+                return;
+            }
+
             xemDoanhThu = doanhThu;
+
             panel5.Visible = !doanhThu;
-            lblBangLopTitle.Text = doanhThu ? "Doanh thu theo thời gian" : "Sĩ số và tỷ lệ chuyên cần chi tiết";
-            btnChuyenCan.BackColor = doanhThu ? SystemColors.Control : Color.LightSteelBlue;
-            btnDoanhThu.BackColor = doanhThu ? Color.LightSteelBlue : SystemColors.Control;
+
+            lblBangLopTitle.Text = doanhThu
+                ? "Doanh thu theo thời gian"
+                : "Sĩ số và tỷ lệ chuyên cần chi tiết";
+
+            btnChuyenCan.BackColor = doanhThu
+                ? SystemColors.Control
+                : Color.LightSteelBlue;
+
+            btnDoanhThu.BackColor = doanhThu
+                ? Color.LightSteelBlue
+                : SystemColors.Control;
+
             VeBieuDo();
         }
-
         private DataRow[] BuoiCuaLop()
         {
             return cbochonlop.SelectedValue is int
@@ -293,8 +400,11 @@ WHERE DK.MaTrangThai = 2 AND L.TinhTrang = N'Đang diễn ra';";
             truc.AxisY.Title = xemDoanhThu ? "₫" : "";
             var duong = new Series
             {
-                ChartType = SeriesChartType.Line, BorderWidth = 2, MarkerStyle = MarkerStyle.Circle,
-                Color = xemDoanhThu ? Color.SeaGreen : Color.SteelBlue, IsXValueIndexed = true
+                ChartType = SeriesChartType.Line,
+                BorderWidth = 2,
+                MarkerStyle = MarkerStyle.Circle,
+                Color = xemDoanhThu ? Color.SeaGreen : Color.SteelBlue,
+                IsXValueIndexed = true
             };
             duong.EmptyPointStyle.Color = Color.Transparent;
             bieuDo.Series.Add(duong);
@@ -423,14 +533,38 @@ WHERE DK.MaTrangThai = 2 AND L.TinhTrang = N'Đang diễn ra';";
             e.Handled = true; // Chặn WinForms in đè con số thô lên thanh màu
         }
 
+        private void FrmThongkebaocao_Load(object sender, EventArgs e)
+        {
+
+        }
+
         private void XuatBaoCao()
         {
-            if (baoCao == null) return;
+            if (baoCao == null || Nguoidung == null)
+                return;
+
+            bool duocXuat = xemDoanhThu
+                ? PermissionManager.IsAdmin(Nguoidung) || PermissionManager.IsKeToan(Nguoidung)
+                : PermissionManager.IsAdmin(Nguoidung) || PermissionManager.IsGiangvien(Nguoidung);
+
+            if (!duocXuat)
+            {
+                MessageBox.Show(
+                    this,
+                    "Bạn không có quyền xuất báo cáo ở chế độ này.",
+                    "Thông báo",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning
+                );
+                return;
+            }
+
             string ten = xemDoanhThu ? "Doanh thu" : "Chuyên cần";
             using (var hopThoai = new SaveFileDialog
             {
                 Filter = "Excel Workbook (*.xlsx)|*.xlsx",
-                DefaultExt = "xlsx", AddExtension = true,
+                DefaultExt = "xlsx",
+                AddExtension = true,
                 FileName = "BaoCao_" + (xemDoanhThu ? "DoanhThu" : "ChuyenCan") + "_" + denNgay.ToString("yyyyMMdd") + ".xlsx"
             })
             {
