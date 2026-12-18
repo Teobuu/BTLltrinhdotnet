@@ -37,7 +37,7 @@ namespace BTL_NET.form
             Nguoidung = user;
             DongBoCoChuGiaoDien();
 
-            // Gắn lại đủ sự kiện cho form (bản main bị thiếu phần này)
+            // Gắn đầy đủ sự kiện thao tác cho toàn bộ điều khiển trên form
             this.btnTim.Click += new EventHandler(this.btnTim_Click);
             this.btnLamMoi.Click += new EventHandler(this.btnLamMoi_Click);
             this.btnXemLop.Click += new EventHandler(this.btnXemLop_Click);
@@ -56,7 +56,6 @@ namespace BTL_NET.form
         {
             FuncPhanquyen.ApDungQuyenCRUD(Nguoidung, DoiTuong.KhoaHoc, btnThem, btnSua, btnXoa);
         }
-
         // Đồng bộ cỡ chữ giống FrmLophoc: nhãn 10pt, ô nhập liệu 11pt
         private void DongBoCoChuGiaoDien()
         {
@@ -142,6 +141,8 @@ namespace BTL_NET.form
             }
         }
 
+
+
         // =====================================================================
         // 2. NẠP DANH SÁCH, TÌM KIẾM & XEM LỚP HỌC THEO KHÓA
         // =====================================================================
@@ -177,6 +178,7 @@ namespace BTL_NET.form
         private void CauHinhLuoi()
         {
             if (dgvKhoaHoc.Columns.Count == 0) return;
+
 
             dgvKhoaHoc.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             dgvKhoaHoc.ColumnHeadersDefaultCellStyle.WrapMode = DataGridViewTriState.False;
@@ -233,7 +235,6 @@ namespace BTL_NET.form
         {
             if (!FuncPhanquyen.KiemTraQuyen(Nguoidung, DoiTuong.KhoaHoc, ThaoTac.Xem))
                 return;
-
             LoadDanhSach(0);
         }
 
@@ -241,7 +242,6 @@ namespace BTL_NET.form
         {
             if (!FuncPhanquyen.KiemTraQuyen(Nguoidung, DoiTuong.KhoaHoc, ThaoTac.Xem))
                 return;
-
             txtTim.Clear();
             LoadDanhSach(0);
         }
@@ -260,6 +260,7 @@ namespace BTL_NET.form
                 frm.ShowDialog(this);
             }
 
+            // Nạp lại danh sách để cập nhật cột "Số lớp" nếu vừa thêm/sửa lớp bên FrmLophoc
             LoadDanhSach(maKhoaDangChon);
         }
 
@@ -275,6 +276,7 @@ namespace BTL_NET.form
                 LoadDanhSach(0);
             }
         }
+
 
         // =====================================================================
         // 3. CHI TIẾT DÒNG ĐANG CHỌN & TRẠNG THÁI GIAO DIỆN
@@ -337,12 +339,16 @@ namespace BTL_NET.form
             txtHocPhi.Text = "";
             txtMoTa.Text = "";
         }
-
         private void CapNhatGiaoDien()
         {
-            bool duocThem = FuncPhanquyen.CoQuyen(Nguoidung, DoiTuong.KhoaHoc, ThaoTac.Them);
-            bool duocSua = FuncPhanquyen.CoQuyen(Nguoidung, DoiTuong.KhoaHoc, ThaoTac.Sua);
-            bool duocXoa = FuncPhanquyen.CoQuyen(Nguoidung, DoiTuong.KhoaHoc, ThaoTac.Xoa);
+            bool duocThem = FuncPhanquyen.CoQuyen(
+                Nguoidung, DoiTuong.KhoaHoc, ThaoTac.Them);
+
+            bool duocSua = FuncPhanquyen.CoQuyen(
+                Nguoidung, DoiTuong.KhoaHoc, ThaoTac.Sua);
+
+            bool duocXoa = FuncPhanquyen.CoQuyen(
+                Nguoidung, DoiTuong.KhoaHoc, ThaoTac.Xoa);
 
             bool dangNhap = (cheDo == CheDo.Them && duocThem)
                          || (cheDo == CheDo.Sua && duocSua);
@@ -514,6 +520,7 @@ namespace BTL_NET.form
 
             try
             {
+                // Kiểm tra ràng buộc khóa ngoại trước khi hiện hộp thoại xác nhận xóa
                 int[] dem = FuncKhoahoc.DemDuLieuLienQuan(maKhoaDangChon);
                 if (dem[0] > 0 || dem[1] > 0)
                 {
@@ -590,5 +597,9 @@ namespace BTL_NET.form
         {
             MessageBox.Show("Có lỗi xảy ra: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
+
+
+
     }
 }
+

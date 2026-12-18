@@ -110,9 +110,9 @@ namespace BTL_NET.form
             // 
             this.txtTim.BackColor = System.Drawing.Color.White;
             this.txtTim.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.txtTim.Location = new System.Drawing.Point(132, 84);
+            this.txtTim.Location = new System.Drawing.Point(116, 84);
             this.txtTim.Name = "txtTim";
-            this.txtTim.Size = new System.Drawing.Size(210, 29);
+            this.txtTim.Size = new System.Drawing.Size(172, 29);
             this.txtTim.TabIndex = 3;
             // 
             // btnTim
@@ -123,11 +123,11 @@ namespace BTL_NET.form
             this.btnTim.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnTim.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnTim.ForeColor = System.Drawing.Color.White;
-            this.btnTim.Location = new System.Drawing.Point(352, 80);
+            this.btnTim.Location = new System.Drawing.Point(296, 80);
             this.btnTim.Name = "btnTim";
-            this.btnTim.Size = new System.Drawing.Size(112, 34);
+            this.btnTim.Size = new System.Drawing.Size(102, 34);
             this.btnTim.TabIndex = 4;
-            this.btnTim.Tag = "accent";
+            this.btnTim.Tag = "navy";
             this.btnTim.Text = "Tìm kiếm";
             this.btnTim.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
             this.btnTim.UseVisualStyleBackColor = false;
@@ -136,7 +136,7 @@ namespace BTL_NET.form
             // 
             this.lblLocKhoa.AutoSize = true;
             this.lblLocKhoa.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.lblLocKhoa.Location = new System.Drawing.Point(484, 88);
+            this.lblLocKhoa.Location = new System.Drawing.Point(412, 88);
             this.lblLocKhoa.Name = "lblLocKhoa";
             this.lblLocKhoa.Size = new System.Drawing.Size(77, 21);
             this.lblLocKhoa.TabIndex = 5;
@@ -148,16 +148,16 @@ namespace BTL_NET.form
             this.cboLocKhoa.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cboLocKhoa.Font = new System.Drawing.Font("Segoe UI", 9.5F);
             this.cboLocKhoa.FormattingEnabled = true;
-            this.cboLocKhoa.Location = new System.Drawing.Point(568, 84);
+            this.cboLocKhoa.Location = new System.Drawing.Point(486, 84);
             this.cboLocKhoa.Name = "cboLocKhoa";
-            this.cboLocKhoa.Size = new System.Drawing.Size(225, 29);
+            this.cboLocKhoa.Size = new System.Drawing.Size(202, 29);
             this.cboLocKhoa.TabIndex = 6;
             // 
             // lblLocGiangVien
             // 
             this.lblLocGiangVien.AutoSize = true;
             this.lblLocGiangVien.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.lblLocGiangVien.Location = new System.Drawing.Point(812, 88);
+            this.lblLocGiangVien.Location = new System.Drawing.Point(702, 88);
             this.lblLocGiangVien.Name = "lblLocGiangVien";
             this.lblLocGiangVien.Size = new System.Drawing.Size(87, 21);
             this.lblLocGiangVien.TabIndex = 7;
@@ -169,9 +169,9 @@ namespace BTL_NET.form
             this.cboLocGiangVien.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cboLocGiangVien.Font = new System.Drawing.Font("Segoe UI", 9.5F);
             this.cboLocGiangVien.FormattingEnabled = true;
-            this.cboLocGiangVien.Location = new System.Drawing.Point(904, 84);
+            this.cboLocGiangVien.Location = new System.Drawing.Point(786, 84);
             this.cboLocGiangVien.Name = "cboLocGiangVien";
-            this.cboLocGiangVien.Size = new System.Drawing.Size(215, 29);
+            this.cboLocGiangVien.Size = new System.Drawing.Size(192, 29);
             this.cboLocGiangVien.TabIndex = 8;
             // 
             // btnLoc
@@ -182,11 +182,11 @@ namespace BTL_NET.form
             this.btnLoc.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnLoc.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnLoc.ForeColor = System.Drawing.Color.White;
-            this.btnLoc.Location = new System.Drawing.Point(1130, 80);
+            this.btnLoc.Location = new System.Drawing.Point(988, 80);
             this.btnLoc.Name = "btnLoc";
-            this.btnLoc.Size = new System.Drawing.Size(90, 34);
+            this.btnLoc.Size = new System.Drawing.Size(82, 34);
             this.btnLoc.TabIndex = 9;
-            this.btnLoc.Tag = "outline";
+            this.btnLoc.Tag = "navy";
             this.btnLoc.Text = "Lọc";
             this.btnLoc.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
             this.btnLoc.UseVisualStyleBackColor = false;
@@ -199,19 +199,19 @@ namespace BTL_NET.form
             this.btnLamMoi.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnLamMoi.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnLamMoi.ForeColor = System.Drawing.Color.White;
-            this.btnLamMoi.Location = new System.Drawing.Point(1230, 80);
+            this.btnLamMoi.Location = new System.Drawing.Point(1078, 80);
             this.btnLamMoi.Name = "btnLamMoi";
-            this.btnLamMoi.Size = new System.Drawing.Size(115, 34);
+            this.btnLamMoi.Size = new System.Drawing.Size(108, 34);
             this.btnLamMoi.TabIndex = 10;
-            this.btnLamMoi.Tag = "outline";
+            this.btnLamMoi.Tag = "orange";
             this.btnLamMoi.Text = "Làm mới";
             this.btnLamMoi.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
             this.btnLamMoi.UseVisualStyleBackColor = false;
             // 
             // grpDanhSach
             // 
-            this.grpDanhSach.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
+            this.grpDanhSach.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.grpDanhSach.BackColor = System.Drawing.Color.White;
             this.grpDanhSach.Controls.Add(this.lblTongSo);
@@ -220,7 +220,7 @@ namespace BTL_NET.form
             this.grpDanhSach.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.grpDanhSach.Location = new System.Drawing.Point(20, 126);
             this.grpDanhSach.Name = "grpDanhSach";
-            this.grpDanhSach.Size = new System.Drawing.Size(930, 483);
+            this.grpDanhSach.Size = new System.Drawing.Size(724, 483);
             this.grpDanhSach.TabIndex = 11;
             this.grpDanhSach.TabStop = false;
             this.grpDanhSach.Text = "DANH SÁCH LỚP HỌC";
@@ -246,11 +246,11 @@ namespace BTL_NET.form
             this.btnInTKB.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnInTKB.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnInTKB.ForeColor = System.Drawing.Color.White;
-            this.btnInTKB.Location = new System.Drawing.Point(734, 22);
+            this.btnInTKB.Location = new System.Drawing.Point(528, 22);
             this.btnInTKB.Name = "btnInTKB";
             this.btnInTKB.Size = new System.Drawing.Size(180, 34);
             this.btnInTKB.TabIndex = 1;
-            this.btnInTKB.Tag = "outline";
+            this.btnInTKB.Tag = "navy";
             this.btnInTKB.Text = "In thời khóa biểu";
             this.btnInTKB.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
             this.btnInTKB.UseVisualStyleBackColor = false;
@@ -260,8 +260,8 @@ namespace BTL_NET.form
             this.dgvLopHoc.AllowUserToAddRows = false;
             this.dgvLopHoc.AllowUserToDeleteRows = false;
             this.dgvLopHoc.AllowUserToResizeRows = false;
-            this.dgvLopHoc.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
+            this.dgvLopHoc.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.dgvLopHoc.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvLopHoc.BackgroundColor = System.Drawing.SystemColors.ButtonFace;
@@ -292,12 +292,12 @@ namespace BTL_NET.form
             this.dgvLopHoc.RowHeadersWidth = 51;
             this.dgvLopHoc.RowTemplate.Height = 36;
             this.dgvLopHoc.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvLopHoc.Size = new System.Drawing.Size(898, 403);
+            this.dgvLopHoc.Size = new System.Drawing.Size(692, 403);
             this.dgvLopHoc.TabIndex = 2;
             // 
             // grpThongTin
             // 
-            this.grpThongTin.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            this.grpThongTin.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.grpThongTin.BackColor = System.Drawing.Color.White;
             this.grpThongTin.Controls.Add(this.lblMaLop);
@@ -327,9 +327,9 @@ namespace BTL_NET.form
             this.grpThongTin.Controls.Add(this.btnLuu);
             this.grpThongTin.Controls.Add(this.btnBoQua);
             this.grpThongTin.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.grpThongTin.Location = new System.Drawing.Point(966, 126);
+            this.grpThongTin.Location = new System.Drawing.Point(756, 126);
             this.grpThongTin.Name = "grpThongTin";
-            this.grpThongTin.Size = new System.Drawing.Size(759, 483);
+            this.grpThongTin.Size = new System.Drawing.Size(564, 483);
             this.grpThongTin.TabIndex = 12;
             this.grpThongTin.TabStop = false;
             this.grpThongTin.Text = "THÔNG TIN LỚP HỌC";
@@ -338,7 +338,7 @@ namespace BTL_NET.form
             // 
             this.lblMaLop.AutoSize = true;
             this.lblMaLop.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.lblMaLop.Location = new System.Drawing.Point(18, 40);
+            this.lblMaLop.Location = new System.Drawing.Point(14, 40);
             this.lblMaLop.Name = "lblMaLop";
             this.lblMaLop.Size = new System.Drawing.Size(91, 21);
             this.lblMaLop.TabIndex = 20;
@@ -348,10 +348,10 @@ namespace BTL_NET.form
             // 
             this.txtMaLop.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(244)))), ((int)(((byte)(248)))));
             this.txtMaLop.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.txtMaLop.Location = new System.Drawing.Point(135, 36);
+            this.txtMaLop.Location = new System.Drawing.Point(108, 36);
             this.txtMaLop.Name = "txtMaLop";
             this.txtMaLop.ReadOnly = true;
-            this.txtMaLop.Size = new System.Drawing.Size(225, 29);
+            this.txtMaLop.Size = new System.Drawing.Size(168, 29);
             this.txtMaLop.TabIndex = 0;
             this.txtMaLop.TabStop = false;
             // 
@@ -359,7 +359,7 @@ namespace BTL_NET.form
             // 
             this.lblTenLop.AutoSize = true;
             this.lblTenLop.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.lblTenLop.Location = new System.Drawing.Point(18, 82);
+            this.lblTenLop.Location = new System.Drawing.Point(14, 82);
             this.lblTenLop.Name = "lblTenLop";
             this.lblTenLop.Size = new System.Drawing.Size(92, 21);
             this.lblTenLop.TabIndex = 21;
@@ -369,17 +369,17 @@ namespace BTL_NET.form
             // 
             this.txtTenLop.BackColor = System.Drawing.Color.White;
             this.txtTenLop.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.txtTenLop.Location = new System.Drawing.Point(135, 78);
+            this.txtTenLop.Location = new System.Drawing.Point(108, 78);
             this.txtTenLop.MaxLength = 100;
             this.txtTenLop.Name = "txtTenLop";
-            this.txtTenLop.Size = new System.Drawing.Size(225, 29);
+            this.txtTenLop.Size = new System.Drawing.Size(168, 29);
             this.txtTenLop.TabIndex = 1;
             // 
             // lblKhoaHoc
             // 
             this.lblKhoaHoc.AutoSize = true;
             this.lblKhoaHoc.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.lblKhoaHoc.Location = new System.Drawing.Point(18, 124);
+            this.lblKhoaHoc.Location = new System.Drawing.Point(14, 124);
             this.lblKhoaHoc.Name = "lblKhoaHoc";
             this.lblKhoaHoc.Size = new System.Drawing.Size(77, 21);
             this.lblKhoaHoc.TabIndex = 22;
@@ -391,16 +391,16 @@ namespace BTL_NET.form
             this.cboKhoaHoc.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cboKhoaHoc.Font = new System.Drawing.Font("Segoe UI", 9.5F);
             this.cboKhoaHoc.FormattingEnabled = true;
-            this.cboKhoaHoc.Location = new System.Drawing.Point(135, 120);
+            this.cboKhoaHoc.Location = new System.Drawing.Point(108, 120);
             this.cboKhoaHoc.Name = "cboKhoaHoc";
-            this.cboKhoaHoc.Size = new System.Drawing.Size(225, 29);
+            this.cboKhoaHoc.Size = new System.Drawing.Size(168, 29);
             this.cboKhoaHoc.TabIndex = 2;
             // 
             // lblGiangVien
             // 
             this.lblGiangVien.AutoSize = true;
             this.lblGiangVien.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.lblGiangVien.Location = new System.Drawing.Point(18, 166);
+            this.lblGiangVien.Location = new System.Drawing.Point(14, 166);
             this.lblGiangVien.Name = "lblGiangVien";
             this.lblGiangVien.Size = new System.Drawing.Size(87, 21);
             this.lblGiangVien.TabIndex = 23;
@@ -412,16 +412,16 @@ namespace BTL_NET.form
             this.cboGiangVien.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cboGiangVien.Font = new System.Drawing.Font("Segoe UI", 9.5F);
             this.cboGiangVien.FormattingEnabled = true;
-            this.cboGiangVien.Location = new System.Drawing.Point(135, 162);
+            this.cboGiangVien.Location = new System.Drawing.Point(108, 162);
             this.cboGiangVien.Name = "cboGiangVien";
-            this.cboGiangVien.Size = new System.Drawing.Size(225, 29);
+            this.cboGiangVien.Size = new System.Drawing.Size(168, 29);
             this.cboGiangVien.TabIndex = 3;
             // 
             // lblHocPhi
             // 
             this.lblHocPhi.AutoSize = true;
             this.lblHocPhi.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.lblHocPhi.Location = new System.Drawing.Point(18, 208);
+            this.lblHocPhi.Location = new System.Drawing.Point(14, 208);
             this.lblHocPhi.Name = "lblHocPhi";
             this.lblHocPhi.Size = new System.Drawing.Size(98, 21);
             this.lblHocPhi.TabIndex = 24;
@@ -431,10 +431,10 @@ namespace BTL_NET.form
             // 
             this.txtHocPhi.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(244)))), ((int)(((byte)(248)))));
             this.txtHocPhi.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.txtHocPhi.Location = new System.Drawing.Point(135, 204);
+            this.txtHocPhi.Location = new System.Drawing.Point(108, 204);
             this.txtHocPhi.Name = "txtHocPhi";
             this.txtHocPhi.ReadOnly = true;
-            this.txtHocPhi.Size = new System.Drawing.Size(168, 29);
+            this.txtHocPhi.Size = new System.Drawing.Size(116, 29);
             this.txtHocPhi.TabIndex = 4;
             this.txtHocPhi.TabStop = false;
             // 
@@ -443,7 +443,7 @@ namespace BTL_NET.form
             this.lblDonViHP.AutoSize = true;
             this.lblDonViHP.Font = new System.Drawing.Font("Segoe UI", 9.5F);
             this.lblDonViHP.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(116)))), ((int)(((byte)(139)))));
-            this.lblDonViHP.Location = new System.Drawing.Point(310, 208);
+            this.lblDonViHP.Location = new System.Drawing.Point(228, 208);
             this.lblDonViHP.Name = "lblDonViHP";
             this.lblDonViHP.Size = new System.Drawing.Size(53, 21);
             this.lblDonViHP.TabIndex = 25;
@@ -456,15 +456,15 @@ namespace BTL_NET.form
             this.grpTrangThai.Controls.Add(this.rdoDangTuyenSinh);
             this.grpTrangThai.Controls.Add(this.rdoDangDienRa);
             this.grpTrangThai.Controls.Add(this.rdoDaKetThuc);
-            this.grpTrangThai.Enabled = false;
+            this.grpTrangThai.Enabled = true;
             this.grpTrangThai.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.grpTrangThai.Location = new System.Drawing.Point(18, 250);
+            this.grpTrangThai.Location = new System.Drawing.Point(14, 250);
             this.grpTrangThai.Name = "grpTrangThai";
-            this.grpTrangThai.Size = new System.Drawing.Size(342, 146);
+            this.grpTrangThai.Size = new System.Drawing.Size(262, 146);
             this.grpTrangThai.TabIndex = 5;
             this.grpTrangThai.TabStop = false;
             this.grpTrangThai.Tag = "sub";
-            this.grpTrangThai.Text = "Trạng thái lớp (tự động theo ngày)";
+            this.grpTrangThai.Text = "Trạng thái lớp";
             // 
             // rdoDangTuyenSinh
             // 
@@ -506,7 +506,7 @@ namespace BTL_NET.form
             // 
             this.lblNgayBatDau.AutoSize = true;
             this.lblNgayBatDau.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.lblNgayBatDau.Location = new System.Drawing.Point(384, 40);
+            this.lblNgayBatDau.Location = new System.Drawing.Point(288, 40);
             this.lblNgayBatDau.Name = "lblNgayBatDau";
             this.lblNgayBatDau.Size = new System.Drawing.Size(106, 21);
             this.lblNgayBatDau.TabIndex = 26;
@@ -516,10 +516,10 @@ namespace BTL_NET.form
             // 
             this.mskNgayBatDau.BackColor = System.Drawing.Color.White;
             this.mskNgayBatDau.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.mskNgayBatDau.Location = new System.Drawing.Point(516, 36);
+            this.mskNgayBatDau.Location = new System.Drawing.Point(394, 36);
             this.mskNgayBatDau.Mask = "00/00/0000";
             this.mskNgayBatDau.Name = "mskNgayBatDau";
-            this.mskNgayBatDau.Size = new System.Drawing.Size(222, 29);
+            this.mskNgayBatDau.Size = new System.Drawing.Size(156, 29);
             this.mskNgayBatDau.TabIndex = 6;
             this.mskNgayBatDau.ValidatingType = typeof(System.DateTime);
             // 
@@ -527,7 +527,7 @@ namespace BTL_NET.form
             // 
             this.lblNgayKetThuc.AutoSize = true;
             this.lblNgayKetThuc.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.lblNgayKetThuc.Location = new System.Drawing.Point(384, 82);
+            this.lblNgayKetThuc.Location = new System.Drawing.Point(288, 82);
             this.lblNgayKetThuc.Name = "lblNgayKetThuc";
             this.lblNgayKetThuc.Size = new System.Drawing.Size(109, 21);
             this.lblNgayKetThuc.TabIndex = 27;
@@ -537,10 +537,10 @@ namespace BTL_NET.form
             // 
             this.mskNgayKetThuc.BackColor = System.Drawing.Color.White;
             this.mskNgayKetThuc.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.mskNgayKetThuc.Location = new System.Drawing.Point(516, 78);
+            this.mskNgayKetThuc.Location = new System.Drawing.Point(394, 78);
             this.mskNgayKetThuc.Mask = "00/00/0000";
             this.mskNgayKetThuc.Name = "mskNgayKetThuc";
-            this.mskNgayKetThuc.Size = new System.Drawing.Size(222, 29);
+            this.mskNgayKetThuc.Size = new System.Drawing.Size(156, 29);
             this.mskNgayKetThuc.TabIndex = 7;
             this.mskNgayKetThuc.ValidatingType = typeof(System.DateTime);
             // 
@@ -548,7 +548,7 @@ namespace BTL_NET.form
             // 
             this.lblSiSoToiDa.AutoSize = true;
             this.lblSiSoToiDa.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.lblSiSoToiDa.Location = new System.Drawing.Point(384, 124);
+            this.lblSiSoToiDa.Location = new System.Drawing.Point(288, 124);
             this.lblSiSoToiDa.Name = "lblSiSoToiDa";
             this.lblSiSoToiDa.Size = new System.Drawing.Size(89, 21);
             this.lblSiSoToiDa.TabIndex = 28;
@@ -558,7 +558,7 @@ namespace BTL_NET.form
             // 
             this.numSiSoToiDa.BackColor = System.Drawing.Color.White;
             this.numSiSoToiDa.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.numSiSoToiDa.Location = new System.Drawing.Point(516, 120);
+            this.numSiSoToiDa.Location = new System.Drawing.Point(394, 120);
             this.numSiSoToiDa.Maximum = new decimal(new int[] {
             10000,
             0,
@@ -570,7 +570,7 @@ namespace BTL_NET.form
             0,
             0});
             this.numSiSoToiDa.Name = "numSiSoToiDa";
-            this.numSiSoToiDa.Size = new System.Drawing.Size(222, 29);
+            this.numSiSoToiDa.Size = new System.Drawing.Size(156, 29);
             this.numSiSoToiDa.TabIndex = 8;
             this.numSiSoToiDa.Value = new decimal(new int[] {
             20,
@@ -582,7 +582,7 @@ namespace BTL_NET.form
             // 
             this.lblSiSoHienTai.AutoSize = true;
             this.lblSiSoHienTai.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.lblSiSoHienTai.Location = new System.Drawing.Point(384, 166);
+            this.lblSiSoHienTai.Location = new System.Drawing.Point(288, 166);
             this.lblSiSoHienTai.Name = "lblSiSoHienTai";
             this.lblSiSoHienTai.Size = new System.Drawing.Size(101, 21);
             this.lblSiSoHienTai.TabIndex = 29;
@@ -592,10 +592,10 @@ namespace BTL_NET.form
             // 
             this.txtSiSoHienTai.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(244)))), ((int)(((byte)(248)))));
             this.txtSiSoHienTai.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.txtSiSoHienTai.Location = new System.Drawing.Point(516, 162);
+            this.txtSiSoHienTai.Location = new System.Drawing.Point(394, 162);
             this.txtSiSoHienTai.Name = "txtSiSoHienTai";
             this.txtSiSoHienTai.ReadOnly = true;
-            this.txtSiSoHienTai.Size = new System.Drawing.Size(222, 29);
+            this.txtSiSoHienTai.Size = new System.Drawing.Size(156, 29);
             this.txtSiSoHienTai.TabIndex = 9;
             this.txtSiSoHienTai.TabStop = false;
             // 
@@ -603,7 +603,7 @@ namespace BTL_NET.form
             // 
             this.lblGhiChu.AutoSize = true;
             this.lblGhiChu.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.lblGhiChu.Location = new System.Drawing.Point(384, 208);
+            this.lblGhiChu.Location = new System.Drawing.Point(288, 208);
             this.lblGhiChu.Name = "lblGhiChu";
             this.lblGhiChu.Size = new System.Drawing.Size(66, 21);
             this.lblGhiChu.TabIndex = 30;
@@ -613,10 +613,10 @@ namespace BTL_NET.form
             // 
             this.txtGhiChu.BackColor = System.Drawing.Color.White;
             this.txtGhiChu.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.txtGhiChu.Location = new System.Drawing.Point(516, 204);
+            this.txtGhiChu.Location = new System.Drawing.Point(394, 204);
             this.txtGhiChu.Multiline = true;
             this.txtGhiChu.Name = "txtGhiChu";
-            this.txtGhiChu.Size = new System.Drawing.Size(222, 192);
+            this.txtGhiChu.Size = new System.Drawing.Size(156, 192);
             this.txtGhiChu.TabIndex = 10;
             // 
             // btnThem
@@ -628,11 +628,11 @@ namespace BTL_NET.form
             this.btnThem.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnThem.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnThem.ForeColor = System.Drawing.Color.White;
-            this.btnThem.Location = new System.Drawing.Point(18, 425);
+            this.btnThem.Location = new System.Drawing.Point(14, 425);
             this.btnThem.Name = "btnThem";
-            this.btnThem.Size = new System.Drawing.Size(130, 42);
+            this.btnThem.Size = new System.Drawing.Size(124, 42);
             this.btnThem.TabIndex = 11;
-            this.btnThem.Tag = "primary";
+            this.btnThem.Tag = "blue";
             this.btnThem.Text = "Thêm";
             this.btnThem.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
             this.btnThem.UseVisualStyleBackColor = false;
@@ -646,11 +646,11 @@ namespace BTL_NET.form
             this.btnSua.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnSua.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnSua.ForeColor = System.Drawing.Color.White;
-            this.btnSua.Location = new System.Drawing.Point(160, 425);
+            this.btnSua.Location = new System.Drawing.Point(148, 425);
             this.btnSua.Name = "btnSua";
-            this.btnSua.Size = new System.Drawing.Size(130, 42);
+            this.btnSua.Size = new System.Drawing.Size(124, 42);
             this.btnSua.TabIndex = 12;
-            this.btnSua.Tag = "accent";
+            this.btnSua.Tag = "blue";
             this.btnSua.Text = "Sửa";
             this.btnSua.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
             this.btnSua.UseVisualStyleBackColor = false;
@@ -664,11 +664,11 @@ namespace BTL_NET.form
             this.btnLuu.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnLuu.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnLuu.ForeColor = System.Drawing.Color.White;
-            this.btnLuu.Location = new System.Drawing.Point(466, 425);
+            this.btnLuu.Location = new System.Drawing.Point(292, 425);
             this.btnLuu.Name = "btnLuu";
-            this.btnLuu.Size = new System.Drawing.Size(130, 42);
+            this.btnLuu.Size = new System.Drawing.Size(124, 42);
             this.btnLuu.TabIndex = 13;
-            this.btnLuu.Tag = "primary";
+            this.btnLuu.Tag = "orange";
             this.btnLuu.Text = "Lưu";
             this.btnLuu.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
             this.btnLuu.UseVisualStyleBackColor = false;
@@ -682,11 +682,11 @@ namespace BTL_NET.form
             this.btnBoQua.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnBoQua.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnBoQua.ForeColor = System.Drawing.Color.White;
-            this.btnBoQua.Location = new System.Drawing.Point(608, 425);
+            this.btnBoQua.Location = new System.Drawing.Point(426, 425);
             this.btnBoQua.Name = "btnBoQua";
-            this.btnBoQua.Size = new System.Drawing.Size(130, 42);
+            this.btnBoQua.Size = new System.Drawing.Size(124, 42);
             this.btnBoQua.TabIndex = 14;
-            this.btnBoQua.Tag = "outline";
+            this.btnBoQua.Tag = "orange";
             this.btnBoQua.Text = "Bỏ qua";
             this.btnBoQua.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
             this.btnBoQua.UseVisualStyleBackColor = false;
@@ -695,9 +695,9 @@ namespace BTL_NET.form
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
             this.AutoScroll = true;
-            this.AutoScrollMinSize = new System.Drawing.Size(1200, 600);
+            this.AutoScrollMinSize = new System.Drawing.Size(1180, 580);
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(244)))), ((int)(((byte)(248)))));
-            this.ClientSize = new System.Drawing.Size(1745, 627);
+            this.ClientSize = new System.Drawing.Size(1340, 627);
             this.Controls.Add(this.btnLamMoi);
             this.Controls.Add(this.btnLoc);
             this.Controls.Add(this.cboLocGiangVien);
@@ -725,6 +725,7 @@ namespace BTL_NET.form
             ((System.ComponentModel.ISupportInitialize)(this.numSiSoToiDa)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
+
         }
 
         #endregion
