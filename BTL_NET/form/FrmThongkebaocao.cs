@@ -94,8 +94,7 @@ namespace BTL_NET.form
         {
             if (Nguoidung == null)
             {
-                MessageBox.Show(
-                    this,
+                MessageBox.Show(this,
                     "Không xác định được tài khoản đăng nhập.",
                     "Thông báo",
                     MessageBoxButtons.OK,
@@ -123,11 +122,14 @@ namespace BTL_NET.form
 
             // Khu vực biểu đồ
             pnlBangLop.Visible = laAdmin || laGiangVien || laKeToan;
-            btnChuyenCan.Visible = laAdmin || laGiangVien;
-            btnDoanhThu.Visible = laAdmin || laKeToan;
+            // Hai nút chuyển chế độ luôn hiển thị trong khu vực biểu đồ.
+            // Quyền truy cập từng chế độ sẽ được kiểm tra khi nhấn.
+            btnChuyenCan.Visible = true;
+            btnDoanhThu.Visible = true;
 
-            // Chỉ những vai trò được xem biểu đồ mới được xuất báo cáo.
-            btnXuatBaoCao.Visible = laAdmin || laGiangVien || laKeToan;
+            // Nút xuất báo cáo hiển thị để người dùng có thể nhấn
+            // và nhận thông báo nếu không có quyền.
+            btnXuatBaoCao.Visible = true;
 
             // Kế toán mở mặc định biểu đồ doanh thu; các vai trò khác mở chuyên cần.
             if (laKeToan && !laAdmin)
@@ -216,25 +218,25 @@ namespace BTL_NET.form
         }
 
         private const string SqlBaoCao = @"
-SELECT MaLop, TenLop, SiSoHienTai, SiSoToiDa FROM dbo.LOP_HOC ORDER BY TenLop, MaLop;
-SELECT TT.TenTrangThai, COUNT(DK.MaDK) SoPhieu
-FROM dbo.TRANG_THAI_DANG_KY TT
-LEFT JOIN dbo.PHIEU_DANG_KY DK ON DK.MaTrangThai = TT.MaTrangThai
-    AND DK.NgayDangKy >= @Tu AND DK.NgayDangKy < @Den
-GROUP BY TT.MaTrangThai, TT.TenTrangThai ORDER BY TT.MaTrangThai;
-SELECT LH.MaLop, LH.NgayHoc, LH.BuoiSo, COUNT(DD.MaDD) DaCham,
-       SUM(CASE WHEN DD.TrangThaiDiemDanh = N'Có' THEN 1 ELSE 0 END) CoMat
-FROM dbo.LICH_HOC LH LEFT JOIN dbo.PHIEU_DIEM_DANH DD ON DD.MaLichHoc = LH.MaLichHoc
-WHERE LH.NgayHoc >= @Tu AND LH.NgayHoc < @Den AND LH.NgayHoc <= @HomNay
-GROUP BY LH.MaLop, LH.NgayHoc, LH.BuoiSo, LH.MaLichHoc
-ORDER BY LH.NgayHoc, LH.BuoiSo, LH.MaLichHoc;
-SELECT CAST(NgayThanhToan AS date) Ngay, SUM(SoTien) SoTien
-FROM dbo.PHIEU_THANH_TOAN
-WHERE LoaiPhieu = N'Thu' AND NgayThanhToan >= @Tu AND NgayThanhToan < @Den
-GROUP BY CAST(NgayThanhToan AS date) ORDER BY Ngay;
-SELECT COUNT(DISTINCT DK.MaHV) DangHoc FROM dbo.PHIEU_DANG_KY DK
-JOIN dbo.LOP_HOC L ON L.MaLop = DK.MaLop
-WHERE DK.MaTrangThai = 2 AND L.TinhTrang = N'Đang diễn ra';";
+            SELECT MaLop, TenLop, SiSoHienTai, SiSoToiDa FROM dbo.LOP_HOC ORDER BY TenLop, MaLop;
+            SELECT TT.TenTrangThai, COUNT(DK.MaDK) SoPhieu
+            FROM dbo.TRANG_THAI_DANG_KY TT
+            LEFT JOIN dbo.PHIEU_DANG_KY DK ON DK.MaTrangThai = TT.MaTrangThai
+                AND DK.NgayDangKy >= @Tu AND DK.NgayDangKy < @Den
+            GROUP BY TT.MaTrangThai, TT.TenTrangThai ORDER BY TT.MaTrangThai;
+            SELECT LH.MaLop, LH.NgayHoc, LH.BuoiSo, COUNT(DD.MaDD) DaCham,
+                   SUM(CASE WHEN DD.TrangThaiDiemDanh = N'Có' THEN 1 ELSE 0 END) CoMat
+            FROM dbo.LICH_HOC LH LEFT JOIN dbo.PHIEU_DIEM_DANH DD ON DD.MaLichHoc = LH.MaLichHoc
+            WHERE LH.NgayHoc >= @Tu AND LH.NgayHoc < @Den AND LH.NgayHoc <= @HomNay
+            GROUP BY LH.MaLop, LH.NgayHoc, LH.BuoiSo, LH.MaLichHoc
+            ORDER BY LH.NgayHoc, LH.BuoiSo, LH.MaLichHoc;
+            SELECT CAST(NgayThanhToan AS date) Ngay, SUM(SoTien) SoTien
+            FROM dbo.PHIEU_THANH_TOAN
+            WHERE LoaiPhieu = N'Thu' AND NgayThanhToan >= @Tu AND NgayThanhToan < @Den
+            GROUP BY CAST(NgayThanhToan AS date) ORDER BY Ngay;
+            SELECT COUNT(DISTINCT DK.MaHV) DangHoc FROM dbo.PHIEU_DANG_KY DK
+            JOIN dbo.LOP_HOC L ON L.MaLop = DK.MaLop
+            WHERE DK.MaTrangThai = 2 AND L.TinhTrang = N'Đang diễn ra';";
 
         private void NapBaoCao(DateTime tu, DateTime den)
         {
@@ -329,15 +331,36 @@ WHERE DK.MaTrangThai = 2 AND L.TinhTrang = N'Đang diễn ra';";
             bool laGiangVien = PermissionManager.IsGiangvien(Nguoidung);
             bool laKeToan = PermissionManager.IsKeToan(Nguoidung);
 
-            // Không cho chuyển sang chế độ mà vai trò không được xem.
+            // Kiểm tra quyền xem chế độ doanh thu
             if (doanhThu && !(laAdmin || laKeToan))
+            {
+                MessageBox.Show(
+                    this,
+                    "Bạn không có quyền xem báo cáo doanh thu!",
+                    "Thông báo",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning
+                );
                 return;
+            }
 
+            // Kiểm tra quyền xem chế độ chuyên cần
             if (!doanhThu && !(laAdmin || laGiangVien))
+            {
+                MessageBox.Show(
+                    this,
+                    "Bạn không có quyền xem báo cáo chuyên cần!",
+                    "Thông báo",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning
+                );
                 return;
+            }
 
             xemDoanhThu = doanhThu;
+
             panel5.Visible = !doanhThu;
+
             lblBangLopTitle.Text = doanhThu
                 ? "Doanh thu theo thời gian"
                 : "Sĩ số và tỷ lệ chuyên cần chi tiết";
@@ -352,7 +375,6 @@ WHERE DK.MaTrangThai = 2 AND L.TinhTrang = N'Đang diễn ra';";
 
             VeBieuDo();
         }
-
         private DataRow[] BuoiCuaLop()
         {
             return cbochonlop.SelectedValue is int

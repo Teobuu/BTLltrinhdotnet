@@ -634,13 +634,17 @@ namespace BTL_NET.form
             DatTrangThaiNut(btnLamMoi, !dangNhap);
 
             bool coDong = maLopDangChon > 0;
-
+            
             DatTrangThaiNut(btnInTKB, !dangNhap && coDong);
-            DatTrangThaiNut(btnThem, !dangNhap && duocThem);
-            DatTrangThaiNut(btnSua, !dangNhap && coDong && duocSua);
+
+            // Luôn cho phép nhấn để kiểm tra quyền trong sự kiện Click
+            DatTrangThaiNut(btnThem, !dangNhap);
+            DatTrangThaiNut(btnSua, !dangNhap && coDong);
 
             DatTrangThaiNut(btnLuu, dangNhap);
             DatTrangThaiNut(btnBoQua, dangNhap);
+
+
         }
 
         // =====================================================================

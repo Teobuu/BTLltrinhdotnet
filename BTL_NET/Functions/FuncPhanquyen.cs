@@ -1,6 +1,7 @@
 ﻿
-using System.Windows.Forms;
 using BTL_NET.Models;
+using System.Drawing;
+using System.Windows.Forms;
 using static BTL_NET.Models.Phanquyen;
 
 namespace BTL_NET.Functions
@@ -42,14 +43,25 @@ namespace BTL_NET.Functions
             Button btnSua,
             Button btnXoa)
         {
-            if (btnThem != null)
-                btnThem.Enabled = CoQuyen(user, doiTuong, ThaoTac.Them);
+            ApDungQuyenChoNut(btnThem, CoQuyen(user, doiTuong, ThaoTac.Them));
+            ApDungQuyenChoNut(btnSua, CoQuyen(user, doiTuong, ThaoTac.Sua));
+            ApDungQuyenChoNut(btnXoa, CoQuyen(user, doiTuong, ThaoTac.Xoa));
+        }
 
-            if (btnSua != null)
-                btnSua.Enabled = CoQuyen(user, doiTuong, ThaoTac.Sua);
+        // Thiết lập trạng thái và màu sắc của nút
+        private static void ApDungQuyenChoNut(Button button, bool coQuyen)
+        {
+            if (button == null)
+                return;
 
-            if (btnXoa != null)
-                btnXoa.Enabled = CoQuyen(user, doiTuong, ThaoTac.Xoa);
+            button.Visible = true;
+            button.Enabled = coQuyen;
+
+            if (!coQuyen)
+            {
+                button.BackColor = Color.LightGray;
+                button.ForeColor = Color.Gray;
+            }
         }
     }
 }

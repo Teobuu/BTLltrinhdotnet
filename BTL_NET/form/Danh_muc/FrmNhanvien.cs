@@ -28,20 +28,21 @@ namespace BTL_NET.form.Danh_muc
         }
         private void ApDungPhanQuyen()
         {
-            bool coQuyenXem = FuncPhanquyen.CoQuyen(Nguoidung, DoiTuong.NhanVien, ThaoTac.Xem);
-            bool coQuyenThem = FuncPhanquyen.CoQuyen(Nguoidung, DoiTuong.NhanVien, ThaoTac.Them);
-            bool coQuyenSua = FuncPhanquyen.CoQuyen(Nguoidung, DoiTuong.NhanVien, ThaoTac.Sua);
-            bool coQuyenXoa = FuncPhanquyen.CoQuyen(Nguoidung, DoiTuong.NhanVien, ThaoTac.Xoa);
-
             bool dangThem = !btnThem.Enabled && btnLuu.Enabled;
             bool coBanGhi = !string.IsNullOrWhiteSpace(txtMaNV.Text);
 
-            btnThem.Enabled = !dangThem && coQuyenThem;
-            btnSua.Enabled = !dangThem && coBanGhi && coQuyenSua;
-            btnXoa.Enabled = !dangThem && coBanGhi && coQuyenXoa;
+            // Luôn cho phép nhấn các nút để kiểm tra quyền trong sự kiện Click
+            btnThem.Enabled = !dangThem;
+            btnSua.Enabled = !dangThem && coBanGhi;
+            btnXoa.Enabled = !dangThem && coBanGhi;
 
-            btnLuu.Enabled = dangThem && coQuyenThem;
+            // Các nút xử lý khi đang thêm mới
+            btnLuu.Enabled = dangThem;
             btnBoqua.Enabled = dangThem;
+
+            // Quyền xem
+            bool coQuyenXem = FuncPhanquyen.CoQuyen(
+                Nguoidung, DoiTuong.NhanVien, ThaoTac.Xem);
 
             txtTimkiem.Enabled = coQuyenXem;
             cboLoc.Enabled = coQuyenXem;
@@ -104,7 +105,6 @@ namespace BTL_NET.form.Danh_muc
             // Kiểm tra quyền xem danh sách nhân viên
             if (!FuncPhanquyen.KiemTraQuyen(Nguoidung, DoiTuong.NhanVien, ThaoTac.Xem))
             {
-                MessageBox.Show("Bạn không có quyền truy cập chức năng quản lý nhân viên!",  "Thông báo",MessageBoxButtons.OK,MessageBoxIcon.Warning);
                 Close();
                 return;
             }

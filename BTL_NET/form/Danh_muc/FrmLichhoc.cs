@@ -18,22 +18,14 @@ namespace BTL_NET.form
         private void ApDungPhanQuyen()
         {
             bool dangNhap = cheDo != "";
+            bool duocThem = FuncPhanquyen.CoQuyen(Nguoidung, DoiTuong.LichHoc, ThaoTac.Them);
+            bool duocSua = FuncPhanquyen.CoQuyen( Nguoidung, DoiTuong.LichHoc, ThaoTac.Sua);
+            bool duocXoa = FuncPhanquyen.CoQuyen(Nguoidung, DoiTuong.LichHoc, ThaoTac.Xoa);
+            bool coDong = dgridLichhoc.CurrentRow != null && !string.IsNullOrWhiteSpace(txtMalichhoc.Text);
 
-            bool duocThem = FuncPhanquyen.CoQuyen(
-                Nguoidung, DoiTuong.LichHoc, ThaoTac.Them);
-
-            bool duocSua = FuncPhanquyen.CoQuyen(
-                Nguoidung, DoiTuong.LichHoc, ThaoTac.Sua);
-
-            bool duocXoa = FuncPhanquyen.CoQuyen(
-                Nguoidung, DoiTuong.LichHoc, ThaoTac.Xoa);
-
-            bool coDong = dgridLichhoc.CurrentRow != null
-                          && !string.IsNullOrWhiteSpace(txtMalichhoc.Text);
-
-            btnThem.Enabled = !dangNhap && duocThem;
-            btnSua.Enabled = !dangNhap && coDong && duocSua;
-            btnXoa.Enabled = !dangNhap && coDong && duocXoa;
+            btnThem.Enabled = !dangNhap;
+            btnSua.Enabled = !dangNhap && coDong;
+            btnXoa.Enabled = !dangNhap && coDong;
 
             btnLuu.Enabled = dangNhap &&
                 ((cheDo == "them" && duocThem) ||

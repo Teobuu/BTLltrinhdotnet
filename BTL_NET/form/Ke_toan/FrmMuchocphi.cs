@@ -59,20 +59,16 @@ namespace BTL_NET.form.Ke_toan
             // Đồng bộ trạng thái các điều khiển theo chế độ hiện tại.
             BatTatNhap(cheDo != "");
         }
-
         private void BatTatNhap(bool dangNhap)
         {
-            bool xem = FuncPhanquyen.CoQuyen(
-                Nguoidung, DoiTuong.MucHocPhi, ThaoTac.Xem);
-
             bool them = FuncPhanquyen.CoQuyen(
                 Nguoidung, DoiTuong.MucHocPhi, ThaoTac.Them);
 
             bool sua = FuncPhanquyen.CoQuyen(
                 Nguoidung, DoiTuong.MucHocPhi, ThaoTac.Sua);
 
-            bool xoa = FuncPhanquyen.CoQuyen(
-                Nguoidung, DoiTuong.MucHocPhi, ThaoTac.Xoa);
+            bool xem = FuncPhanquyen.CoQuyen(
+                Nguoidung, DoiTuong.MucHocPhi, ThaoTac.Xem);
 
             if (!dangNhap)
             {
@@ -92,7 +88,6 @@ namespace BTL_NET.form.Ke_toan
             {
                 bool sapApDung = trangThaiDangChon == "Sắp áp dụng";
 
-                // Không cho thay đổi khóa học khi sửa.
                 cboKhoahoc.Enabled = false;
 
                 nudSotien.Enabled = sua && sapApDung;
@@ -100,13 +95,17 @@ namespace BTL_NET.form.Ke_toan
                 mskNgayhethan.Enabled = sua && sapApDung;
             }
 
-            btnThem.Enabled = !dangNhap && them;
-            btnSua.Enabled = !dangNhap && sua
+            // Khi ở chế độ xem: luôn cho phép nhấn các nút CRUD.
+            // Quyền sẽ được kiểm tra trong sự kiện Click.
+            btnThem.Enabled = !dangNhap;
+
+            btnSua.Enabled = !dangNhap
                 && dgridMuchocphi.Rows.Count > 0;
 
-            btnXoa.Enabled = !dangNhap && xoa
+            btnXoa.Enabled = !dangNhap
                 && dgridMuchocphi.Rows.Count > 0;
 
+            // Các nút phục vụ chế độ nhập liệu.
             btnLuu.Enabled = dangNhap &&
                 ((cheDo == "them" && them) ||
                  (cheDo == "sua" && sua));
@@ -118,6 +117,8 @@ namespace BTL_NET.form.Ke_toan
             chkDangapdung.Enabled = !dangNhap && xem;
             btnLammoi.Enabled = !dangNhap && xem;
         }
+
+
 
         private void FrmMuchocphi_Load(object sender, EventArgs e)
         {

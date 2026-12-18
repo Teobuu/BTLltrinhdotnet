@@ -31,45 +31,23 @@ namespace BTL_NET.Models
             // 1. Kiểm tra vai trò người dùng
             public static bool IsAdmin(Users user)
             {
-                return user != null &&
-                       string.Equals(
-                           user.TenVaiTro,
-                           "Admin",
-                           StringComparison.OrdinalIgnoreCase);
+                return user != null &&string.Equals( user.TenVaiTro, "Admin",StringComparison.OrdinalIgnoreCase);
             }
-
             public static bool IsKeToan(Users user)
             {
-                return user != null &&
-                       string.Equals(
-                           user.TenVaiTro,
-                           "Kế toán",
-                           StringComparison.OrdinalIgnoreCase);
+                return user != null && string.Equals( user.TenVaiTro, "Kế toán", StringComparison.OrdinalIgnoreCase);
             }
-
             public static bool IsNhanvienTS(Users user)
             {
-                return user != null &&
-                       string.Equals(
-                           user.TenVaiTro,
-                           "Nhân viên tuyển sinh",
-                           StringComparison.OrdinalIgnoreCase);
+                return user != null && string.Equals( user.TenVaiTro,"Nhân viên tuyển sinh", StringComparison.OrdinalIgnoreCase);
             }
-
             public static bool IsGiangvien(Users user)
             {
-                return user != null &&
-                       string.Equals(
-                           user.TenVaiTro,
-                           "Giảng viên",
-                           StringComparison.OrdinalIgnoreCase);
+                return user != null && string.Equals( user.TenVaiTro,"Giảng viên",StringComparison.OrdinalIgnoreCase);
             }
 
             // 2. Kiểm tra quyền CRUD
-            public static bool HasPermission(
-                Users user,
-                DoiTuong doiTuong,
-                ThaoTac thaoTac)
+            public static bool HasPermission(Users user, DoiTuong doiTuong,ThaoTac thaoTac)
             {
                 // Người dùng không hợp lệ thì không có quyền
                 if (user == null)

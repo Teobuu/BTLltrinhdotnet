@@ -356,9 +356,9 @@ namespace BTL_NET.form
             bool coDong = maKhoaDangChon > 0;
 
             DatTrangThaiNut(btnXemLop, !dangNhap && coDong);
-            DatTrangThaiNut(btnThem, !dangNhap && duocThem);
-            DatTrangThaiNut(btnSua, !dangNhap && coDong && duocSua);
-            DatTrangThaiNut(btnXoa, !dangNhap && coDong && duocXoa);
+            DatTrangThaiNut(btnThem, !dangNhap);
+            DatTrangThaiNut(btnSua, !dangNhap && coDong);
+            DatTrangThaiNut(btnXoa, !dangNhap && coDong);
 
             DatTrangThaiNut(btnLuu, dangNhap);
             DatTrangThaiNut(btnHuy, dangNhap);

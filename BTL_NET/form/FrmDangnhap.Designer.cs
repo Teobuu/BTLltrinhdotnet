@@ -59,7 +59,7 @@
             this.pnlLeft.Location = new System.Drawing.Point(0, 0);
             this.pnlLeft.Margin = new System.Windows.Forms.Padding(4);
             this.pnlLeft.Name = "pnlLeft";
-            this.pnlLeft.Size = new System.Drawing.Size(1323, 652);
+            this.pnlLeft.Size = new System.Drawing.Size(1318, 652);
             this.pnlLeft.TabIndex = 1;
             this.pnlLeft.Paint += new System.Windows.Forms.PaintEventHandler(this.pnlLeft_Paint);
             // 
@@ -76,10 +76,10 @@
             this.pnlRight.Controls.Add(this.pnlUserBox);
             this.pnlRight.Controls.Add(this.pnlTitleUnderline);
             this.pnlRight.Controls.Add(this.lblFormTitle);
-            this.pnlRight.Location = new System.Drawing.Point(684, 0);
+            this.pnlRight.Location = new System.Drawing.Point(765, 0);
             this.pnlRight.Margin = new System.Windows.Forms.Padding(4);
             this.pnlRight.Name = "pnlRight";
-            this.pnlRight.Size = new System.Drawing.Size(652, 653);
+            this.pnlRight.Size = new System.Drawing.Size(716, 653);
             this.pnlRight.TabIndex = 2;
             this.pnlRight.Paint += new System.Windows.Forms.PaintEventHandler(this.pnlRight_Paint);
             // 
@@ -92,7 +92,7 @@
             this.btnDangnhap.FlatAppearance.BorderSize = 0;
             this.btnDangnhap.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
             this.btnDangnhap.ForeColor = System.Drawing.Color.White;
-            this.btnDangnhap.Location = new System.Drawing.Point(84, 437);
+            this.btnDangnhap.Location = new System.Drawing.Point(108, 440);
             this.btnDangnhap.Margin = new System.Windows.Forms.Padding(4);
             this.btnDangnhap.Name = "btnDangnhap";
             this.btnDangnhap.Size = new System.Drawing.Size(496, 59);
@@ -107,7 +107,7 @@
             this.chkGhinho.AutoSize = true;
             this.chkGhinho.Font = new System.Drawing.Font("Segoe UI", 9.75F);
             this.chkGhinho.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(44)))), ((int)(((byte)(74)))));
-            this.chkGhinho.Location = new System.Drawing.Point(84, 388);
+            this.chkGhinho.Location = new System.Drawing.Point(108, 391);
             this.chkGhinho.Margin = new System.Windows.Forms.Padding(4);
             this.chkGhinho.Name = "chkGhinho";
             this.chkGhinho.Size = new System.Drawing.Size(181, 27);
@@ -124,7 +124,7 @@
             this.pnlPasswordBox.Controls.Add(this.btnHienmatkhau);
             this.pnlPasswordBox.Controls.Add(this.txtMatkhau);
             this.pnlPasswordBox.Controls.Add(this.lblIconPass);
-            this.pnlPasswordBox.Location = new System.Drawing.Point(84, 312);
+            this.pnlPasswordBox.Location = new System.Drawing.Point(108, 315);
             this.pnlPasswordBox.Margin = new System.Windows.Forms.Padding(4);
             this.pnlPasswordBox.Name = "pnlPasswordBox";
             this.pnlPasswordBox.Size = new System.Drawing.Size(495, 56);
@@ -183,7 +183,7 @@
             this.pnlUserBox.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.pnlUserBox.Controls.Add(this.txtTendangnhap);
             this.pnlUserBox.Controls.Add(this.lblIconUser);
-            this.pnlUserBox.Location = new System.Drawing.Point(84, 233);
+            this.pnlUserBox.Location = new System.Drawing.Point(108, 236);
             this.pnlUserBox.Margin = new System.Windows.Forms.Padding(4);
             this.pnlUserBox.Name = "pnlUserBox";
             this.pnlUserBox.Size = new System.Drawing.Size(495, 56);
@@ -223,7 +223,7 @@
             this.pnlTitleUnderline.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.pnlTitleUnderline.AutoSize = true;
             this.pnlTitleUnderline.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(40)))), ((int)(((byte)(120)))), ((int)(((byte)(184)))));
-            this.pnlTitleUnderline.Location = new System.Drawing.Point(298, 191);
+            this.pnlTitleUnderline.Location = new System.Drawing.Point(322, 194);
             this.pnlTitleUnderline.Margin = new System.Windows.Forms.Padding(4);
             this.pnlTitleUnderline.Name = "pnlTitleUnderline";
             this.pnlTitleUnderline.Size = new System.Drawing.Size(67, 4);
@@ -235,7 +235,7 @@
             this.lblFormTitle.AutoSize = true;
             this.lblFormTitle.Font = new System.Drawing.Font("Segoe UI", 22.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblFormTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(44)))), ((int)(((byte)(74)))));
-            this.lblFormTitle.Location = new System.Drawing.Point(149, 122);
+            this.lblFormTitle.Location = new System.Drawing.Point(173, 125);
             this.lblFormTitle.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblFormTitle.Name = "lblFormTitle";
             this.lblFormTitle.Size = new System.Drawing.Size(377, 50);
@@ -249,18 +249,18 @@
             this.lblXoathongtin.Font = new System.Drawing.Font("Segoe UI Semibold", 7.8F, ((System.Drawing.FontStyle)(((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic) 
                 | System.Drawing.FontStyle.Underline))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblXoathongtin.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(44)))), ((int)(((byte)(74)))));
-            this.lblXoathongtin.Location = new System.Drawing.Point(265, 514);
+            this.lblXoathongtin.Location = new System.Drawing.Point(88, 529);
             this.lblXoathongtin.Name = "lblXoathongtin";
-            this.lblXoathongtin.Size = new System.Drawing.Size(175, 17);
+            this.lblXoathongtin.Size = new System.Drawing.Size(482, 17);
             this.lblXoathongtin.TabIndex = 6;
-            this.lblXoathongtin.Text = "Xóa thông tin đã đăng nhập";
+            this.lblXoathongtin.Text = "⚠ Lưu ý: Tài khoản sẽ bị khóa tạm thời nếu nhập sai mật khẩu 5 lần liên tiếp.";
             this.lblXoathongtin.Click += new System.EventHandler(this.lblXoathongtin_Click);
             // 
             // FrmDangnhap
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1323, 652);
+            this.ClientSize = new System.Drawing.Size(1318, 652);
             this.Controls.Add(this.pnlRight);
             this.Controls.Add(this.pnlLeft);
             this.Name = "FrmDangnhap";
