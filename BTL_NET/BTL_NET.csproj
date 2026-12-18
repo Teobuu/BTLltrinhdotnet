@@ -60,7 +60,7 @@
     <Compile Include="Functions\FuncDangnhap.cs" />
     <Compile Include="Functions\FuncPhanquyen.cs" />
     <Compile Include="Functions\KimThiLan.cs" />
-    <Compile Include="MaiHuong.cs" />
+    <Compile Include="Functions\MaiHuong.cs" />
     <Compile Include="Models\Phanquyen.cs" />
     <Compile Include="Models\Users.cs" />
     <Compile Include="Program.cs" />
