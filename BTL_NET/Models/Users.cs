@@ -13,7 +13,9 @@ namespace BTL_NET.Models
         public string TenDangNhap { get; set; }
 
         public string MatKhau { get; set; }
+
         public string HoTen { get; set; }
+
         public DateTime NgayTao { get; set; }
 
         public string TrangThai { get; set; }
@@ -21,5 +23,12 @@ namespace BTL_NET.Models
         public int MaVaiTro { get; set; }
 
         public string TenVaiTro { get; set; }
+
+        public int? MaNV { get; set; }
+
+        // Thông tin kiểm soát đăng nhập
+        public int SoLanSai { get; set; }
+
+        public int GiayKhoaConLai { get; set; }
     }
 }

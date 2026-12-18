@@ -12,10 +12,33 @@ namespace BTL_NET
         // Lấy dữ liệu đổ vào bảng
         public static DataTable GetDataToTable(string sql)
         {
-            SqlDataAdapter MyData = new SqlDataAdapter(sql, Function.Conn);
-            DataTable table = new DataTable();
-            MyData.Fill(table);
-            return table;
+            return GetDataToTable(sql, null);
+        }
+
+        public static DataTable GetDataToTable(string sql, params object[] thamSo)
+        {
+            using (SqlCommand cmd = new SqlCommand(sql, Function.Conn))
+            {
+                if (thamSo != null)
+                {
+                    for (int i = 0; i < thamSo.Length; i += 2)
+                    {
+                        if (i + 1 >= thamSo.Length)
+                            throw new ArgumentException("Tham số truy vấn phải gồm cặp tên và giá trị.");
+
+                        cmd.Parameters.AddWithValue(
+                            thamSo[i].ToString(),
+                            thamSo[i + 1] ?? DBNull.Value);
+                    }
+                }
+
+                using (SqlDataAdapter adapter = new SqlDataAdapter(cmd))
+                {
+                    DataTable table = new DataTable();
+                    adapter.Fill(table);
+                    return table;
+                }
+            }
         }
 
         // Kiểm tra có dữ liệu hay không
