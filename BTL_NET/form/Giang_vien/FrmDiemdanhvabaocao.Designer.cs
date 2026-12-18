@@ -128,7 +128,6 @@
             this.tbcDiemdanh.Controls.Add(this.tabPagPhieudiemdanh);
             this.tbcDiemdanh.Controls.Add(this.tabPageTracuulichsudiemdanh);
             this.tbcDiemdanh.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.tbcDiemdanh.DrawMode = System.Windows.Forms.TabDrawMode.OwnerDrawFixed;
             this.tbcDiemdanh.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.tbcDiemdanh.Location = new System.Drawing.Point(0, 61);
             this.tbcDiemdanh.Name = "tbcDiemdanh";

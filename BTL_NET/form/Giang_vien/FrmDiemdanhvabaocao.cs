@@ -60,7 +60,6 @@ namespace BTL_NET.form.Giang_vien
             cboHocvien.Enabled = duocXem;
             cboKhoahoc.Enabled = duocXem && cboKhoahoc.Items.Count > 0;
             btnLammoiLS.Enabled = duocXem;
-
             dgridLichsudiemdanh.ReadOnly = true;
         }
 
@@ -83,23 +82,6 @@ namespace BTL_NET.form.Giang_vien
             string sql = "select count(*) from Lop_Hoc l join Nhan_Vien nv on l.MaNV = nv.MaNV where l.MaLop = " + maLop + " and nv.MaTK = " + maTK;
 
             return Convert.ToInt32(KimThiLan.GetFielValues(sql)) > 0;
-        }
-
-        private void tbcDiemdanh_DrawItem(object sender, DrawItemEventArgs e)
-        {
-            TabPage tab = tbcDiemdanh.TabPages[e.Index];
-            Rectangle rect = tbcDiemdanh.GetTabRect(e.Index);
-            bool selected = (e.Index == tbcDiemdanh.SelectedIndex);
-
-            Color backColor = selected ? Color.FromArgb(220, 238, 255) : Color.FromArgb(240, 240, 240);
-            Color textColor = selected ? Color.Black : Color.Gray;
-
-            using (SolidBrush brush = new SolidBrush(backColor))
-            {
-                e.Graphics.FillRectangle(brush, rect);
-            }
-
-            TextRenderer.DrawText(e.Graphics, tab.Text, this.Font, rect, textColor, TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter);
         }
 
         private void resetDiemdanh()
@@ -200,7 +182,6 @@ namespace BTL_NET.form.Giang_vien
                 return;
             }
             Function.Connect();
-            tbcDiemdanh.DrawItem += tbcDiemdanh_DrawItem;
             LoadDiemdanh();
             LoadTracuu();
             ApDungPhanQuyen();
@@ -211,7 +192,15 @@ namespace BTL_NET.form.Giang_vien
         // 2 = quá ngày
         private int TrangThaiDiemDanh(string maLich)
         {
-            string sql = "select case when bd is null then 2 when cast(getdate() as date) > NgayHoc then 2 when getdate() < dateadd(minute, -30, bd) then 0 else 1 end from (select NgayHoc, cast(NgayHoc as datetime) + cast(case when CaHoc like N'Ca sáng%' then '08:00' when CaHoc like N'Ca chiều%' then '15:00' when CaHoc like N'Ca tối%' then '19:00' end as datetime) as bd from Lich_Hoc where MaLichHoc = " + maLich + ") t";
+            string sql = "select case " +
+                         "when bd is null then 2 " +
+                         "when cast(getdate() as date) > NgayHoc then 2 " +
+                         "when getdate() < dateadd(minute, -30, bd) then 0 " +
+                         "else 1 end from (select NgayHoc, cast(NgayHoc as datetime) + cast(case " +
+                         "when CaHoc like N'Ca sáng%' then '08:00' " +
+                         "when CaHoc like N'Ca chiều%' then '15:00' " +
+                         "when CaHoc like N'Ca tối%' then '19:00' end as datetime) as bd " +
+                         "from Lich_Hoc where MaLichHoc = " + maLich + ") t";
 
             string kq = KimThiLan.GetFielValues(sql);
 
@@ -225,7 +214,6 @@ namespace BTL_NET.form.Giang_vien
                 return;
 
             string MaLop = cboLophoc.SelectedValue.ToString();
-
             if (!DuocPhanCongLop(MaLop))
             {
                 MessageBox.Show("Bạn không có quyền truy cập lớp học này!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -252,19 +240,16 @@ namespace BTL_NET.form.Giang_vien
         private void Capnhatthongkesoluong()
         {
             if (!dgriPhieudiemdanh.Columns.Contains("CoMat")) return;
-
-            int Comat = 0;
-
+            int tong = 0, comat = 0;
             foreach (DataGridViewRow i in dgriPhieudiemdanh.Rows)
             {
-                if (i.Cells["CoMat"].Value != null && Convert.ToBoolean(i.Cells["CoMat"].Value))
-                {
-                    Comat++;
-                }
+                if (Convert.ToInt32(i.Cells["DaChuyen"].Value) == 1) continue;
+                tong++;
+                if (i.Cells["CoMat"].Value != null && Convert.ToBoolean(i.Cells["CoMat"].Value)) comat++;
             }
-
-            txtComat.Text = Comat.ToString();
-            txtVangmat.Text = (dgriPhieudiemdanh.Rows.Count - Comat).ToString();
+            txtSiso.Text = tong.ToString();
+            txtComat.Text = comat.ToString();
+            txtVangmat.Text = (tong - comat).ToString();
         }
 
         private void Loaddanhsach()
@@ -274,12 +259,22 @@ namespace BTL_NET.form.Giang_vien
             string buoi = "(select BuoiSo from Lich_Hoc where MaLichHoc = " + lich + ")";
 
             // Học viên đang thuộc lớp này (sau buổi cuối cùng của lần chuyển vào).
-            string dangHoc = "select DK.MaDK, DK.MaHV, 0 as DaChuyen from Phieu_Dang_Ky DK where DK.MaTrangThai = 2 and DK.MaLop = " + lop + " and " + buoi + " > isnull((select max(BuoiCuoiCung) from LICH_SU_CHUYEN_LOP where MaDK = DK.MaDK and MaLopMoi = DK.MaLop), 0)";
-
+            string dangHoc = "select DK.MaDK, DK.MaHV, 0 as DaChuyen " +
+                             "from Phieu_Dang_Ky DK " +
+                             "where DK.MaTrangThai = 2 and DK.MaLop = " + lop + " and " + buoi + 
+                             " > isnull((select max(BuoiCuoiCung) from LICH_SU_CHUYEN_LOP where MaDK = DK.MaDK and MaLopMoi = DK.MaLop), 0)";
             // Học viên đã chuyển đi lớp khác nhưng buổi này vẫn còn học ở lớp này.
-            string daChuyen = "select DK.MaDK, DK.MaHV, 1 from Phieu_Dang_Ky DK where DK.MaTrangThai = 2 and DK.MaLop <> " + lop + " and " + buoi + " <= isnull((select max(BuoiCuoiCung) from LICH_SU_CHUYEN_LOP where MaDK = DK.MaDK and MaLopCu = " + lop + "), 0) and " + buoi + " > isnull((select max(BuoiCuoiCung) from LICH_SU_CHUYEN_LOP where MaDK = DK.MaDK and MaLopMoi = " + lop + "), 0)";
+            string daChuyen = "select DK.MaDK, DK.MaHV, 1 " +
+                              "from Phieu_Dang_Ky DK " +
+                              "where DK.MaTrangThai = 2 and DK.MaLop <> " + lop + " and " + buoi + 
+                              " <= isnull((select max(BuoiCuoiCung) from LICH_SU_CHUYEN_LOP where MaDK = DK.MaDK and MaLopCu = " + lop + "), 0) and " + buoi + 
+                              " > isnull((select max(BuoiCuoiCung) from LICH_SU_CHUYEN_LOP where MaDK = DK.MaDK and MaLopMoi = " + lop + "), 0)";
 
-            string sql = "select X.MaDK, HV.MaHV, HV.HoTen, cast(case when DD.TrangThaiDiemDanh = N'Có' then 1 else 0 end as bit) as CoMat, DD.LyDoVang, X.DaChuyen from (" + dangHoc + " union all " + daChuyen + ") X inner join Hoc_Vien HV on X.MaHV = HV.MaHV left join Phieu_Diem_Danh DD on DD.MaDK = X.MaDK and DD.MaLichHoc = " + lich + " order by HV.MaHV";
+            string sql = "select X.MaDK, HV.MaHV, HV.HoTen, cast(case when DD.TrangThaiDiemDanh = N'Có' then 1 else 0 end as bit) as CoMat, DD.LyDoVang, X.DaChuyen " +
+                         "from (" + dangHoc + " union all " + daChuyen + ") X " +
+                         "inner join Hoc_Vien HV on X.MaHV = HV.MaHV " +
+                         "left join Phieu_Diem_Danh DD on DD.MaDK = X.MaDK and DD.MaLichHoc = " + lich + " " +
+                         "order by HV.MaHV";
 
             DataTable tbl = KimThiLan.GetDataToTable(sql);
 
