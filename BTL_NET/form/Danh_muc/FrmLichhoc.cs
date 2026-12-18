@@ -37,6 +37,8 @@ namespace BTL_NET.form
             txtTimkiem.Enabled = !dangNhap;
             cboLoclop.Enabled = !dangNhap;
             cboLocca.Enabled = !dangNhap;
+            dtpLocNgay.Enabled = !dangNhap;
+            btnXuat.Enabled = !dangNhap && FuncPhanquyen.CoQuyen(Nguoidung, DoiTuong.LichHoc, ThaoTac.Xem);
             btnLammoi.Enabled = !dangNhap;
 
             cboLophoc.Enabled = dangNhap && cheDo == "them";
@@ -51,6 +53,7 @@ namespace BTL_NET.form
         bool daNap = false;     // tránh lọc khi form chưa nạp xong
 
         // Giá trị ca học phải giống hệt ràng buộc CHECK trong bảng LICH_HOC
+        const string PLACEHOLDER = "Tìm lớp, phòng, GV...";
         const string CA_SANG = "Ca sáng (8:00–10:00)";
         const string CA_CHIEU = "Ca chiều (15:00–17:00)";
         const string CA_TOI = "Ca tối (19:00–21:00)";
@@ -68,10 +71,9 @@ namespace BTL_NET.form
                 return;
             }
             Function.Connect();
-            
 
-                // 1. Nạp danh sách lớp cho ô lọc Lớp học (cboLoclop)
-                DataTable tblLopLoc = MaiHuong.GetDataToTable("select MaLop, TenLop from Lop_Hoc order by TenLop");
+            // 1. Nạp danh sách lớp cho ô lọc Lớp học (cboLoclop)
+            DataTable tblLopLoc = MaiHuong.GetDataToTable("select MaLop, TenLop from Lop_Hoc order by TenLop");
             DataRow rowAll = tblLopLoc.NewRow();
             rowAll["MaLop"] = 0;
             rowAll["TenLop"] = "Tất cả lớp";
@@ -87,7 +89,18 @@ namespace BTL_NET.form
             cboLocca.Items.AddRange(new object[] { "Tất cả", "Sáng", "Chiều", "Tối" });
             cboLocca.SelectedIndex = 0;
 
-            // 3. Nạp danh sách lớp cho khung nhập Thông tin (cboLophoc)
+            // 3. Cấu hình ô lọc Ngày học (dtpLocNgay)
+            dtpLocNgay.ShowCheckBox = true;
+            dtpLocNgay.Checked = false;
+            dtpLocNgay.Format = DateTimePickerFormat.Custom;
+            dtpLocNgay.CustomFormat = "dd/MM/yyyy";
+            dtpLocNgay.ValueChanged -= dtpLocNgay_ValueChanged;
+            dtpLocNgay.ValueChanged += dtpLocNgay_ValueChanged;
+
+            // 4. Placeholder cho ô tìm kiếm
+            ThietLapPlaceholder();
+
+            // 5. Nạp danh sách lớp cho khung nhập Thông tin (cboLophoc)
             MaiHuong.FillCombo("select MaLop, TenLop from Lop_Hoc order by TenLop",
                                cboLophoc, "MaLop", "TenLop");
             cboLophoc.SelectedIndex = -1;
@@ -107,10 +120,11 @@ namespace BTL_NET.form
             txtThoigian.Enabled = false;
             txtThoigian.TabStop = false;
 
+            StyleDataGridView(dgridLichhoc);
+
             daNap = true;
             Loaddanhsach();
             BatTatNhap(false);
-            ApDungPhanQuyen();
         }
 
         // ================= HÀM CỦA FORM =================
@@ -159,19 +173,23 @@ namespace BTL_NET.form
 
         private void Loaddanhsach()
         {
+            if (!FuncPhanquyen.CoQuyen(Nguoidung, DoiTuong.LichHoc, ThaoTac.Xem)) return;
             string sql = "select lh.MaLichHoc, lh.MaLop, l.TenLop, lh.BuoiSo, lh.NgayHoc, " +
                          "case when lh.CaHoc like N'Ca sáng%' then N'Sáng' when lh.CaHoc like N'Ca chiều%' then N'Chiều' else N'Tối' end as CaHoc, " +
-                         "lh.PhongHoc, " +
+                         "lh.PhongHoc, nv.HoTen as GiangVien, " +
                          "case when exists (select 1 from Phieu_Diem_Danh dd where dd.MaLichHoc = lh.MaLichHoc) " +
                          "then N'Đã điểm danh' else N'Chưa' end as DiemDanh " +
                          "from Lich_Hoc lh join Lop_Hoc l on lh.MaLop = l.MaLop " +
-                         "where (@LaGiangVien = 0 or exists (" +
-                         "select 1 from NHAN_VIEN nv where nv.MaNV = l.MaNV and nv.MaTK = @MaTK))";
+                         "left join Nhan_Vien nv on l.MaNV = nv.MaNV where 1 = 1";
 
-            string tk = txtTimkiem.Text.Trim().Replace("'", "''");
+            // 1. Tìm kiếm tự do (Lớp, Phòng, Giảng viên)
+            string tk = txtTimkiem.Text.Trim();
+            if (tk == PLACEHOLDER) tk = "";
+            tk = tk.Replace("'", "''");
             if (tk != "")
-                sql += " and (l.TenLop like N'%" + tk + "%' or lh.PhongHoc like N'%" + tk + "%')";
+                sql += " and (l.TenLop like N'%" + tk + "%' or lh.PhongHoc like N'%" + tk + "%' or nv.HoTen like N'%" + tk + "%')";
 
+            // 2. Lọc theo Lớp học
             if (cboLoclop.SelectedValue != null && !(cboLoclop.SelectedValue is DataRowView))
             {
                 int maLopLoc = Convert.ToInt32(cboLoclop.SelectedValue);
@@ -179,22 +197,28 @@ namespace BTL_NET.form
                     sql += " and lh.MaLop = " + maLopLoc;
             }
 
+            // 3. Lọc theo Ca học
             if (cboLocca.SelectedIndex > 0)
                 sql += " and lh.CaHoc like N'Ca " + cboLocca.Text.ToLower() + "%'";
 
+            // 4. Lọc theo Ngày học (khi có tích vào checkbox)
+            if (dtpLocNgay.Checked)
+                sql += " and CAST(lh.NgayHoc AS DATE) = " + MaiHuong.NgaySQL(dtpLocNgay.Value);
+
             sql += " order by l.TenLop, lh.BuoiSo";
 
-            bool laGiangVien = PermissionManager.IsGiangvien(Nguoidung);
-            int maTK = Nguoidung == null ? 0 : Nguoidung.MaTK;
-            DataTable tbl = MaiHuong.GetDataToTable(sql,
-                "@LaGiangVien", laGiangVien ? 1 : 0,
-                "@MaTK", maTK);
+            DataTable tbl = MaiHuong.GetDataToTable(sql);
 
             dgridLichhoc.SelectionChanged -= dgridLichhoc_SelectionChanged;
 
             dgridLichhoc.Columns.Clear();
             dgridLichhoc.AutoGenerateColumns = true;
             dgridLichhoc.DataSource = tbl;
+
+            // Ẩn cột tiêu đề dòng
+            dgridLichhoc.RowHeadersVisible = false;
+
+            // Đặt tên tiêu đề tiếng Việt
             dgridLichhoc.Columns["MaLichHoc"].HeaderText = "Mã lịch";
             dgridLichhoc.Columns["MaLop"].Visible = false;
             dgridLichhoc.Columns["TenLop"].HeaderText = "Lớp học";
@@ -202,9 +226,21 @@ namespace BTL_NET.form
             dgridLichhoc.Columns["NgayHoc"].HeaderText = "Ngày học";
             dgridLichhoc.Columns["CaHoc"].HeaderText = "Ca học";
             dgridLichhoc.Columns["PhongHoc"].HeaderText = "Phòng";
+            dgridLichhoc.Columns["GiangVien"].HeaderText = "Giảng viên";
             dgridLichhoc.Columns["DiemDanh"].HeaderText = "Điểm danh";
+
+            // Định dạng ngày và căn chỉnh độ rộng cột
             dgridLichhoc.Columns["NgayHoc"].DefaultCellStyle.Format = "dd/MM/yyyy";
             dgridLichhoc.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgridLichhoc.Columns["MaLichHoc"].FillWeight = 55;
+            dgridLichhoc.Columns["TenLop"].FillWeight = 135;
+            dgridLichhoc.Columns["BuoiSo"].FillWeight = 45;
+            dgridLichhoc.Columns["NgayHoc"].FillWeight = 90;
+            dgridLichhoc.Columns["CaHoc"].FillWeight = 55;
+            dgridLichhoc.Columns["PhongHoc"].FillWeight = 55;
+            dgridLichhoc.Columns["GiangVien"].FillWeight = 115;
+            dgridLichhoc.Columns["DiemDanh"].FillWeight = 85;
+
             dgridLichhoc.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgridLichhoc.AllowUserToAddRows = false;
             dgridLichhoc.ReadOnly = true;
@@ -215,33 +251,32 @@ namespace BTL_NET.form
 
             dgridLichhoc.SelectionChanged += dgridLichhoc_SelectionChanged;
 
+            // Hiển thị tổng số buổi trên tiêu đề GroupBox
+            grpDanhsach.Text = "DANH SÁCH LỊCH HỌC (" + tbl.Rows.Count + " buổi)";
+
             if (tbl.Rows.Count > 0)
             {
-                dgridLichhoc.Rows[0].Selected = true;
-                HienThiChiTiet();
-                if (tbl.Rows.Count > 0)
+                int viTri = 0;
+                int maxId = 0;
+                for (int i = 0; i < dgridLichhoc.Rows.Count; i++)
                 {
-                    // Nếu đang thêm mới, tự nhảy xuống dòng có MaLichHoc lớn nhất (vừa thêm)
-                    int viTri = 0;
-                    int maxId = 0;
-                    for (int i = 0; i < dgridLichhoc.Rows.Count; i++)
+                    int id = Convert.ToInt32(dgridLichhoc.Rows[i].Cells["MaLichHoc"].Value);
+                    if (id > maxId)
                     {
-                        int id = Convert.ToInt32(dgridLichhoc.Rows[i].Cells["MaLichHoc"].Value);
-                        if (id > maxId)
-                        {
-                            maxId = id;
-                            viTri = i;
-                        }
+                        maxId = id;
+                        viTri = i;
                     }
-                    dgridLichhoc.CurrentCell = dgridLichhoc.Rows[viTri].Cells["TenLop"];
-                    HienThiChiTiet();
-                    ApDungPhanQuyen();
                 }
+                dgridLichhoc.CurrentCell = dgridLichhoc.Rows[viTri].Cells["TenLop"];
+                dgridLichhoc.Rows[viTri].Selected = true;
+                dgridLichhoc.FirstDisplayedScrollingRowIndex = viTri;
+                HienThiChiTiet();
             }
             else
             {
                 ResetValues();
             }
+            ApDungPhanQuyen();
         }
 
         private void LoadPhongHoc()
@@ -277,9 +312,11 @@ namespace BTL_NET.form
             if (!FuncPhanquyen.KiemTraQuyen(Nguoidung, DoiTuong.LichHoc, ThaoTac.Xem))
                 return;
             daNap = false;
-            txtTimkiem.Text = "";
+            txtTimkiem.Text = PLACEHOLDER;
+                txtTimkiem.ForeColor = Color.Gray;
             cboLoclop.SelectedIndex = 0;
             cboLocca.SelectedIndex = 0;
+                dtpLocNgay.Checked = false;
             daNap = true;
             Loaddanhsach();
         }
@@ -388,9 +425,11 @@ namespace BTL_NET.form
 
                 // Reset bộ lọc để hiện tất cả lịch học (tránh bị ẩn dòng vừa thêm)
                 daNap = false;
-                txtTimkiem.Text = "";
+                txtTimkiem.Text = PLACEHOLDER;
+                txtTimkiem.ForeColor = Color.Gray;
                 cboLoclop.SelectedIndex = 0;
                 cboLocca.SelectedIndex = 0;
+                dtpLocNgay.Checked = false;
                 daNap = true;
 
                 LoadPhongHoc();
@@ -451,6 +490,110 @@ namespace BTL_NET.form
                     MessageBox.Show("Lớp này đã xếp đủ số buổi của khóa học!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 else
                     nudBuoiso.Value = buoiTiep;
+            }
+        }
+
+        private void StyleDataGridView(DataGridView dgv)
+        {
+            dgv.EnableHeadersVisualStyles = false;
+
+            // Tiêu đề cột xanh navy đậm, giữ nguyên màu khi chọn dòng
+            dgv.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(17, 44, 74);
+            dgv.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
+            dgv.ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(17, 44, 74);
+            dgv.ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.White;
+            dgv.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
+            dgv.ColumnHeadersDefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dgv.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            dgv.ColumnHeadersHeight = 36;
+
+            // Dòng dữ liệu & màu chọn xanh nhạt
+            dgv.DefaultCellStyle.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
+            dgv.DefaultCellStyle.ForeColor = Color.Black;
+            dgv.DefaultCellStyle.BackColor = Color.White;
+            dgv.DefaultCellStyle.SelectionBackColor = Color.FromArgb(220, 238, 255);
+            dgv.DefaultCellStyle.SelectionForeColor = Color.Black;
+            dgv.RowTemplate.Height = 32;
+
+            // Viền & nền
+            dgv.RowHeadersVisible = false;
+            dgv.BackgroundColor = Color.White;
+            dgv.BorderStyle = BorderStyle.FixedSingle;
+            dgv.GridColor = Color.FromArgb(180, 180, 180);
+            dgv.CellBorderStyle = DataGridViewCellBorderStyle.Single;
+            dgv.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single;
+            dgv.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgv.AllowUserToAddRows = false;
+            dgv.ReadOnly = true;
+        }
+
+        private void ThietLapPlaceholder()
+        {
+            txtTimkiem.Text = PLACEHOLDER;
+            txtTimkiem.ForeColor = Color.Gray;
+
+            txtTimkiem.Enter += (s, e) =>
+            {
+                if (txtTimkiem.Text == PLACEHOLDER)
+                {
+                    txtTimkiem.Text = "";
+                    txtTimkiem.ForeColor = Color.Black;
+                }
+            };
+            txtTimkiem.Leave += (s, e) =>
+            {
+                if (string.IsNullOrWhiteSpace(txtTimkiem.Text))
+                {
+                    txtTimkiem.Text = PLACEHOLDER;
+                    txtTimkiem.ForeColor = Color.Gray;
+                }
+            };
+        }
+
+        private void dtpLocNgay_ValueChanged(object sender, EventArgs e)
+        {
+            if (!daNap) return;
+            Loaddanhsach();
+        }
+
+        private static string CsvCell(object value)
+        {
+            string t = Convert.ToString(value) ?? "";
+            if (t.Length > 0 && "=+-@".IndexOf(t[0]) >= 0) t = "'" + t;
+            return "\"" + t.Replace("\"", "\"\"") + "\"";
+        }
+
+        private void btnXuat_Click(object sender, EventArgs e)
+        {
+            if (!FuncPhanquyen.KiemTraQuyen(Nguoidung, DoiTuong.LichHoc, ThaoTac.Xem)) return;
+            if (dgridLichhoc.Rows.Count == 0)
+            {
+                MessageBox.Show("Không có dữ liệu lịch học để xuất!");
+                return;
+            }
+            using (var sfd = new SaveFileDialog { Filter = "CSV (*.csv)|*.csv", DefaultExt = "csv", AddExtension = true,
+                FileName = "LichDay_" + DateTime.Now.ToString("ddMMyyyy") + ".csv" })
+            {
+                if (sfd.ShowDialog() != DialogResult.OK) return;
+                try
+                {
+                    using (var sw = new System.IO.StreamWriter(sfd.FileName, false, new System.Text.UTF8Encoding(true)))
+                    {
+                        sw.WriteLine("Mã lịch,Lớp học,Buổi,Ngày học,Ca học,Phòng,Giảng viên,Điểm danh");
+                        foreach (DataGridViewRow r in dgridLichhoc.Rows)
+                        {
+                            if (r.IsNewRow) continue;
+                            sw.WriteLine(string.Join(",", new string[] {
+                                CsvCell(r.Cells["MaLichHoc"].Value), CsvCell(r.Cells["TenLop"].Value),
+                                CsvCell(r.Cells["BuoiSo"].Value), CsvCell(Convert.ToDateTime(r.Cells["NgayHoc"].Value).ToString("dd/MM/yyyy")),
+                                CsvCell(r.Cells["CaHoc"].Value), CsvCell(r.Cells["PhongHoc"].Value),
+                                CsvCell(r.Cells["GiangVien"].Value), CsvCell(r.Cells["DiemDanh"].Value)
+                            }));
+                        }
+                    }
+                    MessageBox.Show("Xuất lịch học thành công!");
+                }
+                catch (Exception ex) { MessageBox.Show("Không thể xuất lịch học: " + ex.Message); }
             }
         }
     }
