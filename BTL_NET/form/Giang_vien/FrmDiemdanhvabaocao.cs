@@ -53,7 +53,7 @@ namespace BTL_NET.form.Giang_vien
                 dungThoiGian = TrangThaiDiemDanh(cboBuoihoc.SelectedValue.ToString()) == 1;
             }
 
-            btnLuuphieu.Enabled = duocXem && duocThaoTac && dungThoiGian;
+            btnLuuphieu.Enabled = duocXem && dungThoiGian;
             btnLammoi.Enabled = duocXem;
 
             // Tab tra cứu lịch sử
@@ -177,7 +177,6 @@ namespace BTL_NET.form.Giang_vien
         {
             if (!FuncPhanquyen.KiemTraQuyen(Nguoidung, DoiTuong.DiemDanh, ThaoTac.Xem))
             {
-                MessageBox.Show("Bạn không có quyền truy cập chức năng quản lý điểm danh!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 Close();
                 return;
             }
@@ -353,6 +352,16 @@ namespace BTL_NET.form.Giang_vien
 
         private void btnLuuphieu_Click(object sender, EventArgs e)
         {
+            bool duocThem = FuncPhanquyen.CoQuyen(Nguoidung, DoiTuong.DiemDanh, ThaoTac.Them);
+
+            bool duocSua = FuncPhanquyen.CoQuyen(Nguoidung, DoiTuong.DiemDanh, ThaoTac.Sua);
+
+            // Không có cả quyền Thêm và Sửa thì hiển thị thông báo.
+            if (!duocThem && !duocSua)
+            {
+                FuncPhanquyen.KiemTraQuyen(Nguoidung, DoiTuong.DiemDanh, ThaoTac.Them);
+                return;
+            }
             // Kiểm tra quyền xem.
             if (!FuncPhanquyen.KiemTraQuyen(Nguoidung, DoiTuong.DiemDanh, ThaoTac.Xem))
             {
@@ -360,15 +369,6 @@ namespace BTL_NET.form.Giang_vien
                 return;
             }
 
-            // Kiểm tra quyền thêm và sửa.
-            bool duocThem = FuncPhanquyen.CoQuyen(Nguoidung, DoiTuong.DiemDanh, ThaoTac.Them);
-            bool duocSua = FuncPhanquyen.CoQuyen(Nguoidung, DoiTuong.DiemDanh, ThaoTac.Sua);
-
-            if (!duocThem && !duocSua)
-            {
-                MessageBox.Show("Bạn không có quyền thêm hoặc sửa điểm danh!");
-                return;
-            }
 
             // Kiểm tra lớp được phân công.
             if (cboLophoc.SelectedValue == null)

@@ -24,7 +24,7 @@ namespace BTL_NET.form
         }
         private void ApDungPhanQuyen()
         {
-            FuncPhanquyen.ApDungQuyenCRUD(Nguoidung, DoiTuong.HocVien,btnThem,btnSua,btnXoa);
+            FuncPhanquyen.ApDungQuyenCRUD(Nguoidung, DoiTuong.HocVien,btnThem, btnSua,btnXoa);
         }
 
         DataTable tblHocvien;
@@ -74,7 +74,6 @@ namespace BTL_NET.form
             //Phân quyền CRUD cho các nút trên Form
             if (!FuncPhanquyen.KiemTraQuyen(Nguoidung, DoiTuong.HocVien, ThaoTac.Xem))
             {
-                MessageBox.Show("Bạn không có quyền truy cập chức năng quản lý học viên!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 Close();
                 return;
             }

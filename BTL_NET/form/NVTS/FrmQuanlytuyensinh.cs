@@ -268,13 +268,7 @@ namespace BTL_NET.form.NVTS
 
         private bool KiemTraQuyen(ThaoTac thaoTac)
         {
-            if (nguoiDung == null ||
-                !FuncPhanquyen.KiemTraQuyen(nguoiDung, DoiTuong.DangKy, thaoTac))
-            {
-                ThongBaoKhongQuyen();
-                return false;
-            }
-            return true;
+            return FuncPhanquyen.KiemTraQuyen(nguoiDung,DoiTuong.DangKy,thaoTac);
         }
 
         // Cho phép các hộp thoại con kiểm tra lại quyền ngay trước khi ghi CSDL.
@@ -541,14 +535,16 @@ namespace BTL_NET.form.NVTS
             bool coQuyenSua = CoQuyen(ThaoTac.Sua);
             bool coQuyenXoa = CoQuyen(ThaoTac.Xoa);
 
-            DatNut(btnDangKyMoi, coQuyenThem, MauXanhDuong);
-            DatNut(btnDuyet, coQuyenSua && (choDuyet || coDongTich), MauXanhLa);
-            DatNut(btnTuChoi, coQuyenXoa && choDuyet, MauCam);
-            DatNut(btnChuyenLop, coQuyenSua && daDuyetHoacDongPhi, MauXanhDam);
-            DatNut(btnHuyDangKy, coQuyenXoa && daDuyetHoacDongPhi, MauDo);
+            // Chỉ căn cứ vào điều kiện nghiệp vụ, không căn cứ vào quyền để khóa nút
+            DatNut(btnDangKyMoi, true, MauXanhDuong);
+            DatNut(btnDuyet, choDuyet || coDongTich, MauXanhLa);
+            DatNut(btnTuChoi, choDuyet, MauCam);
+            DatNut(btnChuyenLop, daDuyetHoacDongPhi, MauXanhDam);
+            DatNut(btnHuyDangKy, daDuyetHoacDongPhi, MauDo);
 
+            // Ô nhập lý do vẫn chỉ cho phép chỉnh sửa khi có quyền từ chối
             txtLyDoTuChoi.ReadOnly = !(coQuyenXoa && choDuyet);
-            txtLyDoTuChoi.BackColor = (coQuyenXoa && choDuyet) ? Color.White : Color.FromArgb(243, 244, 246);
+            txtLyDoTuChoi.BackColor = (coQuyenXoa && choDuyet) ? Color.White: Color.FromArgb(243, 244, 246);
         }
 
         private void DatNut(Button nut, bool bat, Color mauBat)

@@ -116,7 +116,6 @@ namespace BTL_NET.form.Ke_toan
         private void ApDungPhanQuyen()
         {
             bool xem = CoQuyen(ThaoTac.Xem);
-            bool them = CoQuyen(ThaoTac.Them);
 
             // Danh sách
             dgridDangky.Enabled = xem;
@@ -128,19 +127,15 @@ namespace BTL_NET.form.Ke_toan
             btnLamMoi.Enabled = xem;
 
             // Thông tin lập phiếu
-            mskNgaylap.Enabled = xem && them && choPhepLapPhieu;
-            cboHinhthuc.Enabled = xem && them && choPhepLapPhieu;
+            mskNgaylap.Enabled = xem && choPhepLapPhieu;
+            cboHinhthuc.Enabled = xem && choPhepLapPhieu;
 
-            // Nút chức năng
-            btnLuuphieu.Enabled =
-                xem && them && choPhepLapPhieu;
+            // Cho phép nhấn nút để kiểm tra quyền trong sự kiện Click.
+            btnLuuphieu.Enabled = xem && choPhepLapPhieu;
 
             btnInphieu.Enabled =
                 xem && dgridLichsu.Rows.Count > 0;
         }
-
-        // ================= KHỞI TẠO FORM =================
-
         private void FrmThuhocphi_Load(object sender, EventArgs e)
         {
             if (Nguoidung == null)
@@ -538,12 +533,9 @@ namespace BTL_NET.form.Ke_toan
                 }
             }
         }
-
         private void KhoaNhapPhieu(bool choPhep, string textNut)
         {
-            bool duocThem = CoQuyen(ThaoTac.Them);
-
-            choPhepLapPhieu = choPhep && duocThem;
+            choPhepLapPhieu = choPhep;
 
             mskNgaylap.Enabled = choPhepLapPhieu;
             cboHinhthuc.Enabled = choPhepLapPhieu;
@@ -551,7 +543,6 @@ namespace BTL_NET.form.Ke_toan
 
             btnLuuphieu.Text = textNut;
         }
-
         private void HienThiDongLichSu(DataGridViewRow r)
         {
             if (r == null)
