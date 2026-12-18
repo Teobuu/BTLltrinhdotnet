@@ -1,4 +1,4 @@
-namespace BTL_NET.form
+﻿namespace BTL_NET.form
 {
     partial class FrmLichhoc
     {

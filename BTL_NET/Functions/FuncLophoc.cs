@@ -12,6 +12,8 @@ namespace BTL_NET.Functions
         public const string TT_DIEN_RA = "Đang diễn ra";
         public const string TT_KET_THUC = "Đã kết thúc";
 
+        // Biến dùng khi chạy test lẻ từ Program.cs (khi ghép vào FrmMain thì tự đọc từ lblTenvaitro)
+
         // Sự kiện đồng bộ dữ liệu giữa FrmLophoc <-> FrmKhoahoc <-> Form Đăng ký/Duyệt <-> Form Chuyển lớp/Hủy
         public static event Action DuLieuLopHocThayDoi;
 
@@ -21,21 +23,9 @@ namespace BTL_NET.Functions
             if (handler != null) handler();
         }
 
-        // Tự động lấy thông tin tài khoản hiện đang đăng nhập từ FrmMain
-        private static BTL_NET.Models.Users TaiKhoanHienTai
-        {
-            get
-            {
-                BTL_NET.form.FrmMain main = Application.OpenForms["FrmMain"] as BTL_NET.form.FrmMain;
-                if (main != null) return main.TaiKhoanHienTai;
-                foreach (Form f in Application.OpenForms)
-                {
-                    main = f as BTL_NET.form.FrmMain;
-                    if (main != null) return main.TaiKhoanHienTai;
-                }
-                return null;
-            }
-        }
+        // Tự động lấy vai trò: ưu tiên VaiTroTest (lúc test lẻ), nếu trống thì đọc từ FrmMain đang mở
+        private static BTL_NET.Models.Users TaiKhoanHienTai =>
+            (Application.OpenForms["FrmMain"] as BTL_NET.form.FrmMain)?.TaiKhoanHienTai;
 
         public static string LayVaiTroHienTai()
         {
