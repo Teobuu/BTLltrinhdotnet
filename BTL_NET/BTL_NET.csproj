@@ -152,13 +152,6 @@
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
     </Compile>
     <Compile Include="Functions\FuncTuyensinh.cs" />
-<<<<<<< HEAD
-=======
-    <Compile Include="form\Giang_vien\FrmTracuulichsudiemdanh.cs" />
-    <Compile Include="form\Giang_vien\FrmTracuulichsudiemdanh.Designer.cs">
-      <DependentUpon>FrmTracuulichsudiemdanh.cs</DependentUpon>
-    </Compile>
->>>>>>> origin/main
     <Compile Include="Functions\FuncKhoahoc.cs" />
     <Compile Include="Functions\FuncLophoc.cs" />
     <Compile Include="form\Danh_muc\FrmLophoc.cs">
