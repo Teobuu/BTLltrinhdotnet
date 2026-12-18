@@ -320,7 +320,7 @@ namespace BTL_NET.form.Giang_vien
             if (TrangThai == 0)
                 MessageBox.Show("Chưa đến giờ mở điểm danh (chỉ mở trước giờ học 30 phút)!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
             else if (TrangThai == 2)
-                MessageBox.Show("Đã qua ngày học, chỉ được xem, không được chỉnh sửa!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show("Đã qua ngày học, chỉ được xem, không được chỉnh sửa hay lưu mới!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
         private void cboBuoihoc_SelectedIndexChanged(object sender, EventArgs e)
@@ -368,8 +368,6 @@ namespace BTL_NET.form.Giang_vien
                 MessageBox.Show("Bạn không có quyền thực hiện chức năng này!");
                 return;
             }
-
-
             // Kiểm tra lớp được phân công.
             if (cboLophoc.SelectedValue == null)
             {
@@ -391,7 +389,7 @@ namespace BTL_NET.form.Giang_vien
             }
             if (TrangThaiDiemDanh(cboBuoihoc.SelectedValue.ToString()) != 1)
             {
-                MessageBox.Show("Hiện tại không được phép lưu điểm danh!");
+                Loaddanhsach();
                 return;
             }
             if (dgriPhieudiemdanh.Rows.Count == 0)
@@ -403,7 +401,6 @@ namespace BTL_NET.form.Giang_vien
             string MaLich = cboBuoihoc.SelectedValue.ToString();
             int MaNV = Convert.ToInt32(KimThiLan.GetFielValues("select MaNV from Lop_Hoc where MaLop = " + cboLophoc.SelectedValue));
 
-            // Bước 1: Kiểm tra quyền của toàn bộ phiếu trước khi lưu.
             foreach (DataGridViewRow i in dgriPhieudiemdanh.Rows)
             {
                 if (Convert.ToInt32(i.Cells["DaChuyen"].Value) == 1)
@@ -426,7 +423,6 @@ namespace BTL_NET.form.Giang_vien
                 }
             }
 
-            // Bước 2: Sau khi tất cả phiếu đều hợp lệ, mới tiến hành lưu.
             foreach (DataGridViewRow i in dgriPhieudiemdanh.Rows)
             {
                 if (Convert.ToInt32(i.Cells["DaChuyen"].Value) == 1)
