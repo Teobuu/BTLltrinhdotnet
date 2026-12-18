@@ -202,6 +202,8 @@ namespace BTL_NET.form.Ke_toan
 
             daNap = true;
 
+            StyleDataGridView(dgridDangky);
+            StyleDataGridView(dgridLichsu);
             LoadDanhSachDangKy();
             ApDungPhanQuyen();
         }
@@ -491,7 +493,7 @@ namespace BTL_NET.form.Ke_toan
                 tyLeHoan =
                     (mocHuy.Date < ngayBatDau.Date)
                     ? 100
-                    : (soNgaySauKG <= 13 ? 50 : 0);
+                    : (soNgaySauKG <= 14 ? 50 : 0);
 
                 txtTylehoan.Text = tyLeHoan + "%";
 
@@ -926,6 +928,40 @@ namespace BTL_NET.form.Ke_toan
                 return;
 
             btnLamMoi_Click(sender, e);
+        }
+
+        private void StyleDataGridView(DataGridView dgv)
+        {
+            dgv.EnableHeadersVisualStyles = false;
+
+            // Tiêu đề cột xanh navy đậm, giữ nguyên màu khi chọn dòng
+            dgv.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(17, 44, 74);
+            dgv.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
+            dgv.ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(17, 44, 74);
+            dgv.ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.White;
+            dgv.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
+            dgv.ColumnHeadersDefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dgv.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            dgv.ColumnHeadersHeight = 48;
+
+            // Dòng dữ liệu & màu chọn xanh nhạt
+            dgv.DefaultCellStyle.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
+            dgv.DefaultCellStyle.ForeColor = Color.Black;
+            dgv.DefaultCellStyle.BackColor = Color.White;
+            dgv.DefaultCellStyle.SelectionBackColor = Color.FromArgb(220, 238, 255);
+            dgv.DefaultCellStyle.SelectionForeColor = Color.Black;
+            dgv.RowTemplate.Height = 32;
+
+            // Viền & nền
+            dgv.RowHeadersVisible = false;
+            dgv.BackgroundColor = Color.White;
+            dgv.BorderStyle = BorderStyle.FixedSingle;
+            dgv.GridColor = Color.FromArgb(180, 180, 180);
+            dgv.CellBorderStyle = DataGridViewCellBorderStyle.Single;
+            dgv.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single;
+            dgv.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgv.AllowUserToAddRows = false;
+            dgv.ReadOnly = true;
         }
     }
 }
