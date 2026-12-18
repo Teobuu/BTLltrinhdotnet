@@ -278,7 +278,7 @@ namespace BTL_NET.form
 
         private void btnQuanlyTK_Click(object sender, EventArgs e)
         {
-            OpenChildForm(new FrmQuanlyvaPhanquyen());
+            OpenChildForm(new FrmQuanlyvaPhanquyen(Nguoidung));
             ActiveMenu(btnQuanlyTK);
         }
 

@@ -1,4 +1,5 @@
 ﻿using BTL_NET.Functions;
+using BTL_NET.Models;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -9,6 +10,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using static BTL_NET.Models.Phanquyen;
 
 
 namespace BTL_NET.form
@@ -16,13 +18,28 @@ namespace BTL_NET.form
     public partial class FrmQuanlyvaPhanquyen : Form
     {
         DataTable QLTaiKhoan;
+        private Users Nguoidung;   // người dùng đang đăng nhập, dùng để kiểm tra quyền
+
         public FrmQuanlyvaPhanquyen()
         {
             InitializeComponent();
         }
 
+        public FrmQuanlyvaPhanquyen(Users user) : this()
+        {
+            Nguoidung = user;
+        }
+
         private void FrmQuanlyvaPhanquyen_Load(object sender, EventArgs e)
         {
+            // Chỉ Admin được xem và quản lý tài khoản; người khác bị khóa toàn bộ form, không nạp dữ liệu
+            if (!FuncPhanquyen.KiemTraQuyen(Nguoidung, DoiTuong.TaiKhoan, ThaoTac.Xem))
+            {
+                foreach (Control c in this.Controls)
+                    c.Enabled = false;
+                return;
+            }
+
             Function.Connect();
             txtMatkhau.UseSystemPasswordChar = true;
             txtTennhanvien.ReadOnly = true;
@@ -55,9 +72,7 @@ namespace BTL_NET.form
         private void Load_DataGridView()
         {
             string sql;
-            sql = "select tk.MaTK, TenDangNhap, Matkhau, HoTen, vt.MaVaiTro, TenVaiTro, NgayTao, TrangThai, MaNV from TAI_KHOAN tk " +
-                "inner join VAI_TRO vt on tk.MaVaiTro = vt.MaVaiTro " +
-                "left join NHAN_VIEN nv on tk.MaTK = nv.MaTK; ";
+            sql = "select tk.MaTK, TenDangNhap, Matkhau, HoTen, vt.MaVaiTro, TenVaiTro, NgayTao, TrangThai, MaNV from TAI_KHOAN tk inner join VAI_TRO vt on tk.MaVaiTro = vt.MaVaiTro left join NHAN_VIEN nv on tk.MaTK = nv.MaTK; ";
             QLTaiKhoan = Function.GetDataToTable(sql);
             DataGridView.DataSource = QLTaiKhoan;
 
@@ -90,7 +105,7 @@ namespace BTL_NET.form
             DatBoLoc();
         }
 
-        // Lọc theo vai trò (cboVaitroloc) và tìm theo tên/mã nhân viên
+        // Lọc theo vai trò (cboVaitroloc) và tìm theo tên/mã nhân viên (txtTimkiem)
         private void DatBoLoc()
         {
             string dk = "";
@@ -112,6 +127,21 @@ namespace BTL_NET.form
             if (rdoHoatdong.Checked) return "Hoạt động";
             if (rdoKhonghoatdong.Checked) return "Không hoạt động";
             return "Bị khóa";
+        }
+
+        // Kiểm tra độ mạnh mật khẩu: tối thiểu 8 ký tự, có chữ hoa, chữ thường và chữ số
+        private bool MatKhauDuManh(string mk)
+        {
+            if (mk.Length < 8)
+                return false;
+            bool hoa = false, thuong = false, so = false;
+            foreach (char c in mk)
+            {
+                if (char.IsUpper(c)) hoa = true;
+                else if (char.IsLower(c)) thuong = true;
+                else if (char.IsDigit(c)) so = true;
+            }
+            return hoa && thuong && so;
         }
 
         private void cboVaitroloc_SelectedIndexChanged(object sender, EventArgs e)  // Lọc theo vai trò
@@ -164,6 +194,9 @@ namespace BTL_NET.form
 
         private void btnThem_Click(object sender, EventArgs e)
         {
+            if (!FuncPhanquyen.KiemTraQuyen(Nguoidung, DoiTuong.TaiKhoan, ThaoTac.Them))
+                return;
+
             ResetValues();
             txtMaNV.Enabled = true;
             btnLuu.Enabled = true;
@@ -174,6 +207,9 @@ namespace BTL_NET.form
 
         private void btnLuu_Click(object sender, EventArgs e)
         {
+            if (!FuncPhanquyen.KiemTraQuyen(Nguoidung, DoiTuong.TaiKhoan, ThaoTac.Them))
+                return;
+
             if (txtTendangnhap.Text.Trim().Length == 0)
             {
                 MessageBox.Show("Bạn phải nhập tên đăng nhập", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -202,6 +238,12 @@ namespace BTL_NET.form
             if (rdoHoatdong.Checked == false && rdoKhonghoatdong.Checked == false && rdoBikhoa.Checked == false)
             {
                 MessageBox.Show("Bạn phải chọn trạng thái", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+            if (!MatKhauDuManh(txtMatkhau.Text.Trim()))
+            {
+                MessageBox.Show("Mật khẩu phải có ít nhất 8 ký tự, gồm chữ hoa, chữ thường và chữ số!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                txtMatkhau.Focus();
                 return;
             }
             int maNV;
@@ -286,6 +328,9 @@ namespace BTL_NET.form
 
         private void btnCapnhat_Click(object sender, EventArgs e)
         {
+            if (!FuncPhanquyen.KiemTraQuyen(Nguoidung, DoiTuong.TaiKhoan, ThaoTac.Sua))
+                return;
+
             if (QLTaiKhoan.Rows.Count == 0 || DataGridView.CurrentRow == null)
             {
                 MessageBox.Show("Không còn dữ liệu!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -318,6 +363,14 @@ namespace BTL_NET.form
             string maTK = DataGridView.CurrentRow.Cells["MaTK"].Value.ToString();
             string trangThai = LayTrangThai();
 
+            // Không cho đổi vai trò hoặc khóa chính tài khoản đang đăng nhập (tránh tự mất quyền quản trị)
+            if (Nguoidung != null && Convert.ToInt32(maTK) == Nguoidung.MaTK
+                && (Convert.ToInt32(cboVaitro1.SelectedValue) != Nguoidung.MaVaiTro || trangThai != "Hoạt động"))
+            {
+                MessageBox.Show("Bạn không thể đổi vai trò hoặc khóa tài khoản đang đăng nhập!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
             // Kiểm tra trùng tên đăng nhập với tài khoản khác
             string sql = "select TenDangNhap from TAI_KHOAN where TenDangNhap = N'" + txtTendangnhap.Text.Trim().Replace("'", "''") + "' and MaTK <> " + maTK;
             if (Function.checkey(sql))
@@ -329,7 +382,14 @@ namespace BTL_NET.form
 
             // Cập nhật (dùng tham số, mật khẩu được băm SHA-256)
             bool doiMatKhau = txtMatkhau.Text != "**********";
-            sql = "update TAI_KHOAN set TenDangNhap = @u, MaVaiTro = @vt, TrangThai = @tt"
+            if (doiMatKhau && !MatKhauDuManh(txtMatkhau.Text.Trim()))
+            {
+                MessageBox.Show("Mật khẩu phải có ít nhất 8 ký tự, gồm chữ hoa, chữ thường và chữ số!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                txtMatkhau.Focus();
+                return;
+            }
+            // Cập nhật cũng đặt lại bộ đếm đăng nhập sai (Admin dùng để mở khóa tài khoản)
+            sql = "update TAI_KHOAN set TenDangNhap = @u, MaVaiTro = @vt, TrangThai = @tt, SoLanSai = 0, ThoiGianKhoa = NULL"
                 + (doiMatKhau ? ", MatKhau = @mk" : "")
                 + " where MaTK = @tk";
 
@@ -353,16 +413,26 @@ namespace BTL_NET.form
 
         private void btnXoa_Click(object sender, EventArgs e)
         {
+            if (!FuncPhanquyen.KiemTraQuyen(Nguoidung, DoiTuong.TaiKhoan, ThaoTac.Xoa))
+                return;
+
             if (QLTaiKhoan.Rows.Count == 0 || DataGridView.CurrentRow == null)
             {
                 MessageBox.Show("Không có dữ liệu để xóa!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
-            if (MessageBox.Show("Bạn có chắc muốn xóa tài khoản này?", "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.No)
-                return;
-
             string maTK = DataGridView.CurrentRow.Cells["MaTK"].Value.ToString();
             string maNV = DataGridView.CurrentRow.Cells["MaNV"].Value.ToString();
+
+            // Không cho xóa chính tài khoản đang đăng nhập
+            if (Nguoidung != null && Convert.ToInt32(maTK) == Nguoidung.MaTK)
+            {
+                MessageBox.Show("Bạn không thể xóa tài khoản đang đăng nhập!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            if (MessageBox.Show("Bạn có chắc muốn xóa tài khoản này?", "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.No)
+                return;
 
             // Gỡ liên kết nhân viên trước để không vướng khóa ngoại
             Function.Runsql("update NHAN_VIEN set MaTK = NULL where MaTK = " + maTK);
@@ -397,7 +467,7 @@ namespace BTL_NET.form
                 return;
             }
 
-            // Mã nhân viên phải là số, tránh lỗi chuyển kiểu khi truy vấn
+            // Mã nhân viên phải là số
             int soNV;
             if (!int.TryParse(maNV, out soNV))
             {
