@@ -713,7 +713,7 @@ namespace BTL_NET.form
             this.Font = new System.Drawing.Font("Segoe UI", 9.5F);
             this.Name = "FrmLophoc";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "s";
+            this.Text = "Quản lý lớp học";
             this.Load += new System.EventHandler(this.FrmLophoc_Load);
             this.grpDanhSach.ResumeLayout(false);
             this.grpDanhSach.PerformLayout();
@@ -725,7 +725,6 @@ namespace BTL_NET.form
             ((System.ComponentModel.ISupportInitialize)(this.numSiSoToiDa)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
-
         }
 
         #endregion

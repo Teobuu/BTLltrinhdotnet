@@ -12,8 +12,6 @@ namespace BTL_NET.Functions
         public const string TT_DIEN_RA = "Đang diễn ra";
         public const string TT_KET_THUC = "Đã kết thúc";
 
-        // Biến dùng khi chạy test lẻ từ Program.cs (khi ghép vào FrmMain thì tự đọc từ lblTenvaitro)
-
         // Sự kiện đồng bộ dữ liệu giữa FrmLophoc <-> FrmKhoahoc <-> Form Đăng ký/Duyệt <-> Form Chuyển lớp/Hủy
         public static event Action DuLieuLopHocThayDoi;
 
@@ -23,7 +21,7 @@ namespace BTL_NET.Functions
             if (handler != null) handler();
         }
 
-        // Tự động lấy vai trò: ưu tiên VaiTroTest (lúc test lẻ), nếu trống thì đọc từ FrmMain đang mở
+        // Tự động lấy vai trò từ tài khoản đang đăng nhập trên FrmMain
         private static BTL_NET.Models.Users TaiKhoanHienTai =>
             (Application.OpenForms["FrmMain"] as BTL_NET.form.FrmMain)?.TaiKhoanHienTai;
 
@@ -44,6 +42,7 @@ namespace BTL_NET.Functions
                 || BTL_NET.Models.Phanquyen.PermissionManager.IsNhanvienTS(user)
                 || BTL_NET.Models.Phanquyen.PermissionManager.IsGiangvien(user);
         }
+
         public static bool CoQuyenChinhSua()
         {
             return LaAdmin();
@@ -69,7 +68,6 @@ namespace BTL_NET.Functions
             if (homNay > ngayKetThuc.Date) return TT_KET_THUC;
             return TT_DIEN_RA;
         }
-
 
         // Đếm bản ghi bảng cha (khóa ngoại bắt buộc trước khi mở lớp)
         public static int DemKhoaHoc()
@@ -158,5 +156,3 @@ namespace BTL_NET.Functions
         }
     }
 }
-
-

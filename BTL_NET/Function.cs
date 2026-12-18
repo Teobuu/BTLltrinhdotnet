@@ -1,3 +1,4 @@
+
 ﻿using System;
 using System.Data;
 using System.Configuration;
@@ -7,13 +8,16 @@ using System.Windows.Forms;
 
 namespace BTL_NET
 {
+
     public class Function
+   
     {
         public static SqlConnection Conn;  //Khai báo đối tượng kết nối
         public static string connString;   //Khai báo biến chứa chuỗi kết nối
 
         public static void Connect()
         {
+
             if (Conn != null && Conn.State == ConnectionState.Open)
             {
                 return;
@@ -31,10 +35,12 @@ namespace BTL_NET
 
             Conn = new SqlConnection(connString);
             Conn.Open();
+
         }
 
         public static void Disconnect()
         {
+
             if (Conn == null)
             {
                 return;
@@ -147,7 +153,6 @@ namespace BTL_NET
             reader.Close();
             return ma;
         }
-
 
     }
 }
