@@ -189,6 +189,16 @@ namespace BTL_NET.form.Danh_muc
                 txtHoten.Focus();
                 return;
             }
+            string gt;
+            if (rdoNam.Checked) gt = "Nam";
+            else if (rdoNu.Checked) gt = "Nữ";
+            else if (rdoKhac.Checked) gt = "Khác";
+            else
+            {
+                MessageBox.Show("Bạn phải chọn giới tính nhân viên", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                rdoNam.Focus();
+                return;
+            }
             if (!mskNgaysinh.MaskCompleted)
             {
                 MessageBox.Show("Bạn phải nhập đầy đủ ngày sinh nhân viên!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -259,7 +269,7 @@ namespace BTL_NET.form.Danh_muc
             }
             //Kiểm tra ngày vào làm
             DateTime nvl = Convert.ToDateTime(KimThiLan.ConvertDateTime(mskNgayvaolam.Text));
-            if (nvl > DateTime.Now)
+            if (nvl > DateTime.Today)
             {
                 MessageBox.Show("Ngày vào làm không hợp lệ! Phải nhỏ hơn hoặc bằng ngày hiện tại", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 mskNgayvaolam.Text = "";
@@ -280,16 +290,7 @@ namespace BTL_NET.form.Danh_muc
                 cboChucvu.Focus();
                 return;
             }
-            string gt;
-            if (rdoNam.Checked) gt = "Nam";
-            else if (rdoNu.Checked) gt = "Nữ";
-            else if (rdoKhac.Checked) gt = "Khác";
-            else
-            {
-                MessageBox.Show("Bạn phải chọn giới tính nhân viên", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                rdoNam.Focus();
-                return;
-            }
+    
             string sql = "update Nhan_Vien set HoTen=N'" + txtHoten.Text + "',GioiTinh=N'" + gt + "',NgaySinh='" + KimThiLan.ConvertDateTime(mskNgaysinh.Text) + "',SDT='" + mskSDT.Text + "',Email=N'" + txtEmail.Text + "',NgayVaoLam='" + KimThiLan.ConvertDateTime(mskNgayvaolam.Text) + "', DiaChi=N'" + txtDiachi.Text.Trim()+"',MaChucVu=" + cboChucvu.SelectedValue +" where MaNV=" + txtMaNV.Text+"";
             KimThiLan.Runsql(sql);
             load_data();
@@ -306,9 +307,9 @@ namespace BTL_NET.form.Danh_muc
                 MessageBox.Show("Bạn chưa chọn bản ghi nào!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
-            if (tblNhanVien.Rows.Count == 0)
+            if (dgridNhanvien.Rows.Count == 0 || dgridNhanvien.CurrentRow == null)
             {
-                MessageBox.Show("Không còn dữ liệu?", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show("Không có dữ liệu!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
             if (MessageBox.Show("Bạn có muốn xóa bản ghi không?", "Thông báo", MessageBoxButtons.OKCancel, MessageBoxIcon.Question) == DialogResult.OK)
@@ -329,6 +330,16 @@ namespace BTL_NET.form.Danh_muc
             {
                 MessageBox.Show("Chưa nhập họ tên nhân viên!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 txtHoten.Focus();
+                return;
+            }
+            string gt;
+            if (rdoNam.Checked) gt = "Nam";
+            else if (rdoNu.Checked) gt = "Nữ";
+            else if (rdoKhac.Checked) gt = "Khác";
+            else
+            {
+                MessageBox.Show("Bạn phải chọn giới tính nhân viên", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                rdoNam.Focus();
                 return;
             }
             if (!mskNgaysinh.MaskCompleted)
@@ -400,7 +411,7 @@ namespace BTL_NET.form.Danh_muc
             }
             //Kiểm tra ngày vào làm
             DateTime nvl = Convert.ToDateTime(KimThiLan.ConvertDateTime(mskNgayvaolam.Text));
-            if (nvl > DateTime.Now)
+            if (nvl > DateTime.Today)
             {
                 MessageBox.Show("Ngày vào làm không hợp lệ! Phải nhỏ hơn hoặc bằng ngày hiện tại", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 mskNgayvaolam.Text = "";
@@ -422,16 +433,6 @@ namespace BTL_NET.form.Danh_muc
                 return;
             }
 
-            string gt;
-            if (rdoNam.Checked) gt = "Nam";
-            else if (rdoNu.Checked) gt = "Nữ";
-            else if (rdoKhac.Checked) gt = "Khác";
-            else
-            {
-                MessageBox.Show("Bạn phải chọn giới tính cho nhân viên", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                rdoNam.Focus();
-                return;
-            }
             string sql = "insert into Nhan_Vien(HoTen,GioiTinh,NgaySinh,SDT,Email,NgayVaoLam,DiaChi, MaChucVu) values(N'" + txtHoten.Text + "',N'" + gt + "','" + KimThiLan.ConvertDateTime(mskNgaysinh.Text) + "','" + mskSDT.Text + "',N'" + txtEmail.Text + "','" + KimThiLan.ConvertDateTime(mskNgayvaolam.Text) + "', N'"+txtDiachi.Text+"'," + cboChucvu.SelectedValue + ")";
             KimThiLan.Runsql(sql);
             load_data();
