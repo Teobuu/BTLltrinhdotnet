@@ -86,17 +86,17 @@ namespace BTL_NET.form
 
         private void button9_Click(object sender, EventArgs e)
         {
-            OpenForm?.Invoke(new BTL_NET.form.Giang_vien.FrmDiemdanhvabaocao());
+            OpenForm?.Invoke(new BTL_NET.form.Giang_vien.FrmDiemdanhvabaocao(Nguoidung));
         }
 
         private void button1_Click_1(object sender, EventArgs e)
         {
-            OpenForm?.Invoke(new BTL_NET.form.Danh_muc.FrmNhanvien());
+            OpenForm?.Invoke(new BTL_NET.form.Danh_muc.FrmNhanvien(Nguoidung));
         }
 
         private void btnLH_Click(object sender, EventArgs e)
         {
-            OpenForm?.Invoke(new FrmLophoc());
+            OpenForm?.Invoke(new FrmLophoc(Nguoidung));
         }
 
         private void btnHocVien_Click(object sender, EventArgs e)
@@ -126,12 +126,12 @@ namespace BTL_NET.form
 
         private void btnQLTaiKhoan_Click(object sender, EventArgs e)
         {
-            OpenForm?.Invoke(new BTL_NET.form.FrmQuanlyvaPhanquyen());
+            OpenForm?.Invoke(new BTL_NET.form.FrmQuanlyvaPhanquyen(Nguoidung));
         }
 
         private void btnLichHoc_Click(object sender, EventArgs e)
         {
-            OpenForm?.Invoke(new BTL_NET.form.FrmLichhoc());
+            OpenForm?.Invoke(new BTL_NET.form.FrmLichhoc(Nguoidung));
         }
 
         private void btnThongKe_Click(object sender, EventArgs e)
