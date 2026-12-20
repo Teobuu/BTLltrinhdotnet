@@ -315,62 +315,82 @@ namespace BTL_NET.form.NVTS
             var tatCa = bang.DefaultView.Cast<DataRowView>().ToArray();
             combo.DropDownStyle = ComboBoxStyle.DropDown;
             combo.AutoCompleteMode = AutoCompleteMode.None;
+            combo.AutoCompleteSource = AutoCompleteSource.None;
             combo.IntegralHeight = false;
             combo.MaxDropDownItems = 5;
             combo.DropDownHeight = combo.ItemHeight * 5 + 2;
             combo.DisplayMember = cotTen;
             combo.ValueMember = cotMa;
-
-            if (!batDauTrong)
-            {
-                combo.Items.AddRange(tatCa);
-                if (combo.Items.Count > 0) combo.SelectedIndex = 0;
-            }
+            combo.Items.AddRange(tatCa);
+            if (!batDauTrong && combo.Items.Count > 0) combo.SelectedIndex = 0;
 
             bool dangLoc = false;
-            combo.TextUpdate += (sender, args) =>
+            int phienLoc = 0;
+
+            void HienGoiY(string tuKhoa, int conTro, int doDaiVungChon)
             {
-                if (dangLoc) return;
+                string mau = tuKhoa.Trim();
+                var ketQua = tatCa.Where(dong => Convert.ToString(dong[cotTen])
+                    .IndexOf(mau, StringComparison.CurrentCultureIgnoreCase) >= 0).ToArray();
+
                 dangLoc = true;
                 try
                 {
-                    if (combo.SelectedIndex >= combo.Items.Count) combo.SelectedIndex = -1;
-                    string tuKhoa = combo.Text;
-                    int conTro = combo.SelectionStart;
-                    string mau = tuKhoa.Trim();
-                    var ketQua = mau.Length == 0 && batDauTrong
-                        ? new DataRowView[0]
-                        : tatCa.Where(dong => Convert.ToString(dong[cotTen])
-                            .IndexOf(mau, StringComparison.CurrentCultureIgnoreCase) >= 0).ToArray();
-
                     combo.BeginUpdate();
                     try
                     {
                         combo.SelectedIndex = -1;
                         combo.Items.Clear();
                         combo.Items.AddRange(ketQua);
-                        combo.Text = tuKhoa;
                     }
                     finally { combo.EndUpdate(); }
 
-                    if (combo.DroppedDown != (ketQua.Length > 0))
-                        combo.DroppedDown = ketQua.Length > 0;
+                    combo.DroppedDown = ketQua.Length > 0;
+                    if (combo.SelectedIndex != -1) combo.SelectedIndex = -1;
+                    combo.Text = tuKhoa;
                     combo.SelectionStart = Math.Min(conTro, tuKhoa.Length);
-                    combo.SelectionLength = 0;
+                    combo.SelectionLength = Math.Min(doDaiVungChon, tuKhoa.Length - combo.SelectionStart);
                     capNhat?.Invoke();
                 }
                 finally { dangLoc = false; }
+            }
+
+            combo.Enter += (sender, args) =>
+            {
+                if (dangLoc || !batDauTrong || !combo.IsHandleCreated || combo.Text.Length != 0) return;
+                int phien = ++phienLoc;
+                combo.BeginInvoke((Action)(() =>
+                {
+                    if (!combo.IsDisposed && combo.Focused && phien == phienLoc && !combo.DroppedDown)
+                        HienGoiY("", 0, 0);
+                }));
             };
+
+            combo.TextUpdate += (sender, args) =>
+            {
+                if (dangLoc || !combo.IsHandleCreated) return;
+                string tuKhoa = combo.Text;
+                int conTro = combo.SelectionStart;
+                int doDaiVungChon = combo.SelectionLength;
+                int phien = ++phienLoc;
+                // Chờ WinForms xử lý xong phím trước khi đổi danh sách.
+                combo.BeginInvoke((Action)(() =>
+                {
+                    if (!combo.IsDisposed && combo.Focused && phien == phienLoc)
+                        HienGoiY(tuKhoa, conTro, doDaiVungChon);
+                }));
+            };
+
+            combo.SelectionChangeCommitted += (sender, args) => { if (!dangLoc) ++phienLoc; };
             combo.KeyDown += (sender, args) =>
             {
                 if (args.KeyCode != Keys.Enter) return;
                 args.SuppressKeyPress = true;
-                if (combo.Items.Count == 0) return;
-                if (LayMaCombo(combo) == null && combo.SelectedIndex < 0)
-                    combo.SelectedIndex = 0;
+                if (LayMaCombo(combo) == null) return;
+                ++phienLoc;
                 combo.DroppedDown = false;
                 capNhat?.Invoke();
-                if (LayMaCombo(combo) != null) apDung?.Invoke();
+                apDung?.Invoke();
             };
         }
 
@@ -1594,6 +1614,7 @@ namespace BTL_NET.form.NVTS
         }
     }
 }
+
 
 
 
