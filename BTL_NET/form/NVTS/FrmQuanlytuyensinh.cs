@@ -1,4 +1,4 @@
-﻿using BTL_NET.Functions;
+using BTL_NET.Functions;
 using BTL_NET.Models;
 using System;
 using System.Collections.Generic;
@@ -1207,7 +1207,7 @@ namespace BTL_NET.form.NVTS
             cboLopMoi = new ComboBox { Location = new Point(150, 52), Size = new Size(325, 28), DropDownStyle = ComboBoxStyle.DropDownList };
             cboLopMoi.SelectedIndexChanged += (s, e) => CapNhatTrangThaiLopMoi();
 
-            lblTrangThaiLopMoi = new Label { Text = "Chỉ chuyển trong cùng khóa học, giữ nguyên học phí.", Location = new Point(150, 86), AutoSize = true, ForeColor = Color.FromArgb(75, 85, 99) };
+            lblTrangThaiLopMoi = new Label { Text = "Lớp đích phải cùng khóa học và cùng trạng thái.", Location = new Point(150, 86), AutoSize = true, ForeColor = Color.FromArgb(75, 85, 99) };
 
             Label l2 = new Label { Text = "Buổi cuối lớp cũ:", Location = new Point(20, 120), AutoSize = true };
             numBuoiCuoi = new NumericUpDown { Location = new Point(150, 116), Size = new Size(100, 27), Minimum = 0, Maximum = int.MaxValue };
@@ -1240,7 +1240,7 @@ namespace BTL_NET.form.NVTS
                 "SELECT MaLop, TenLop + N' (' + CAST(SiSoHienTai AS varchar(10)) + '/' + CAST(SiSoToiDa AS varchar(10)) + N' - ' + TinhTrang + N')' AS HienThi, " +
                 "       SiSoHienTai, SiSoToiDa " +
                 "FROM LOP_HOC " +
-                "WHERE MaKhoa = @MaKhoa AND MaLop <> @MaLopCu AND TinhTrang IN (N'Đang tuyển sinh', N'Đang diễn ra') " +
+                "WHERE MaKhoa = @MaKhoa AND MaLop <> @MaLopCu AND TinhTrang IN (N'Đang tuyển sinh', N'Đang diễn ra') AND TinhTrang = (SELECT TinhTrang FROM LOP_HOC WHERE MaLop = @MaLopCu) " +
                 "ORDER BY TenLop",
                 "@MaKhoa", maKhoa, "@MaLopCu", maLopCu);
 
@@ -1262,7 +1262,7 @@ namespace BTL_NET.form.NVTS
             DataRowView r = FrmQuanlytuyensinh.LayDongCombo(cboLopMoi);
             if (r == null)
             {
-                lblTrangThaiLopMoi.Text = "Không có lớp khác cùng khóa học để chuyển!";
+                lblTrangThaiLopMoi.Text = "Không có lớp khác cùng khóa học và cùng trạng thái.";
                 lblTrangThaiLopMoi.ForeColor = Color.Red;
                 btnXacNhan.Enabled = false;
                 return;
@@ -1305,13 +1305,13 @@ namespace BTL_NET.form.NVTS
                 {
                     // 1. Kiểm tra lại sĩ số lớp mới (khóa dòng tránh tranh chấp)
                     DataTable dtMoi = parent.LayBangTran(tran,
-                        "SELECT SiSoHienTai, SiSoToiDa, MaKhoa FROM LOP_HOC WITH (UPDLOCK, ROWLOCK) WHERE MaLop = @MaLopMoi AND TinhTrang IN (N'Đang tuyển sinh', N'Đang diễn ra')",
-                        "@MaLopMoi", maLopMoi);
+                        "SELECT SiSoHienTai, SiSoToiDa, MaKhoa FROM LOP_HOC WITH (UPDLOCK, ROWLOCK) WHERE MaLop = @MaLopMoi AND TinhTrang IN (N'Đang tuyển sinh', N'Đang diễn ra') AND TinhTrang = (SELECT TinhTrang FROM LOP_HOC WITH (UPDLOCK, ROWLOCK) WHERE MaLop = @MaLopCu)",
+                        "@MaLopMoi", maLopMoi, "@MaLopCu", maLopCu);
 
                     if (dtMoi.Rows.Count == 0 || Convert.ToInt32(dtMoi.Rows[0]["MaKhoa"]) != maKhoa)
                     {
                         tran.Rollback();
-                        MessageBox.Show("Lớp đích không thuộc cùng khóa học!", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        MessageBox.Show("Lớp đích phải cùng khóa học và cùng trạng thái đang tuyển sinh hoặc đang diễn ra. Hãy kiểm tra lại trạng thái hai lớp.", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
                         return;
                     }
                     if (Convert.ToInt32(dtMoi.Rows[0]["SiSoHienTai"]) >= Convert.ToInt32(dtMoi.Rows[0]["SiSoToiDa"]))
@@ -1594,6 +1594,7 @@ namespace BTL_NET.form.NVTS
         }
     }
 }
+
 
 
 
